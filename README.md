@@ -216,7 +216,7 @@ https://github-readme-insight-terminal-asci.vercel.app/svg/skills?i=ICON1,ICON2,
 | `scheme` | ❌ (`editor` only, default: `dark`) | `dark` / `light`. Other themes ignore it |
 | `ide` | ❌ (`editor` only, default: `vscode`) | `vscode` / `intellij` |
 | `top` | ❌ (`top-lang` only, default: `6`) | `6`–`12` |
-| `exclude` | ❌ (`top-lang` only) | Comma-separated repo names to leave out of the language mix; case-insensitive (e.g. `dotfiles,my-blog`) |
+| `exclude` | ❌ (`top-lang` / `git-log`) | Comma-separated repo names to leave out of the language mix or commit list; case-insensitive (e.g. `dotfiles,my-blog`) |
 | `color` | ❌ (`ascii` / `neofetch`, default: mono) | `1` / `true` / `color` (alias: `mode`) |
 | `lines` | ❌ (`git-log` / `pr-issue`, default: `8`) | Number of rows `3`–`15` |
 | `state` | ❌ (`pr-issue` only, default: all) | `open`, `closed`, or `merged`; unknown values keep all states |
@@ -235,6 +235,7 @@ https://github-readme-insight-terminal-asci.vercel.app/svg/skills?i=ICON1,ICON2,
 [![GitHub top languages](https://github-readme-insight-terminal-asci.vercel.app/svg/top-lang?user=YOUR_GITHUB_ID&theme=mac&top=8)](https://github-readme-insight-terminal-asci.vercel.app/)
 [![GitHub streak](https://github-readme-insight-terminal-asci.vercel.app/svg/streak?user=YOUR_GITHUB_ID&theme=mac)](https://github-readme-insight-terminal-asci.vercel.app/)
 [![GitHub git log](https://github-readme-insight-terminal-asci.vercel.app/svg/git-log?user=YOUR_GITHUB_ID&theme=mac)](https://github-readme-insight-terminal-asci.vercel.app/)
+[![GitHub git log excluding selected repositories](https://github-readme-insight-terminal-asci.vercel.app/svg/git-log?user=YOUR_GITHUB_ID&theme=mac&exclude=dotfiles,my-blog)](https://github-readme-insight-terminal-asci.vercel.app/)
 [![GitHub PRs and issues](https://github-readme-insight-terminal-asci.vercel.app/svg/pr-issue?user=YOUR_GITHUB_ID&theme=mac)](https://github-readme-insight-terminal-asci.vercel.app/)
 [![GitHub dashboard](https://github-readme-insight-terminal-asci.vercel.app/svg/dashboard?user=YOUR_GITHUB_ID&theme=mac&scale=0.7)](https://github-readme-insight-terminal-asci.vercel.app/)
 [![GitHub repo](https://github-readme-insight-terminal-asci.vercel.app/svg/repo?repo=YOUR_GITHUB_ID/YOUR_REPO&theme=mac)](https://github-readme-insight-terminal-asci.vercel.app/)
