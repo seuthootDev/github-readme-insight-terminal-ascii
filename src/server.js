@@ -90,6 +90,8 @@ async function handleSvgRequest(req, res, forcedType = null) {
   const cols = Number.isNaN(colsParsed) ? undefined : colsParsed;
   const linesParsed = Number.parseInt(String(req.query.lines ?? ""), 10);
   const lines = Number.isNaN(linesParsed) ? undefined : linesParsed;
+  const stateRaw = String(req.query.state ?? "").trim().toLowerCase();
+  const state = ["open", "closed", "merged"].includes(stateRaw) ? stateRaw : undefined;
   const yearsParsed = Number.parseInt(String(req.query.years ?? ""), 10);
   const years = Number.isNaN(yearsParsed) ? undefined : yearsParsed;
 
@@ -142,6 +144,7 @@ async function handleSvgRequest(req, res, forcedType = null) {
     color,
     cols,
     lines,
+    state,
     repo,
     years,
     icons,

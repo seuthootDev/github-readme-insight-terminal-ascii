@@ -53,6 +53,7 @@ function resolveGenerateOptions(input, githubIdFallback) {
       perline: input.perline,
       labels: input.labels,
       excludeRepos: input.excludeRepos ?? input.exclude,
+      state: input.state,
       scheme: input.scheme,
       ide: input.ide
     };
@@ -73,18 +74,19 @@ function resolveGenerateOptions(input, githubIdFallback) {
     perline: undefined,
     labels: undefined,
     excludeRepos: undefined,
+    state: undefined,
     scheme: undefined,
     ide: undefined
   };
 }
 
 export async function generateSvg(input, githubIdFallback) {
-  const { type, themeName, githubId, topN, scale, color, cols, lines, repo, years, icons, perline, labels, excludeRepos, scheme, ide } = resolveGenerateOptions(input, githubIdFallback);
+  const { type, themeName, githubId, topN, scale, color, cols, lines, repo, years, icons, perline, labels, excludeRepos, state, scheme, ide } = resolveGenerateOptions(input, githubIdFallback);
   const renderer = RENDERERS[type];
 
   if (!renderer) {
     throw new Error(`Unknown render type: ${type}. Use one of: ${getAvailableRenderTypes().join(", ")}`);
   }
 
-  return renderer(themeName, githubId, { topN, scale, color, cols, lines, repo, years, icons, perline, labels, excludeRepos, scheme, ide });
+  return renderer(themeName, githubId, { topN, scale, color, cols, lines, repo, years, icons, perline, labels, excludeRepos, state, scheme, ide });
 }

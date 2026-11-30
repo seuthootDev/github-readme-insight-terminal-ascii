@@ -250,6 +250,16 @@
       <input type="number" name="lines" min="3" max="15" placeholder="8">
     </label>
 
+    <label data-for="state">
+      <span>State (pr-issue only)</span>
+      <select name="state">
+        <option value="">all states</option>
+        <option value="open">open</option>
+        <option value="closed">closed</option>
+        <option value="merged">merged</option>
+      </select>
+    </label>
+
     <label data-for="years">
       <span>Years (3–10)</span>
       <input type="number" name="years" min="3" max="10" placeholder="6">
@@ -322,7 +332,7 @@
     "top-lang": ["top", "exclude"],
     streak: [],
     "git-log": ["lines"],
-    "pr-issue": ["lines"],
+    "pr-issue": ["lines", "state"],
     dashboard: [],
     repo: ["repo"],
     "lang-history": ["years"],
@@ -344,7 +354,7 @@
     ascii: "ASCII avatar",
     skills: "Skills"
   };
-  var OPTIONAL = ["top", "exclude", "lines", "years", "cols", "perline", "scale"];
+  var OPTIONAL = ["top", "exclude", "lines", "state", "years", "cols", "perline", "scale"];
 
   var form = document.getElementById("form");
   var preview = document.getElementById("preview");
