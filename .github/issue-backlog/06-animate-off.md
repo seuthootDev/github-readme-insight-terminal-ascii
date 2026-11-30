@@ -12,4 +12,5 @@ Every card types itself out with CSS animations. People who turn on "reduce moti
 
 **Done when**
 - A snapshot case such as `stats-mac-static` contains the static rules, and the normal `stats-mac` snapshot is unchanged.
+- In the PR description, a screenshot of a card rendered with `animate=0` for **your own GitHub username**.
 - `npm test` passes.

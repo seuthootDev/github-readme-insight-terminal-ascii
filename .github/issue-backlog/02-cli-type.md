@@ -14,4 +14,5 @@ Part of #3. The CLI (`src/cli.js`) always writes the contribution graph, but `ge
 **Done when**
 - `node src/cli.js --user torvalds --type stats` writes a stats SVG.
 - `--type nope` prints an error and exits with code 1.
+- In the PR description, a screenshot of a card the CLI wrote for **your own GitHub username** (any type other than `graph`).
 - `npm test` passes.

@@ -20,4 +20,5 @@ The `editor` theme has `scheme=dark` and `scheme=light`, and GitHub can serve a 
 
 **Done when**
 - Picking the editor theme shows the snippet, and the copied text is valid HTML. Other themes hide it.
+- In the PR description, a screenshot of the builder showing the new snippet for **your own GitHub username**.
 - `npm test` passes (the builder test in `test/server.test.js` checks the page).

@@ -14,4 +14,5 @@ labels: enhancement, good first issue
 **Done when**
 - New snapshot cases in `test/cards.test.js` (e.g. `neofetch-mac-exclude`, `dashboard-mac-exclude`) show a language disappearing. Pick a repo from `test/fixtures/github.json` that contributes a language; excluding only removes data, so no new fixtures are needed.
 - Existing snapshots are unchanged.
+- In the PR description, a before/after screenshot of the `neofetch` card for **your own GitHub username** with one of your repos excluded.
 - `npm test` passes.

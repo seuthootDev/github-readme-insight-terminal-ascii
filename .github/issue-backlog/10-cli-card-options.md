@@ -13,4 +13,5 @@ Part of #3, building on the CLI `--type` option. Once the CLI can write any card
 **Done when**
 - `node src/cli.js --type skills --icons js,ts,react` and `node src/cli.js --type repo --repo expressjs/express` write SVGs.
 - A unit test covers the argument parsing (export `parseArgs` or the helper).
+- In the PR description, a screenshot of a card written with a few of the new options for **your own GitHub username**.
 - `npm test` passes.
