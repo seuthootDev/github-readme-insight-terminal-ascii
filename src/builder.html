@@ -187,6 +187,7 @@
         <option value="pr-issue">pr-issue: recent PRs & issues</option>
         <option value="dashboard">dashboard: tmux-style overview</option>
         <option value="repo">repo: one repository</option>
+        <option value="contributors">contributors: a repo's contributors</option>
         <option value="lang-history">lang-history: languages by year</option>
         <option value="neofetch">neofetch: profile card</option>
         <option value="ascii">ascii: avatar as ASCII art</option>
@@ -335,6 +336,7 @@
     "pr-issue": ["lines", "state"],
     dashboard: [],
     repo: ["repo"],
+    contributors: ["repo"],
     "lang-history": ["years"],
     neofetch: ["color"],
     ascii: ["color", "cols"],
@@ -349,6 +351,7 @@
     "pr-issue": "Recent PRs and issues",
     dashboard: "GitHub dashboard",
     repo: "GitHub repo",
+    contributors: "Contributors",
     "lang-history": "Language history",
     neofetch: "GitHub neofetch",
     ascii: "ASCII avatar",
@@ -383,7 +386,7 @@
     var params = [];
     var example = false;
 
-    if (type === "repo") {
+    if (type === "repo" || type === "contributors") {
       var repo = value("repo");
       var full = repo.indexOf("/") !== -1 ? repo : (repo && user ? user + "/" + repo : "");
       if (full || !fill) {

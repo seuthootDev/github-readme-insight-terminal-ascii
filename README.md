@@ -122,6 +122,7 @@ Pass a GitHub username to fetch profile data and render a terminal-style SVG in 
 | `streak` | Current streak, longest streak, and total contributions |
 | `git-log` | Recent commits (hash, repo, message, relative time) in `git log --oneline` style |
 | `pr-issue` | Recent public PRs and issues (state, repo, number, title, last update) in `gh search issues` style |
+| `contributors` | A repository’s contributors (up to 30) as round ASCII avatars with commit counts, in `git shortlog -sn` style. One terminal design for every theme |
 | `repo` | One repository in `gh repo view` style: stars, forks, watchers, language, license, branch, latest release, topics and 52-week commit activity |
 | `lang-history` | Share of commits by language for each of the last N years, with the top two languages and the biggest shift (needs `GITHUB_TOKEN`) |
 | `dashboard` | tmux-style split screen with profile, stats, streak, a 26-week contribution graph and languages, drawn on a character grid with ASCII-art icons |
@@ -211,7 +212,7 @@ https://github-readme-insight-terminal-asci.vercel.app/svg/skills?i=ICON1,ICON2,
 
 | Query | Required | Description |
 |-------|----------|-------------|
-| `user` | ✅ (optional for `repo` when `repo=owner/name`; optional for `skills`, only names the prompt) | GitHub username (`@name` or a `github.com/name` profile URL also works) |
+| `user` | ✅ (optional for `repo` / `contributors` when `repo=owner/name`; optional for `skills`, only names the prompt) | GitHub username (`@name` or a `github.com/name` profile URL also works) |
 | `theme` | ❌ (default: `mac`) | `mac` / `windows` / `ubuntu` / `win98` / `winxp` / `editor` |
 | `scheme` | ❌ (`editor` only, default: `dark`) | `dark` / `light`. Other themes ignore it |
 | `ide` | ❌ (`editor` only, default: `vscode`) | `vscode` / `intellij` |
@@ -220,7 +221,7 @@ https://github-readme-insight-terminal-asci.vercel.app/svg/skills?i=ICON1,ICON2,
 | `color` | ❌ (`ascii` / `neofetch`, default: mono) | `1` / `true` / `color` (alias: `mode`) |
 | `lines` | ❌ (`git-log` / `pr-issue`, default: `8`) | Number of rows `3`–`15` |
 | `state` | ❌ (`pr-issue` only, default: all) | `open`, `closed`, or `merged`; unknown values keep all states |
-| `repo` | ✅ for `repo` | `owner/name`, or just `name` together with `user=owner` |
+| `repo` | ✅ for `repo` / `contributors` | `owner/name`, or just `name` together with `user=owner` |
 | `years` | ❌ (`lang-history` only, default: `6`) | Number of years `3`–`10` |
 | `i` | ✅ for `skills` | Comma-separated icon names, up to 60 (alias: `icons`) |
 | `perline` | ❌ (`skills` only, default: `6`) | Icons per row `1`–`12` |
@@ -330,7 +331,9 @@ That is fine too. Starring the repo or sharing a card you made also helps other 
 
 Thanks to everyone who has sent a fix or a feature:
 
-<a href="https://github.com/seuthootDev/github-readme-insight-terminal-ascii/graphs/contributors"><img src="https://contrib.rocks/image?repo=seuthootDev/github-readme-insight-terminal-ascii" alt="Contributors" /></a>
+<a href="https://github.com/seuthootDev/github-readme-insight-terminal-ascii/graphs/contributors"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/contributors?repo=seuthootDev/github-readme-insight-terminal-ascii" alt="Contributors" /></a>
+
+This is the `contributors` card; use it for your own repo with `https://github-readme-insight-terminal-asci.vercel.app/svg/contributors?repo=OWNER/REPO`.
 
 ---
 

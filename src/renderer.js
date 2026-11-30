@@ -1,4 +1,5 @@
 import { generateAsciiAvatarSvg } from "./asciiAvatar.js";
+import { generateContributorsSvg } from "./contributors.js";
 import { generateDashboardSvg } from "./dashboard.js";
 import { generateGitLogSvg } from "./gitLog.js";
 import { generateGraphSvg } from "./graph.js";
@@ -24,6 +25,7 @@ const RENDERERS = {
   "pr-issue": generatePrIssueSvg,
   dashboard: generateDashboardSvg,
   repo: generateRepoCardSvg,
+  contributors: generateContributorsSvg,
   "lang-history": generateLangHistorySvg,
   skills: generateSkillsSvg
 };

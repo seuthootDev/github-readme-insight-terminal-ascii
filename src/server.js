@@ -71,7 +71,7 @@ function sendErrorCard(res, { theme, user, type, message, scheme, ide }) {
 
 async function handleSvgRequest(req, res, forcedType = null) {
   const repo = String(req.query.repo ?? "").trim() || undefined;
-  // The repo card can take everything from repo=owner/name, so user becomes optional there.
+  // The repo and contributors cards can take everything from repo=owner/name, so user becomes optional there.
   const user = normalizeUser(req.query.user) || (repo?.includes("/") ? repo.split("/")[0] : "");
   const theme = String(req.query.theme ?? "mac").trim().toLowerCase() || "mac";
   const renderType = String(forcedType ?? req.params.type ?? "graph").trim().toLowerCase();
