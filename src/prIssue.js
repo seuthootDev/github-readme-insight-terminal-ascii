@@ -126,9 +126,23 @@ function resolveState(item) {
   return item.state === "closed" ? "closed" : "open";
 }
 
+export function normalizePrIssueState(state) {
+  const value = String(state ?? "").trim().toLowerCase();
+  return ["open", "closed", "merged"].includes(value) ? value : undefined;
+}
+
+export function buildSearchQuery(githubId, state) {
+  const normalized = normalizePrIssueState(state);
+  let qualifier = "";
+  if (normalized === "open") qualifier = " is:open";
+  if (normalized === "closed") qualifier = " is:closed";
+  if (normalized === "merged") qualifier = " is:pr is:merged";
+  return `author:${githubId} is:public${qualifier}`;
+}
+
 // is:public keeps a self-hoster's token from surfacing their private PRs/issues.
-async function fetchRecentItems(githubId, lineCount) {
-  const query = encodeURIComponent(`author:${githubId} is:public`);
+async function fetchRecentItems(githubId, lineCount, state) {
+  const query = encodeURIComponent(buildSearchQuery(githubId, state));
   const data = await fetchJson(`${GITHUB_API_BASE}/search/issues?q=${query}&sort=updated&order=desc&per_page=${lineCount}`);
   const items = (Array.isArray(data.items) ? data.items : []).map((item) => {
     const repoFullName = String(item.repository_url ?? "").split("/repos/")[1] ?? "";
@@ -192,8 +206,11 @@ function buildPrIssuePrompt(themeName, githubId) {
   ];
 }
 
-function buildPrIssueCommand(githubId, lineCount) {
-  return `gh search issues --author=${githubId} --include-prs --sort=updated -L ${lineCount}`;
+export function buildPrIssueCommand(githubId, lineCount, state) {
+  const normalized = normalizePrIssueState(state);
+  if (normalized === "merged") return `gh search prs --author=${githubId} --merged --sort=updated -L ${lineCount}`;
+  const stateQualifier = normalized ? `--state=${normalized}` : "";
+  return `gh search issues --author=${githubId} --include-prs ${stateQualifier} --sort=updated -L ${lineCount}`.replace(/  +/g, " ").trim();
 }
 
 function createAnimationCss(timeline, rowCount) {
@@ -238,7 +255,7 @@ export async function generatePrIssueSvg(themeName, githubId, options = {}) {
   }
 
   const lineCount = resolveLineCount(options.lines);
-  const { items, totalCount } = await fetchRecentItems(githubId, lineCount);
+  const { items, totalCount } = await fetchRecentItems(githubId, lineCount, options.state);
   if (isEditor(themeName)) {
     return renderEditorPrIssue({ items, totalCount }, { githubId, scale: options.scale, scheme: options.scheme, ide: options.ide, lines: lineCount });
   }
@@ -266,7 +283,7 @@ export async function generatePrIssueSvg(themeName, githubId, options = {}) {
   const rowFontSize = 13;
   const charW = rowFontSize * 0.62;
 
-  const commandText = buildPrIssueCommand(githubId, lineCount);
+  const commandText = buildPrIssueCommand(githubId, lineCount, options.state);
   const maxPromptCommandWidth = Math.max(
     ...["mac", "windows", "ubuntu"].map((themeVariant) => {
       const promptParts = buildPrIssuePrompt(themeVariant, githubId);
