@@ -1,0 +1,33 @@
+name: Release a backlog issue
+
+# Opens one drafted issue from .github/issue-backlog/ every day, so there is
+# always a fresh good first issue near the top of GitHub's "newest" lists.
+on:
+  schedule:
+    - cron: "0 4 * * *" # 04:00 UTC = 13:00 KST
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only print what would be opened"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Open the next backlog issue
+        run: node .github/scripts/release-backlog-issue.mjs
+        env:
+          # Set the ISSUE_BACKLOG_TOKEN secret to open issues as yourself instead of github-actions[bot].
+          GH_TOKEN: ${{ secrets.ISSUE_BACKLOG_TOKEN || secrets.GITHUB_TOKEN }}
+          ISSUES_PER_RUN: "1"
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
