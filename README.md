@@ -142,7 +142,7 @@ Each theme has its own color palette shared by every card: `mac` = One Dark with
 
 ### CLI
 
-Prints the contribution graph in your terminal and saves an SVG.
+Writes any card as an SVG file. For the contribution graph (the default `--type`) it also prints the graph in your terminal.
 
 ```bash
 npm install
@@ -151,15 +151,21 @@ npm run cli -- --user YOUR_GITHUB_ID --theme mac
 
 | Option | Required | Description |
 |--------|----------|-------------|
-| `--user` | ✅ | GitHub username |
+| `--user` | ✅ (optional for `skills`, and for `repo` / `contributors` with `--repo owner/name`) | GitHub username |
+| `--type` | ❌ (default: `graph`) | `graph` / `stats` / `top-lang` / `streak` / `git-log` / `pr-issue` / `dashboard` / `repo` / `contributors` / `lang-history` / `ascii` / `neofetch` / `skills` |
 | `--theme` | ❌ (default: `mac`) | `mac` / `windows` / `ubuntu` / `win98` / `winxp` / `editor` |
 | `--scheme` | ❌ (default: `dark`) | `dark` / `light` (`editor` theme only) |
 | `--ide` | ❌ (default: `vscode`) | `vscode` / `intellij` (`editor` theme only) |
-| `--output` | ❌ | Output file (default: `{theme}_style.svg`) |
+| `--output` | ❌ | Output file (default: `{theme}_style.svg` for `graph`, `{type}_{theme}.svg` for other types) |
+
+Card options use the same names and ranges as the [query parameters](#embedding-in-github-profile--readme): `--repo`, `--top`, `--exclude`, `--lines`, `--state`, `--years`, `--icons` (alias `-i`), `--perline`, `--labels`, `--color`, `--cols`, `--scale`. `--color` on its own turns colour on.
 
 ```bash
 npm run cli -- --user seuthootdev --theme mac
 npm run cli -- --user torvalds --theme ubuntu --output ubuntu_style.svg
+npm run cli -- --user torvalds --type stats
+npm run cli -- --type skills -i js,ts,react --output skills.svg
+npm run cli -- --type repo --repo OWNER/REPO --theme win98
 ```
 
 ### API
