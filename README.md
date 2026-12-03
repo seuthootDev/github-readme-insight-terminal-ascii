@@ -214,7 +214,7 @@ https://github-readme-insight-terminal-asci.vercel.app/svg/skills?i=ICON1,ICON2,
 |-------|----------|-------------|
 | `user` | ✅ (optional for `repo` / `contributors` when `repo=owner/name`; optional for `skills`, only names the prompt) | GitHub username (`@name` or a `github.com/name` profile URL also works) |
 | `theme` | ❌ (default: `mac`) | `mac` / `windows` / `ubuntu` / `win98` / `winxp` / `editor` |
-| `scheme` | ❌ (`editor` only, default: `dark`) | `dark` / `light`. Other themes ignore it |
+| `scheme` | ❌ (`editor` only, default: `dark`) | `dark` / `light`. Other themes ignore it. See [Match the reader's dark/light mode](#match-the-readers-darklight-mode) |
 | `ide` | ❌ (`editor` only, default: `vscode`) | `vscode` / `intellij` |
 | `top` | ❌ (`top-lang` only, default: `6`) | `6`–`12` |
 | `exclude` | ❌ (`top-lang` / `git-log`) | Comma-separated repo names to leave out of the language mix or commit list; case-insensitive (e.g. `dotfiles,my-blog`) |
@@ -245,6 +245,20 @@ https://github-readme-insight-terminal-asci.vercel.app/svg/skills?i=ICON1,ICON2,
 [![GitHub neofetch](https://github-readme-insight-terminal-asci.vercel.app/svg/neofetch?user=YOUR_GITHUB_ID&theme=mac&color=1)](https://github-readme-insight-terminal-asci.vercel.app/)
 [![Skills](https://github-readme-insight-terminal-asci.vercel.app/svg/skills?i=js,ts,react,nodejs,docker,postgres&theme=mac)](https://github-readme-insight-terminal-asci.vercel.app/)
 ```
+
+### Match the reader's dark/light mode
+
+GitHub shows a different image to dark-mode and light-mode readers when you wrap the card in `<picture>` with `prefers-color-scheme`:
+
+```html
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-insight-terminal-asci.vercel.app/svg/stats?user=YOUR_ID&theme=editor&scheme=dark" />
+  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-insight-terminal-asci.vercel.app/svg/stats?user=YOUR_ID&theme=editor&scheme=light" />
+  <img alt="GitHub stats" src="https://github-readme-insight-terminal-asci.vercel.app/svg/stats?user=YOUR_ID&theme=editor&scheme=dark" />
+</picture>
+```
+
+This works with any card type and any pair of themes, e.g. `theme=mac` for dark mode and `theme=win98` for light mode.
 
 ---
 
