@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 import fs from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
 import {
   DAY_LABELS,
@@ -10,42 +9,71 @@ import {
   buildMonthLine,
   getGraphRange,
   levelFromCount,
-  normalizeUser,
   toIsoDate
 } from "./constants.js";
 import { fetchContributions, sumContributions } from "./githubContributions.js";
-import { generateSvg } from "./renderer.js";
+import { generateSvg, getAvailableRenderTypes } from "./renderer.js";
+import { parseCardOptions } from "./cardOptions.js";
 import { THEMES } from "./themes.js";
 
+const DEFAULT_TYPE = "graph";
+
+// Card options use the URL parameter names (see parseCardOptions); -i is short for --icons.
+const VALUE_FLAGS = new Set([
+  "user", "theme", "type", "output", "scheme", "ide",
+  "repo", "top", "lines", "years", "icons", "perline", "cols", "scale", "state", "exclude", "labels"
+]);
+
 function parseArgs(argv) {
-  const args = { theme: "mac" };
+  const args = { theme: "mac", type: DEFAULT_TYPE, query: {} };
   for (let i = 2; i < argv.length; i += 1) {
     const token = argv[i];
-    if (token === "--user") {
-      args.user = normalizeUser(argv[i + 1]);
-      i += 1;
-    } else if (token === "--theme") {
-      args.theme = String(argv[i + 1] ?? "mac").trim().toLowerCase() || "mac";
-      i += 1;
-    } else if (token === "--ide") {
-      args.ide = argv[i + 1];
-      i += 1;
-    } else if (token === "--scheme") {
-      args.scheme = argv[i + 1];
-      i += 1;
-    } else if (token === "--output") {
-      args.output = argv[i + 1];
-      i += 1;
-    } else if (token === "--help" || token === "-h") {
+    const name = token === "-i" ? "icons" : token.startsWith("--") ? token.slice(2) : null;
+    if (token === "--help" || token === "-h") {
       args.help = true;
+    } else if (name === "color") {
+      // --color on its own turns colour on; --color 0 / --color false turns it off.
+      const next = argv[i + 1];
+      if (next !== undefined && !next.startsWith("-")) {
+        args.query.color = next;
+        i += 1;
+      } else {
+        args.query.color = "1";
+      }
+    } else if (VALUE_FLAGS.has(name)) {
+      args.query[name] = argv[i + 1];
+      i += 1;
     }
   }
+  args.theme = String(args.query.theme ?? "mac").trim().toLowerCase() || "mac";
+  args.type = String(args.query.type ?? DEFAULT_TYPE).trim().toLowerCase() || DEFAULT_TYPE;
+  args.output = args.query.output;
   return args;
 }
 
 function printHelp() {
-  console.log("GitHub graph ASCII art generator (Node.js)");
-  console.log("Usage: node src/cli.js --user YOUR_GITHUB_ID [--theme mac] [--scheme dark|light] [--ide vscode|intellij] [--output file.svg]");
+  console.log("GitHub README Insight Terminal ASCII: write any card as an SVG file (Node.js)");
+  console.log("Usage: node src/cli.js --user YOUR_GITHUB_ID [--type graph] [--theme mac] [--output file.svg] [card options]");
+  console.log("");
+  console.log("  --type <name>          Card to write (default: graph)");
+  console.log("  --theme <name>         Theme (default: mac)");
+  console.log("  --scheme dark|light    Colour scheme (editor theme only)");
+  console.log("  --ide vscode|intellij  IDE look (editor theme only)");
+  console.log("  --output <file>        Output file (default: {theme}_style.svg for graph, {type}_{theme}.svg otherwise)");
+  console.log("  --repo owner/name      repo / contributors card (makes --user optional)");
+  console.log("  --top <6-12>           top-lang: languages shown");
+  console.log("  --exclude a,b          top-lang / git-log: repos to leave out");
+  console.log("  --lines <3-15>         git-log / pr-issue: rows");
+  console.log("  --state <state>        pr-issue: open, closed or merged");
+  console.log("  --years <3-10>         lang-history: years shown");
+  console.log("  -i, --icons a,b,c      skills: icon names (makes --user optional)");
+  console.log("  --perline <1-12>       skills: icons per row");
+  console.log("  --labels 0             skills: hide the name under each icon");
+  console.log("  --color                ascii / neofetch: colour output");
+  console.log("  --cols <24-140>        ascii: width in characters");
+  console.log("  --scale <0.05-3>       Size multiplier");
+  console.log("");
+  console.log(`Types: ${getAvailableRenderTypes().join(", ")}`);
   console.log(`Themes: ${Object.keys(THEMES).join(", ")}`);
 }
 
@@ -95,7 +123,16 @@ async function main() {
     return;
   }
 
-  if (!args.user) {
+  if (!getAvailableRenderTypes().includes(args.type)) {
+    console.error(`Unknown type: ${args.type}`);
+    console.error(`Use one of: ${getAvailableRenderTypes().join(", ")}`);
+    process.exitCode = 1;
+    return;
+  }
+
+  const { user, ...options } = parseCardOptions(args.query);
+  // Like the server: skills needs no account, and repo/contributors can take the owner from --repo owner/name.
+  if (!user && args.type !== "skills") {
     printHelp();
     process.exitCode = 1;
     return;
@@ -109,15 +146,18 @@ async function main() {
   }
 
   try {
-    const contributions = await fetchContributions(args.user);
-    printGrid(contributions, THEMES[args.theme].palette);
+    // The coloured terminal preview only exists for the contribution graph.
+    if (args.type === "graph") {
+      const contributions = await fetchContributions(user);
+      printGrid(contributions, THEMES[args.theme].palette);
+    }
 
-    const svg = await generateSvg({ type: "graph", themeName: args.theme, githubId: args.user, scheme: args.scheme, ide: args.ide });
-    const output = args.output ?? `${args.theme}_style.svg`;
+    const svg = await generateSvg({ type: args.type, themeName: args.theme, githubId: user, ...options });
+    // graph keeps its original file name so existing scripts keep working.
+    const output = args.output ?? (args.type === "graph" ? `${args.theme}_style.svg` : `${args.type}_${args.theme}.svg`);
     await fs.writeFile(output, svg, "utf-8");
 
-    const cwd = path.dirname(fileURLToPath(import.meta.url));
-    console.log(`\nSaved SVG: ${path.resolve(cwd, "..", output)}`);
+    console.log(`${args.type === "graph" ? "\n" : ""}Saved SVG: ${path.resolve(output)}`);
   } catch (error) {
     console.error(String(error?.message ?? error));
     process.exitCode = 1;

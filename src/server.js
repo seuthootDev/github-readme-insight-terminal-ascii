@@ -6,7 +6,7 @@ import express from "express";
 import { generateErrorSvg } from "./errorCard.js";
 import { generateSvg, getAvailableRenderTypes } from "./renderer.js";
 import { createTtlCache } from "./cache.js";
-import { normalizeUser } from "./constants.js";
+import { parseCardOptions } from "./cardOptions.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 try {
@@ -70,52 +70,9 @@ function sendErrorCard(res, { theme, user, type, message, scheme, ide }) {
 }
 
 async function handleSvgRequest(req, res, forcedType = null) {
-  const repo = String(req.query.repo ?? "").trim() || undefined;
-  // The repo and contributors cards can take everything from repo=owner/name, so user becomes optional there.
-  const user = normalizeUser(req.query.user) || (repo?.includes("/") ? repo.split("/")[0] : "");
+  const { user, repo, topN, scale, color, cols, lines, state, years, icons, perline, labels, excludeRepos, scheme, ide } = parseCardOptions(req.query);
   const theme = String(req.query.theme ?? "mac").trim().toLowerCase() || "mac";
   const renderType = String(forcedType ?? req.params.type ?? "graph").trim().toLowerCase();
-  const topRaw = req.query.top;
-  const topParsed = Number.parseInt(String(topRaw ?? ""), 10);
-  const topN = Number.isNaN(topParsed) ? undefined : Math.min(12, Math.max(6, topParsed));
-  const scaleRaw = req.query.scale;
-  const scaleParsed = Number.parseFloat(String(scaleRaw ?? ""));
-  const scale = Number.isFinite(scaleParsed) ? scaleParsed : undefined;
-  const colorRaw = String(req.query.color ?? req.query.mode ?? "").trim().toLowerCase();
-  const color = colorRaw
-    ? ["1", "true", "yes", "on", "color"].includes(colorRaw)
-    : undefined;
-  const colsRaw = req.query.cols ?? req.query.size;
-  const colsParsed = Number.parseInt(String(colsRaw ?? ""), 10);
-  const cols = Number.isNaN(colsParsed) ? undefined : colsParsed;
-  const linesParsed = Number.parseInt(String(req.query.lines ?? ""), 10);
-  const lines = Number.isNaN(linesParsed) ? undefined : linesParsed;
-  const stateRaw = String(req.query.state ?? "").trim().toLowerCase();
-  const state = ["open", "closed", "merged"].includes(stateRaw) ? stateRaw : undefined;
-  const yearsParsed = Number.parseInt(String(req.query.years ?? ""), 10);
-  const years = Number.isNaN(yearsParsed) ? undefined : yearsParsed;
-
-  const iconsRaw = String(req.query.i ?? req.query.icons ?? "").trim();
-  const icons = iconsRaw || undefined;
-  const perlineParsed = Number.parseInt(String(req.query.perline ?? ""), 10);
-  const perline = Number.isNaN(perlineParsed) ? undefined : perlineParsed;
-  const labelsRaw = String(req.query.labels ?? "").trim().toLowerCase();
-  const labels = labelsRaw ? !["0", "false", "no", "off"].includes(labelsRaw) : undefined;
-  // top-lang can leave out repositories that skew the language mix. Names are
-  // case-insensitive; owner/name is accepted too and compared by repo name.
-  const excludeRaw = String(req.query.exclude ?? "").trim();
-  const excludeRepos = excludeRaw
-    ? [...new Set(excludeRaw.split(",")
-      .map((name) => name.trim().replace(/^.*\//, "").toLowerCase())
-      .filter(Boolean))]
-    : undefined;
-
-  // Colour scheme for themes that have one (editor): dark by default, light on request.
-  const schemeRaw = String(req.query.scheme ?? "").trim().toLowerCase();
-  const scheme = schemeRaw === "light" ? "light" : schemeRaw === "dark" ? "dark" : undefined;
-  // Which IDE the editor theme imitates: VS Code by default, IntelliJ on request.
-  const ideRaw = String(req.query.ide ?? "").trim().toLowerCase();
-  const ide = ideRaw === "intellij" ? "intellij" : undefined;
 
   const safeTheme = THEMES[theme] ? theme : "mac";
 
