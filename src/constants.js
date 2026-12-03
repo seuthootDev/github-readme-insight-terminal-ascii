@@ -10,6 +10,19 @@ export function normalizeUser(input) {
     .replace(/^@/, "");
 }
 
+const EMPTY_EXCLUDED_REPOS = new Set();
+
+// Accepts "repo1,repo2", an array, or owner/name entries; comparison is by repo name.
+// Shared by the cards that take exclude= (top-lang, git-log).
+export function normalizeExcludedRepos(input) {
+  if (!input) return EMPTY_EXCLUDED_REPOS;
+  const values = Array.isArray(input) ? input : String(input).split(",");
+  const names = values
+    .map((value) => String(value).trim().replace(/^.*\//, "").toLowerCase())
+    .filter(Boolean);
+  return names.length > 0 ? new Set(names) : EMPTY_EXCLUDED_REPOS;
+}
+
 export function levelFromCount(count) {
   if (count <= 0) return 0;
   if (count <= 3) return 1;

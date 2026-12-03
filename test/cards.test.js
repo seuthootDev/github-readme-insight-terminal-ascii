@@ -48,6 +48,7 @@ const CASES = [
   ["top-lang-mac-exclude", { type: "top-lang", themeName: "mac", exclude: "gravita" }],
   ["streak-ubuntu", { type: "streak", themeName: "ubuntu" }],
   ["git-log-mac", { type: "git-log", themeName: "mac" }],
+  ["git-log-mac-exclude", { type: "git-log", themeName: "mac", exclude: "awesome-ascii" }],
   ["pr-issue-mac", { type: "pr-issue", themeName: "mac" }],
   ["repo-mac", { type: "repo", themeName: "mac", repo: REPO }],
   ["lang-history-mac", { type: "lang-history", themeName: "mac" }],
