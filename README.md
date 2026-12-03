@@ -223,7 +223,7 @@ https://github-readme-insight-terminal-asci.vercel.app/svg/skills?i=ICON1,ICON2,
 | `scheme` | ❌ (`editor` only, default: `dark`) | `dark` / `light`. Other themes ignore it. See [Match the reader's dark/light mode](#match-the-readers-darklight-mode) |
 | `ide` | ❌ (`editor` only, default: `vscode`) | `vscode` / `intellij` |
 | `top` | ❌ (`top-lang` only, default: `6`) | `6`–`12` |
-| `exclude` | ❌ (`top-lang` / `git-log`) | Comma-separated repo names to leave out of the language mix or commit list; case-insensitive (e.g. `dotfiles,my-blog`) |
+| `exclude` | ❌ (`top-lang` / `git-log` / `neofetch` / `dashboard`) | Comma-separated repo names to leave out of the language mix or commit list; case-insensitive (e.g. `dotfiles,my-blog`) |
 | `color` | ❌ (`ascii` / `neofetch`, default: mono) | `1` / `true` / `color` (alias: `mode`) |
 | `lines` | ❌ (`git-log` / `pr-issue`, default: `8`) | Number of rows `3`–`15` |
 | `state` | ❌ (`pr-issue` only, default: all) | `open`, `closed`, or `merged`; unknown values keep all states |

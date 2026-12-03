@@ -8,7 +8,7 @@ import { renderWin98Neofetch } from "./win98/neofetch.js";
 import { withSkin } from "./win98/skin.js";
 import { renderEditorNeofetch } from "./editor/neofetch.js";
 import { vectorIconPaths } from "./editor/skills.js";
-import { REDUCED_MOTION_CSS } from "./constants.js";
+import { REDUCED_MOTION_CSS, normalizeExcludedRepos } from "./constants.js";
 
 const GITHUB_API_BASE = "https://api.github.com";
 
@@ -210,6 +210,10 @@ function truncate(text, max) {
   return `${value.slice(0, Math.max(0, max - 3))}...`;
 }
 
+function repoName(repo) {
+  return String(repo?.name ?? repo?.full_name ?? "").replace(/^.*\//, "").toLowerCase();
+}
+
 function topLanguages(repos, limit = 3) {
   const counts = new Map();
   for (const repo of repos) {
@@ -222,7 +226,7 @@ function topLanguages(repos, limit = 3) {
     .map(([language]) => language);
 }
 
-async function fetchNeofetchData(username) {
+async function fetchNeofetchData(username, excludedRepos = normalizeExcludedRepos()) {
   // Contributions are scraped unauthenticated from github.com and reliably 404
   // for a nonexistent user, so it's left unwrapped as the existence check.
   // Everything else degrades gracefully (partial=true) if the API is flaky.
@@ -248,7 +252,10 @@ async function fetchNeofetchData(username) {
   const login = profile?.login || username;
   const name = profile?.name || login;
   const totalStars = repos.reduce((acc, repo) => acc + Number(repo.stargazers_count ?? 0), 0);
-  const languages = topLanguages(repos, 3);
+  const langRepos = excludedRepos.size
+    ? repos.filter((repo) => !excludedRepos.has(repoName(repo)))
+    : repos;
+  const languages = topLanguages(langRepos, 3);
 
   return {
     login,
@@ -477,7 +484,8 @@ export async function generateNeofetchSvg(themeName, githubId, options = {}) {
   }
 
   const color = resolveColorMode(options.color ?? options.mode);
-  const data = await fetchNeofetchData(githubId);
+  const excludedRepos = normalizeExcludedRepos(options.excludeRepos ?? options.exclude);
+  const data = await fetchNeofetchData(githubId, excludedRepos);
   if (isEditor(themeName)) {
     const logoPath = (await vectorIconPaths()).get("github") ?? null;
     return renderEditorNeofetch(data, { githubId, scale: options.scale, scheme: options.scheme, ide: options.ide, logoPath });
