@@ -6,7 +6,7 @@ import { THEMES, isEditor, isWin98 } from "./themes.js";
 import { renderWin98GitLog } from "./win98/gitLog.js";
 import { withSkin } from "./win98/skin.js";
 import { renderEditorGitLog } from "./editor/gitLog.js";
-import { REDUCED_MOTION_CSS } from "./constants.js";
+import { REDUCED_MOTION_CSS, normalizeExcludedRepos } from "./constants.js";
 
 const GITHUB_API_BASE = "https://api.github.com";
 const ASCII_ACCENT = "░▒▓█▓▒░";
@@ -117,7 +117,8 @@ async function fetchJson(url) {
 
 // Repos come from the user's own activity (events + owned repos), not commit search:
 // search matches spoofed author emails and has a tight secondary rate limit.
-async function fetchCandidateRepos(githubId) {
+// Excluded repos are dropped here, before any commits are requested for them.
+async function fetchCandidateRepos(githubId, excludedRepos = normalizeExcludedRepos()) {
   const user = encodeURIComponent(githubId);
   const [eventsResult, reposResult] = await Promise.allSettled([
     fetchJson(`${GITHUB_API_BASE}/users/${user}/events/public?per_page=100`),
@@ -142,11 +143,13 @@ async function fetchCandidateRepos(githubId) {
   if (reposResult.status === "fulfilled") {
     for (const repo of reposResult.value) add(repo.full_name);
   }
-  return repos.slice(0, MAX_REPOS);
+  return repos
+    .slice(0, MAX_REPOS)
+    .filter((fullName) => !excludedRepos.has(fullName.replace(/^.*\//, "").toLowerCase()));
 }
 
-async function fetchRecentCommits(githubId, lineCount) {
-  const repos = await fetchCandidateRepos(githubId);
+async function fetchRecentCommits(githubId, lineCount, excludedRepos) {
+  const repos = await fetchCandidateRepos(githubId, excludedRepos);
   const author = encodeURIComponent(githubId);
   const results = await Promise.allSettled(
     repos.map((repo) => fetchJson(`${GITHUB_API_BASE}/repos/${repo}/commits?author=${author}&per_page=${lineCount}`))
@@ -277,7 +280,8 @@ export async function generateGitLogSvg(themeName, githubId, options = {}) {
   }
 
   const lineCount = resolveLineCount(options.lines);
-  const commits = await fetchRecentCommits(githubId, lineCount);
+  const excludedRepos = normalizeExcludedRepos(options.excludeRepos ?? options.exclude);
+  const commits = await fetchRecentCommits(githubId, lineCount, excludedRepos);
   if (isEditor(themeName)) {
     return renderEditorGitLog({ commits }, { githubId, scale: options.scale, scheme: options.scheme, ide: options.ide, lines: lineCount });
   }

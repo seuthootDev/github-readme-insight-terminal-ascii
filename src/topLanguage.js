@@ -6,7 +6,7 @@ import { THEMES, isEditor, isWin98 } from "./themes.js";
 import { renderWin98TopLang } from "./win98/topLang.js";
 import { withSkin } from "./win98/skin.js";
 import { renderEditorTopLang } from "./editor/topLang.js";
-import { REDUCED_MOTION_CSS } from "./constants.js";
+import { REDUCED_MOTION_CSS, normalizeExcludedRepos } from "./constants.js";
 
 const GITHUB_API_BASE = "https://api.github.com";
 const GITHUB_GRAPHQL_URL = "https://api.github.com/graphql";
@@ -128,18 +128,6 @@ function clampTopN(input) {
   const parsed = Number.parseInt(String(input ?? "6"), 10);
   if (Number.isNaN(parsed)) return 6;
   return Math.min(12, Math.max(6, parsed));
-}
-
-const EMPTY_EXCLUDED_REPOS = new Set();
-
-// Accepts "repo1,repo2", an array, or owner/name entries; comparison is by repo name.
-function normalizeExcludedRepos(input) {
-  if (!input) return EMPTY_EXCLUDED_REPOS;
-  const values = Array.isArray(input) ? input : String(input).split(",");
-  const names = values
-    .map((value) => String(value).trim().replace(/^.*\//, "").toLowerCase())
-    .filter(Boolean);
-  return names.length > 0 ? new Set(names) : EMPTY_EXCLUDED_REPOS;
 }
 
 function repoName(repo) {
@@ -379,7 +367,7 @@ async function fetchAllRepoLanguageEdges(username) {
   return repos;
 }
 
-function aggregateLanguages(repos, excludedRepos = EMPTY_EXCLUDED_REPOS) {
+function aggregateLanguages(repos, excludedRepos = normalizeExcludedRepos()) {
   const languageMap = new Map();
 
   for (const repo of repos) {
@@ -408,7 +396,7 @@ function aggregateLanguages(repos, excludedRepos = EMPTY_EXCLUDED_REPOS) {
   return rows;
 }
 
-function aggregateLanguageEdges(repos, excludedRepos = EMPTY_EXCLUDED_REPOS) {
+function aggregateLanguageEdges(repos, excludedRepos = normalizeExcludedRepos()) {
   const languageMap = new Map();
 
   for (const repo of repos) {
