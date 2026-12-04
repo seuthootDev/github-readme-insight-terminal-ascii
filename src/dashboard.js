@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { addDays, toIsoDate, REDUCED_MOTION_CSS } from "./constants.js";
+import { addDays, toIsoDate, REDUCED_MOTION_CSS, normalizeExcludedRepos } from "./constants.js";
 import { fetchContributions, sumContributions } from "./githubContributions.js";
 import { THEMES, isEditor, isWin98 } from "./themes.js";
 import { renderWin98Dashboard } from "./win98/dashboard.js";
@@ -208,6 +208,10 @@ function computeStreaks(contributions) {
   return { current, longest };
 }
 
+function repoName(repo) {
+  return String(repo?.name ?? repo?.full_name ?? "").replace(/^.*\//, "").toLowerCase();
+}
+
 function aggregateLanguages(repos) {
   const counts = new Map();
   for (const repo of repos) {
@@ -224,7 +228,7 @@ function aggregateLanguages(repos) {
   return top.map(([name, count]) => ({ name, pct: Math.round((count / total) * 100) }));
 }
 
-async function fetchDashboardData(username) {
+async function fetchDashboardData(username, excludedRepos = normalizeExcludedRepos()) {
   // The contribution calendar 404s for a nonexistent user, so it stays unwrapped
   // as the existence check; the API calls below degrade to "n/a" on failure.
   let contributions;
@@ -258,7 +262,9 @@ async function fetchDashboardData(username) {
     contributions,
     contributionsYear: sumContributions(contributions),
     streak: computeStreaks(contributions),
-    languages: repos ? aggregateLanguages(repos) : []
+    languages: repos
+      ? aggregateLanguages(excludedRepos.size ? repos.filter((repo) => !excludedRepos.has(repoName(repo))) : repos)
+      : []
   };
 }
 
@@ -526,7 +532,8 @@ export async function generateDashboardSvg(themeName, githubId, options = {}) {
   }
   const palette = PALETTES[themeName];
 
-  const data = await fetchDashboardData(githubId);
+  const excludedRepos = normalizeExcludedRepos(options.excludeRepos ?? options.exclude);
+  const data = await fetchDashboardData(githubId, excludedRepos);
   if (isEditor(themeName)) {
     const avatar = await avatarDataUri(sizedAvatarUrl(data.avatarUrl), 112);
     return renderEditorDashboard(data, { avatar, githubId, scale: options.scale, scheme: options.scheme, ide: options.ide, languageColors: LANGUAGE_COLORS });
