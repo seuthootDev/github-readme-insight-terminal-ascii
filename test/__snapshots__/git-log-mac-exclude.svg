@@ -72,62 +72,62 @@
 <line x1="194" y1="168" x2="194" y2="398" stroke="#30363d"/>
 <g class="log-row row-0">
 <text x="214" y="186" font-size="13" font-family="Consolas, Menlo, monospace" fill="#98c379" font-weight="700">*</text>
-<text x="230.12" y="186" font-size="13" font-family="Consolas, Menlo, monospace" fill="#e5c07b">72f513a</text>
-<text x="294.6" y="186" font-size="13" font-family="Consolas, Menlo, monospace"><tspan fill="#e5c07b">(</tspan><tspan fill="#56b6c2">seuthootDev</tspan><tspan fill="#e5c07b">)</tspan></text>
-<text x="447.74" y="186" font-size="13" font-family="Consolas, Menlo, monospace" fill="#c5c8c6">Merge pull request #1 from seuthoo…</text>
-<text x="806" y="186" font-size="12" font-family="Consolas, Menlo, monospace" fill="#8b949e" text-anchor="end">7d ago</text>
+<text x="230.12" y="186" font-size="13" font-family="Consolas, Menlo, monospace" fill="#e5c07b">e343400</text>
+<text x="294.6" y="186" font-size="13" font-family="Consolas, Menlo, monospace"><tspan fill="#e5c07b">(</tspan><tspan fill="#56b6c2">roypriyanshu02/…</tspan><tspan fill="#e5c07b">)</tspan></text>
+<text x="447.74" y="186" font-size="13" font-family="Consolas, Menlo, monospace" fill="#c5c8c6">add(tool): GitHub README Insight T…</text>
+<text x="806" y="186" font-size="12" font-family="Consolas, Menlo, monospace" fill="#8b949e" text-anchor="end">6d ago</text>
 </g>
 <g class="log-row row-1">
 <text x="214" y="210" font-size="13" font-family="Consolas, Menlo, monospace" fill="#98c379" font-weight="700">*</text>
-<text x="230.12" y="210" font-size="13" font-family="Consolas, Menlo, monospace" fill="#e5c07b">fae1ab0</text>
+<text x="230.12" y="210" font-size="13" font-family="Consolas, Menlo, monospace" fill="#e5c07b">72f513a</text>
 <text x="294.6" y="210" font-size="13" font-family="Consolas, Menlo, monospace"><tspan fill="#e5c07b">(</tspan><tspan fill="#56b6c2">seuthootDev</tspan><tspan fill="#e5c07b">)</tspan></text>
-<text x="447.74" y="210" font-size="13" font-family="Consolas, Menlo, monospace" fill="#c5c8c6">docs: link open source projects</text>
+<text x="447.74" y="210" font-size="13" font-family="Consolas, Menlo, monospace" fill="#c5c8c6">Merge pull request #1 from seuthoo…</text>
 <text x="806" y="210" font-size="12" font-family="Consolas, Menlo, monospace" fill="#8b949e" text-anchor="end">7d ago</text>
 </g>
 <g class="log-row row-2">
 <text x="214" y="234" font-size="13" font-family="Consolas, Menlo, monospace" fill="#98c379" font-weight="700">*</text>
-<text x="230.12" y="234" font-size="13" font-family="Consolas, Menlo, monospace" fill="#e5c07b">cf348a2</text>
+<text x="230.12" y="234" font-size="13" font-family="Consolas, Menlo, monospace" fill="#e5c07b">fae1ab0</text>
 <text x="294.6" y="234" font-size="13" font-family="Consolas, Menlo, monospace"><tspan fill="#e5c07b">(</tspan><tspan fill="#56b6c2">seuthootDev</tspan><tspan fill="#e5c07b">)</tspan></text>
-<text x="447.74" y="234" font-size="13" font-family="Consolas, Menlo, monospace" fill="#c5c8c6">Update README.md</text>
+<text x="447.74" y="234" font-size="13" font-family="Consolas, Menlo, monospace" fill="#c5c8c6">docs: link open source projects</text>
 <text x="806" y="234" font-size="12" font-family="Consolas, Menlo, monospace" fill="#8b949e" text-anchor="end">7d ago</text>
 </g>
 <g class="log-row row-3">
 <text x="214" y="258" font-size="13" font-family="Consolas, Menlo, monospace" fill="#98c379" font-weight="700">*</text>
-<text x="230.12" y="258" font-size="13" font-family="Consolas, Menlo, monospace" fill="#e5c07b">b7a535d</text>
+<text x="230.12" y="258" font-size="13" font-family="Consolas, Menlo, monospace" fill="#e5c07b">cf348a2</text>
 <text x="294.6" y="258" font-size="13" font-family="Consolas, Menlo, monospace"><tspan fill="#e5c07b">(</tspan><tspan fill="#56b6c2">seuthootDev</tspan><tspan fill="#e5c07b">)</tspan></text>
 <text x="447.74" y="258" font-size="13" font-family="Consolas, Menlo, monospace" fill="#c5c8c6">Update README.md</text>
 <text x="806" y="258" font-size="12" font-family="Consolas, Menlo, monospace" fill="#8b949e" text-anchor="end">7d ago</text>
 </g>
 <g class="log-row row-4">
 <text x="214" y="282" font-size="13" font-family="Consolas, Menlo, monospace" fill="#98c379" font-weight="700">*</text>
-<text x="230.12" y="282" font-size="13" font-family="Consolas, Menlo, monospace" fill="#e5c07b">904f8b4</text>
+<text x="230.12" y="282" font-size="13" font-family="Consolas, Menlo, monospace" fill="#e5c07b">b7a535d</text>
 <text x="294.6" y="282" font-size="13" font-family="Consolas, Menlo, monospace"><tspan fill="#e5c07b">(</tspan><tspan fill="#56b6c2">seuthootDev</tspan><tspan fill="#e5c07b">)</tspan></text>
 <text x="447.74" y="282" font-size="13" font-family="Consolas, Menlo, monospace" fill="#c5c8c6">Update README.md</text>
-<text x="806" y="282" font-size="12" font-family="Consolas, Menlo, monospace" fill="#8b949e" text-anchor="end">8d ago</text>
+<text x="806" y="282" font-size="12" font-family="Consolas, Menlo, monospace" fill="#8b949e" text-anchor="end">7d ago</text>
 </g>
 <g class="log-row row-5">
 <text x="214" y="306" font-size="13" font-family="Consolas, Menlo, monospace" fill="#98c379" font-weight="700">*</text>
-<text x="230.12" y="306" font-size="13" font-family="Consolas, Menlo, monospace" fill="#e5c07b">339ad66</text>
-<text x="294.6" y="306" font-size="13" font-family="Consolas, Menlo, monospace"><tspan fill="#e5c07b">(</tspan><tspan fill="#56b6c2">awesome-github-…</tspan><tspan fill="#e5c07b">)</tspan></text>
-<text x="447.74" y="306" font-size="13" font-family="Consolas, Menlo, monospace" fill="#c5c8c6">add(tool): Readme X Cards to Tools…</text>
-<text x="806" y="306" font-size="12" font-family="Consolas, Menlo, monospace" fill="#8b949e" text-anchor="end">12d ago</text>
+<text x="230.12" y="306" font-size="13" font-family="Consolas, Menlo, monospace" fill="#e5c07b">904f8b4</text>
+<text x="294.6" y="306" font-size="13" font-family="Consolas, Menlo, monospace"><tspan fill="#e5c07b">(</tspan><tspan fill="#56b6c2">seuthootDev</tspan><tspan fill="#e5c07b">)</tspan></text>
+<text x="447.74" y="306" font-size="13" font-family="Consolas, Menlo, monospace" fill="#c5c8c6">Update README.md</text>
+<text x="806" y="306" font-size="12" font-family="Consolas, Menlo, monospace" fill="#8b949e" text-anchor="end">8d ago</text>
 </g>
 <g class="log-row row-6">
 <text x="214" y="330" font-size="13" font-family="Consolas, Menlo, monospace" fill="#98c379" font-weight="700">*</text>
-<text x="230.12" y="330" font-size="13" font-family="Consolas, Menlo, monospace" fill="#e5c07b">7a00eee</text>
-<text x="294.6" y="330" font-size="13" font-family="Consolas, Menlo, monospace"><tspan fill="#e5c07b">(</tspan><tspan fill="#56b6c2">seuthootDev</tspan><tspan fill="#e5c07b">)</tspan></text>
-<text x="447.74" y="330" font-size="13" font-family="Consolas, Menlo, monospace" fill="#c5c8c6">Update README.md</text>
-<text x="806" y="330" font-size="12" font-family="Consolas, Menlo, monospace" fill="#8b949e" text-anchor="end">18d ago</text>
+<text x="230.12" y="330" font-size="13" font-family="Consolas, Menlo, monospace" fill="#e5c07b">339ad66</text>
+<text x="294.6" y="330" font-size="13" font-family="Consolas, Menlo, monospace"><tspan fill="#e5c07b">(</tspan><tspan fill="#56b6c2">awesome-github-…</tspan><tspan fill="#e5c07b">)</tspan></text>
+<text x="447.74" y="330" font-size="13" font-family="Consolas, Menlo, monospace" fill="#c5c8c6">add(tool): Readme X Cards to Tools…</text>
+<text x="806" y="330" font-size="12" font-family="Consolas, Menlo, monospace" fill="#8b949e" text-anchor="end">12d ago</text>
 </g>
 <g class="log-row row-7">
 <text x="214" y="354" font-size="13" font-family="Consolas, Menlo, monospace" fill="#98c379" font-weight="700">*</text>
-<text x="230.12" y="354" font-size="13" font-family="Consolas, Menlo, monospace" fill="#e5c07b">095c81a</text>
+<text x="230.12" y="354" font-size="13" font-family="Consolas, Menlo, monospace" fill="#e5c07b">7a00eee</text>
 <text x="294.6" y="354" font-size="13" font-family="Consolas, Menlo, monospace"><tspan fill="#e5c07b">(</tspan><tspan fill="#56b6c2">seuthootDev</tspan><tspan fill="#e5c07b">)</tspan></text>
 <text x="447.74" y="354" font-size="13" font-family="Consolas, Menlo, monospace" fill="#c5c8c6">Update README.md</text>
-<text x="806" y="354" font-size="12" font-family="Consolas, Menlo, monospace" fill="#8b949e" text-anchor="end">28d ago</text>
+<text x="806" y="354" font-size="12" font-family="Consolas, Menlo, monospace" fill="#8b949e" text-anchor="end">18d ago</text>
 </g>
 <line x1="214" y1="374" x2="806" y2="374" stroke="#30363d" stroke-dasharray="3,4"/>
-<text x="214" y="392" font-size="12" font-family="Consolas, Menlo, monospace" fill="#8b949e">8 recent commits across 2 active repos</text>
+<text x="214" y="392" font-size="12" font-family="Consolas, Menlo, monospace" fill="#8b949e">8 recent commits across 3 active repos</text>
 </g>
 <g class="line-bottom">
 <text x="44" y="442" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve" textLength="201.60000000000002" lengthAdjust="spacingAndGlyphs"><tspan fill="#98c379">seuthootDev@MacBook</tspan><tspan fill="#61afef"> ~ </tspan><tspan fill="#c5c8c6">% </tspan></text>

@@ -1,4 +1,4 @@
-import { normalizeUser } from "./constants.js";
+import { normalizeUser, normalizeExcludedRepos } from "./constants.js";
 
 // Turns URL query parameters (or CLI flags with the same names) into card options.
 // Shared by the server and the CLI so both parse and clamp every option the same way;
@@ -33,14 +33,10 @@ export function parseCardOptions(query = {}) {
   const perline = Number.isNaN(perlineParsed) ? undefined : perlineParsed;
   const labelsRaw = String(query.labels ?? "").trim().toLowerCase();
   const labels = labelsRaw ? !["0", "false", "no", "off"].includes(labelsRaw) : undefined;
-  // top-lang can leave out repositories that skew the language mix. Names are
+  // top-lang and git-log can leave out repositories. Names are
   // case-insensitive; owner/name is accepted too and compared by repo name.
-  const excludeRaw = String(query.exclude ?? "").trim();
-  const excludeRepos = excludeRaw
-    ? [...new Set(excludeRaw.split(",")
-      .map((name) => name.trim().replace(/^.*\//, "").toLowerCase())
-      .filter(Boolean))]
-    : undefined;
+  const excludeSet = normalizeExcludedRepos(query.exclude);
+  const excludeRepos = excludeSet.size > 0 ? [...excludeSet] : undefined;
 
   // Colour scheme for themes that have one (editor): dark by default, light on request.
   const schemeRaw = String(query.scheme ?? "").trim().toLowerCase();

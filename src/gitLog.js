@@ -131,8 +131,11 @@ async function fetchCandidateRepos(githubId, excludedRepos = normalizeExcludedRe
   const repos = [];
   const seen = new Set();
   const add = (fullName) => {
-    if (!fullName || seen.has(fullName.toLowerCase())) return;
-    seen.add(fullName.toLowerCase());
+    if (!fullName) return;
+    const lower = fullName.toLowerCase();
+    if (seen.has(lower)) return;
+    seen.add(lower);
+    if (excludedRepos.has(lower.replace(/^.*\//, ""))) return;
     repos.push(fullName);
   };
   if (eventsResult.status === "fulfilled") {
@@ -143,9 +146,7 @@ async function fetchCandidateRepos(githubId, excludedRepos = normalizeExcludedRe
   if (reposResult.status === "fulfilled") {
     for (const repo of reposResult.value) add(repo.full_name);
   }
-  return repos
-    .slice(0, MAX_REPOS)
-    .filter((fullName) => !excludedRepos.has(fullName.replace(/^.*\//, "").toLowerCase()));
+  return repos.slice(0, MAX_REPOS);
 }
 
 async function fetchRecentCommits(githubId, lineCount, excludedRepos) {
