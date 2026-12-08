@@ -11,6 +11,9 @@ import { generateSkillsSvg } from "./skillIcons.js";
 import { generateStatsSvg } from "./stats.js";
 import { generateStreakSvg } from "./streak.js";
 import { generateTopLanguageSvg } from "./topLanguage.js";
+import { REDUCED_MOTION_CSS, STATIC_CSS } from "./constants.js";
+import { ANIM_CSS as WIN98_ANIM_CSS, STATIC_CSS as WIN98_STATIC_CSS } from "./win98/kit.js";
+import { ANIM_CSS as EDITOR_ANIM_CSS, STATIC_CSS as EDITOR_STATIC_CSS } from "./editor/kit.js";
 
 const DEFAULT_RENDER_TYPE = "graph";
 
@@ -57,7 +60,8 @@ function resolveGenerateOptions(input, githubIdFallback) {
       excludeRepos: input.excludeRepos ?? input.exclude,
       state: input.state,
       scheme: input.scheme,
-      ide: input.ide
+      ide: input.ide,
+      animate: input.animate
     };
   }
 
@@ -78,17 +82,35 @@ function resolveGenerateOptions(input, githubIdFallback) {
     excludeRepos: undefined,
     state: undefined,
     scheme: undefined,
-    ide: undefined
+    ide: undefined,
+    animate: undefined
   };
 }
 
+// Each card family carries its own reduced-motion block; with animate=0 its rules apply
+// to every reader. Matching on the block (not the theme) picks the right rules for any card.
+const STATIC_RULES = [
+  [REDUCED_MOTION_CSS, STATIC_CSS],
+  [WIN98_ANIM_CSS, WIN98_STATIC_CSS],
+  [EDITOR_ANIM_CSS, EDITOR_STATIC_CSS]
+];
+
+// Shows the card's final frame by inserting the static rules before the first </style>.
+export function freezeAnimation(svg) {
+  const css = STATIC_RULES.filter(([marker]) => svg.includes(marker)).map(([, rules]) => rules).join("");
+  const at = svg.indexOf("</style>");
+  if (!css || at === -1) return svg;
+  return svg.slice(0, at) + css + svg.slice(at);
+}
+
 export async function generateSvg(input, githubIdFallback) {
-  const { type, themeName, githubId, topN, scale, color, cols, lines, repo, years, icons, perline, labels, excludeRepos, state, scheme, ide } = resolveGenerateOptions(input, githubIdFallback);
+  const { type, themeName, githubId, topN, scale, color, cols, lines, repo, years, icons, perline, labels, excludeRepos, state, scheme, ide, animate } = resolveGenerateOptions(input, githubIdFallback);
   const renderer = RENDERERS[type];
 
   if (!renderer) {
     throw new Error(`Unknown render type: ${type}. Use one of: ${getAvailableRenderTypes().join(", ")}`);
   }
 
-  return renderer(themeName, githubId, { topN, scale, color, cols, lines, repo, years, icons, perline, labels, excludeRepos, state, scheme, ide });
+  const svg = await renderer(themeName, githubId, { topN, scale, color, cols, lines, repo, years, icons, perline, labels, excludeRepos, state, scheme, ide });
+  return animate === false ? freezeAnimation(svg) : svg;
 }

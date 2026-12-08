@@ -44,6 +44,9 @@ export function parseCardOptions(query = {}) {
   // Which IDE the editor theme imitates: VS Code by default, IntelliJ on request.
   const ideRaw = String(query.ide ?? "").trim().toLowerCase();
   const ide = ideRaw === "intellij" ? "intellij" : undefined;
+  // animate=0 / false / off shows the final frame with no animation; anything else animates.
+  const animateRaw = String(query.animate ?? "").trim().toLowerCase();
+  const animate = ["0", "false", "off"].includes(animateRaw) ? false : undefined;
 
-  return { user, repo, topN, scale, color, cols, lines, state, years, icons, perline, labels, excludeRepos, scheme, ide };
+  return { user, repo, topN, scale, color, cols, lines, state, years, icons, perline, labels, excludeRepos, scheme, ide, animate };
 }

@@ -158,7 +158,7 @@ npm run cli -- --user YOUR_GITHUB_ID --theme mac
 | `--ide` | ❌ (default: `vscode`) | `vscode` / `intellij` (`editor` theme only) |
 | `--output` | ❌ | Output file (default: `{theme}_style.svg` for `graph`, `{type}_{theme}.svg` for other types) |
 
-Card options use the same names and ranges as the [query parameters](#embedding-in-github-profile--readme): `--repo`, `--top`, `--exclude`, `--lines`, `--state`, `--years`, `--icons` (alias `-i`), `--perline`, `--labels`, `--color`, `--cols`, `--scale`. `--color` on its own turns colour on.
+Card options use the same names and ranges as the [query parameters](#embedding-in-github-profile--readme): `--repo`, `--top`, `--exclude`, `--lines`, `--state`, `--years`, `--icons` (alias `-i`), `--perline`, `--labels`, `--color`, `--cols`, `--scale`, `--animate`. `--color` on its own turns colour on.
 
 ```bash
 npm run cli -- --user seuthootdev --theme mac
@@ -234,6 +234,7 @@ https://github-readme-insight-terminal-asci.vercel.app/svg/skills?i=ICON1,ICON2,
 | `labels` | ❌ (`skills` only, default: on) | `0` / `false` hides the name under each icon |
 | `cols` | ❌ (`ascii` only, default: `50`) | ASCII width `24`–`140` (alias: `size`) |
 | `scale` | ❌ (default: `1`, ascii: `0.28`) | Size multiplier `0.05`–`3` |
+| `animate` | ❌ (default: on) | `0` / `false` / `off` shows the final frame without animation, e.g. for screenshots or a calmer profile. Readers with "reduce motion" already get it |
 | `cache_seconds` | ❌ (default: server `CACHE_TTL_SECONDS`) | Keep a card cached longer, clamped to `CACHE_TTL_SECONDS`–`86400`. Ignored when caching is off |
 
 ```markdown

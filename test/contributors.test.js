@@ -48,7 +48,7 @@ test("draws one round ASCII avatar per human contributor, bots left out", async 
   assert.match(svg, />bob</);
   assert.doesNotMatch(svg, /dependabot/);
   assert.equal((svg.match(/class="line-who"/g) ?? []).length, 2);
-  assert.match(svg, /clip-path="url\(#avatar-clip-76\)"/);
+  assert.match(svg, /style="clip-path:url\(#avatar-clip-76\)"/);
   assert.match(svg, /textLength="76"/);
   assert.match(svg, /prefers-reduced-motion/);
 });

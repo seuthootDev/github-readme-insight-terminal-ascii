@@ -159,7 +159,9 @@ function renderAvatar(svg, person, grid, { cx, cy, layout, index }) {
   svg.push(`<circle cx="${cx}" cy="${cy}" r="${d / 2 + 1.5}" fill="#323842" stroke="#4b5263"/>`);
   if (grid) {
     // Each row is stretched to exactly d px, so the art lines up with the ring in any monospace font.
-    svg.push(`<g transform="translate(${cx} ${cy})" clip-path="url(#avatar-clip-${d})">`);
+    // The clip is set in style, not as an attribute: the reduced-motion / animate=0 rules lift every
+    // [clip-path] attribute (the typing clips), and the avatar must stay round.
+    svg.push(`<g transform="translate(${cx} ${cy})" style="clip-path:url(#avatar-clip-${d})">`);
     grid.forEach((cells, y) => {
       const spans = colorRuns(cells);
       const baseline = -d / 2 + y * (d / rows) + (d / rows) * 0.82;

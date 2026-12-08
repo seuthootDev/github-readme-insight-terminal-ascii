@@ -494,13 +494,18 @@ export const ICONS = {
   clock: skinnedIcon("clock", (x, y, px) => pix(CLOCK, x, y, PALETTE, px))
 };
 
+// Shows the final frame; shared by the reduced-motion block and animate=0 (STATIC_CSS).
+const STATIC_RULES = `
+    .w98-in, .w98-fade { animation: none !important; opacity: 1 !important; }`;
+
 export const ANIM_CSS = `
   .w98-in { opacity: 0; animation: w98-in 0.01s linear forwards; }
   .w98-fade { opacity: 0; animation: w98-in 0.3s linear forwards; }
   @keyframes w98-in { to { opacity: 1; } }
-  @media (prefers-reduced-motion: reduce) {
-    .w98-in, .w98-fade { animation: none !important; opacity: 1 !important; }
+  @media (prefers-reduced-motion: reduce) {${STATIC_RULES}
   }`;
+
+export const STATIC_CSS = STATIC_RULES;
 
 export function resolveScale(input) {
   const parsed = Number.parseFloat(String(input ?? "1"));

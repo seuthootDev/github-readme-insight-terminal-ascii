@@ -21,7 +21,7 @@ const DEFAULT_TYPE = "graph";
 // Card options use the URL parameter names (see parseCardOptions); -i is short for --icons.
 const VALUE_FLAGS = new Set([
   "user", "theme", "type", "output", "scheme", "ide",
-  "repo", "top", "lines", "years", "icons", "perline", "cols", "scale", "state", "exclude", "labels"
+  "repo", "top", "lines", "years", "icons", "perline", "cols", "scale", "state", "exclude", "labels", "animate"
 ]);
 
 function parseArgs(argv) {
@@ -72,6 +72,7 @@ function printHelp() {
   console.log("  --color                ascii / neofetch: colour output");
   console.log("  --cols <24-140>        ascii: width in characters");
   console.log("  --scale <0.05-3>       Size multiplier");
+  console.log("  --animate 0            Show the final frame without animation");
   console.log("");
   console.log(`Types: ${getAvailableRenderTypes().join(", ")}`);
   console.log(`Themes: ${Object.keys(THEMES).join(", ")}`);

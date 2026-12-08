@@ -1,5 +1,6 @@
 // Snapshot tests for every card type, rendered from recorded GitHub responses at a frozen time.
 import "./helpers/env.js";
+import assert from "node:assert/strict";
 import { after, mock, test } from "node:test";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -43,6 +44,7 @@ const CASES = [
   ["graph-windows", { type: "graph", themeName: "windows" }],
   ["graph-ubuntu", { type: "graph", themeName: "ubuntu" }],
   ["stats-mac", { type: "stats", themeName: "mac" }],
+  ["stats-mac-static", { type: "stats", themeName: "mac", animate: false }],
   ["stats-windows", { type: "stats", themeName: "windows" }],
   ["top-lang-mac", { type: "top-lang", themeName: "mac" }],
   ["top-lang-mac-exclude", { type: "top-lang", themeName: "mac", exclude: "gravita" }],
@@ -127,5 +129,21 @@ test("renders editor error card in both schemes and both IDEs", () => {
       const svg = generateErrorSvg("editor", { user: USER, type: "stats", message: "GitHub API rate limit exceeded.", scheme, ide });
       matchSnapshot(`error-editor${tag}-${scheme}`, svg);
     }
+  }
+});
+
+// animate=0: every card family gets the rules of its own reduced-motion block, for every reader.
+test("animate=0 freezes every card on its final frame", async () => {
+  const { STATIC_CSS } = await import("../src/constants.js");
+  const { STATIC_CSS: WIN98_STATIC_CSS } = await import("../src/win98/kit.js");
+  const { STATIC_CSS: EDITOR_STATIC_CSS } = await import("../src/editor/kit.js");
+  const expected = (theme) => (theme === "win98" || theme === "winxp" ? WIN98_STATIC_CSS : theme === "editor" ? EDITOR_STATIC_CSS : STATIC_CSS);
+  for (const [name, options] of CASES) {
+    if (options.animate === false) continue;
+    const animated = await generateSvg({ githubId: USER, ...options });
+    const still = await generateSvg({ githubId: USER, ...options, animate: false });
+    const at = animated.indexOf("</style>");
+    assert.ok(at !== -1, name);
+    assert.equal(still, animated.slice(0, at) + expected(options.themeName) + animated.slice(at), name);
   }
 });
