@@ -64,3 +64,16 @@ test("unknown repositories report a clear error", async (t) => {
   t.mock.method(globalThis, "fetch", async () => new Response(null, { status: 404 }));
   await assert.rejects(generateContributorsSvg("mac", "", { repo: "octo/nope" }), /repository not found/);
 });
+
+test("scale changes the output dimensions but preserves the natural viewBox", async (t) => {
+  mockGithub(t, []);
+  const card = (scale) => generateContributorsSvg("mac", "", { repo: "octo/repo", scale });
+  const dimensions = /<svg [^>]*width="(\d+)" height="(\d+)" viewBox="([^"]+)"/;
+  const [, width, height, viewBox] = (await card()).match(dimensions);
+  for (const [input, factor] of [[0.5, 0.5], [0, 0.05], [10, 3]]) {
+    const [, w, h, view] = (await card(input)).match(dimensions);
+    assert.equal(Number(w), Math.round(Number(width) * factor));
+    assert.equal(Number(h), Math.round(Number(height) * factor));
+    assert.equal(view, viewBox);
+  }
+});

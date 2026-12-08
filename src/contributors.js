@@ -178,7 +178,13 @@ function renderAvatar(svg, person, grid, { cx, cy, layout, index }) {
   svg.push(`</g>`);
 }
 
-export function buildContributorsSvg({ owner, name }, people, grids) {
+function resolveOutputScale(input) {
+  const parsed = Number.parseFloat(String(input ?? "1"));
+  if (!Number.isFinite(parsed)) return 1;
+  return Math.min(3, Math.max(0.05, parsed));
+}
+
+export function buildContributorsSvg({ owner, name }, people, grids, scale = 1) {
   const count = people.length;
   const layout = avatarLayout(Math.max(1, count));
   const d = layout.diameter;
@@ -192,12 +198,14 @@ export function buildContributorsSvg({ owner, name }, people, grids) {
   const top = 80;
   const width = Math.round(Math.max(420, padX * 2 + perRow * cellW - gapX));
   const height = Math.round(top + (count ? gridRows * rowH : 30) + 12);
+  const outputWidth = Math.round(width * scale);
+  const outputHeight = Math.round(height * scale);
   const gridLeft = (width - (perRow * cellW - gapX)) / 2;
   const title = `contributors — ${name}`;
   const path = name.length > 28 ? `${name.slice(0, 27)}…` : name;
 
   const svg = [];
-  svg.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeXml(`Contributors of ${owner}/${name}`)}">`);
+  svg.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${outputWidth}" height="${outputHeight}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeXml(`Contributors of ${owner}/${name}`)}">`);
   svg.push(`<title>${escapeXml(`Contributors of ${owner}/${name}`)}</title>`);
   svg.push(`<style>
   .line-who { opacity: 0; animation: show-who .35s ease forwards; }
@@ -229,5 +237,5 @@ export async function generateContributorsSvg(_themeName, githubId, options = {}
   const people = await fetchContributors(target.owner, target.name);
   const layout = avatarLayout(Math.max(1, people.length));
   const grids = await Promise.all(people.map((person) => loadAvatarGrid(person, layout)));
-  return buildContributorsSvg(target, people, grids);
+  return buildContributorsSvg(target, people, grids, resolveOutputScale(options.scale));
 }
