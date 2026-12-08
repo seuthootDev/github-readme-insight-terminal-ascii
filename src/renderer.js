@@ -3,6 +3,7 @@ import { generateContributorsSvg } from "./contributors.js";
 import { generateDashboardSvg } from "./dashboard.js";
 import { generateGitLogSvg } from "./gitLog.js";
 import { generateGraphSvg } from "./graph.js";
+import { generateHtopSvg } from "./htop.js";
 import { generateLangHistorySvg } from "./langHistory.js";
 import { generateNeofetchSvg } from "./neofetch.js";
 import { generatePrIssueSvg } from "./prIssue.js";
@@ -30,6 +31,7 @@ const RENDERERS = {
   repo: generateRepoCardSvg,
   contributors: generateContributorsSvg,
   "lang-history": generateLangHistorySvg,
+  htop: generateHtopSvg,
   skills: generateSkillsSvg
 };
 

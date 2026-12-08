@@ -12,7 +12,7 @@ Like [github-readme-stats](https://github.com/anuraghazra/github-readme-stats), 
 > **Card builder:** open **[github-readme-insight-terminal-asci.vercel.app](https://github-readme-insight-terminal-asci.vercel.app/)**, pick a card and theme, preview it live and copy the Markdown.
 
 - **Themes**: macOS Terminal / Windows PowerShell / Ubuntu GNOME / Windows 98 / Windows XP / Code editor (dark or light)
-- **Types**: contribution graph · stats · top languages · streak · git log · PRs & issues · repo · language history · ASCII avatar · GitHub neofetch · dashboard · skill icons
+- **Types**: contribution graph · stats · top languages · streak · git log · PRs & issues · repo · language history · htop · ASCII avatar · GitHub neofetch · dashboard · skill icons
 - **CLI**: Run locally to print the graph and save SVG
 - **API**: `GET /svg?user=USER&theme=...` (default graph) or `GET /svg/:type?user=USER&theme=...`
 - **Tooltip**: Hover contribution cells to see date and count
@@ -90,6 +90,12 @@ Add `ide=intellij` to draw the same cards as an IntelliJ-style IDE instead of VS
 [![windows lang-history](https://github-readme-insight-terminal-asci.vercel.app/svg/lang-history?user=mitchellh&theme=windows&scale=0.6)](https://github-readme-insight-terminal-asci.vercel.app/)
 [![ubuntu lang-history](https://github-readme-insight-terminal-asci.vercel.app/svg/lang-history?user=mitchellh&theme=ubuntu&scale=0.6)](https://github-readme-insight-terminal-asci.vercel.app/)
 
+**htop** — your repositories as running processes: language mix as CPU meters, recent activity as CPU%, stars as MEM%
+
+[![mac htop](https://github-readme-insight-terminal-asci.vercel.app/svg/htop?user=torvalds&theme=mac&scale=0.6)](https://github-readme-insight-terminal-asci.vercel.app/)
+[![win98 htop](https://github-readme-insight-terminal-asci.vercel.app/svg/htop?user=torvalds&theme=win98&scale=0.6)](https://github-readme-insight-terminal-asci.vercel.app/)
+[![editor htop](https://github-readme-insight-terminal-asci.vercel.app/svg/htop?user=torvalds&theme=editor&scale=0.6)](https://github-readme-insight-terminal-asci.vercel.app/)
+
 **Stats**
 
 [![mac stats](https://github-readme-insight-terminal-asci.vercel.app/svg/stats?user=torvalds&theme=mac&scale=0.6)](https://github-readme-insight-terminal-asci.vercel.app/)
@@ -124,6 +130,7 @@ Pass a GitHub username to fetch profile data and render a terminal-style SVG in 
 | `pr-issue` | Recent public PRs and issues (state, repo, number, title, last update) in `gh search issues` style |
 | `contributors` | A repository’s contributors (up to 30) as round ASCII avatars with commit counts, in `git shortlog -sn` style. One terminal design for every theme |
 | `repo` | One repository in `gh repo view` style: stars, forks, watchers, language, license, branch, latest release, topics and 52-week commit activity |
+| `htop` | Your repositories as `htop` processes: language meters, tasks, load average and uptime on top, repos sorted by recent activity below. See [htop card](#htop-card) for what each column means |
 | `lang-history` | Share of commits by language for each of the last N years, with the top two languages and the biggest shift (needs `GITHUB_TOKEN`) |
 | `dashboard` | tmux-style split screen with profile, stats, streak, a 26-week contribution graph and languages, drawn on a character grid with ASCII-art icons |
 | `ascii` | Profile photo as ASCII art |
@@ -152,7 +159,7 @@ npm run cli -- --user YOUR_GITHUB_ID --theme mac
 | Option | Required | Description |
 |--------|----------|-------------|
 | `--user` | ✅ (optional for `skills`, and for `repo` / `contributors` with `--repo owner/name`) | GitHub username |
-| `--type` | ❌ (default: `graph`) | `graph` / `stats` / `top-lang` / `streak` / `git-log` / `pr-issue` / `dashboard` / `repo` / `contributors` / `lang-history` / `ascii` / `neofetch` / `skills` |
+| `--type` | ❌ (default: `graph`) | `graph` / `stats` / `top-lang` / `streak` / `git-log` / `pr-issue` / `dashboard` / `repo` / `contributors` / `lang-history` / `htop` / `ascii` / `neofetch` / `skills` |
 | `--theme` | ❌ (default: `mac`) | `mac` / `windows` / `ubuntu` / `win98` / `winxp` / `editor` |
 | `--scheme` | ❌ (default: `dark`) | `dark` / `light` (`editor` theme only) |
 | `--ide` | ❌ (default: `vscode`) | `vscode` / `intellij` (`editor` theme only) |
@@ -187,6 +194,7 @@ npm run serve
 | dashboard | `http://127.0.0.1:8000/svg/dashboard?user=YOUR_GITHUB_ID&theme=mac` |
 | repo | `http://127.0.0.1:8000/svg/repo?repo=OWNER/REPO&theme=mac` |
 | lang-history | `http://127.0.0.1:8000/svg/lang-history?user=YOUR_GITHUB_ID&theme=mac&years=6` |
+| htop | `http://127.0.0.1:8000/svg/htop?user=YOUR_GITHUB_ID&theme=mac&lines=8` |
 | ascii | `http://127.0.0.1:8000/svg/ascii?user=YOUR_GITHUB_ID&theme=mac` |
 | ascii (color) | `http://127.0.0.1:8000/svg/ascii?user=YOUR_GITHUB_ID&theme=mac&color=1` |
 | neofetch | `http://127.0.0.1:8000/svg/neofetch?user=YOUR_GITHUB_ID&theme=mac&color=1` |
@@ -210,6 +218,7 @@ https://github-readme-insight-terminal-asci.vercel.app/svg/pr-issue?user=GITHUB_
 https://github-readme-insight-terminal-asci.vercel.app/svg/dashboard?user=GITHUB_USERNAME&theme=THEME
 https://github-readme-insight-terminal-asci.vercel.app/svg/repo?repo=OWNER/REPO&theme=THEME
 https://github-readme-insight-terminal-asci.vercel.app/svg/lang-history?user=GITHUB_USERNAME&theme=THEME&years=6
+https://github-readme-insight-terminal-asci.vercel.app/svg/htop?user=GITHUB_USERNAME&theme=THEME&lines=8
 https://github-readme-insight-terminal-asci.vercel.app/svg/ascii?user=GITHUB_USERNAME&theme=THEME
 https://github-readme-insight-terminal-asci.vercel.app/svg/ascii?user=GITHUB_USERNAME&theme=THEME&color=1
 https://github-readme-insight-terminal-asci.vercel.app/svg/neofetch?user=GITHUB_USERNAME&theme=THEME&color=1
@@ -223,9 +232,9 @@ https://github-readme-insight-terminal-asci.vercel.app/svg/skills?i=ICON1,ICON2,
 | `scheme` | ❌ (`editor` only, default: `dark`) | `dark` / `light`. Other themes ignore it. See [Match the reader's dark/light mode](#match-the-readers-darklight-mode) |
 | `ide` | ❌ (`editor` only, default: `vscode`) | `vscode` / `intellij` |
 | `top` | ❌ (`top-lang` only, default: `6`) | `6`–`12` |
-| `exclude` | ❌ (`top-lang` / `git-log` / `neofetch` / `dashboard`) | Comma-separated repo names to leave out of the language mix or commit list; case-insensitive (e.g. `dotfiles,my-blog`) |
+| `exclude` | ❌ (`top-lang` / `git-log` / `htop` / `neofetch` / `dashboard`) | Comma-separated repo names to leave out of the language mix, commit list or process table; case-insensitive (e.g. `dotfiles,my-blog`) |
 | `color` | ❌ (`ascii` / `neofetch`, default: mono) | `1` / `true` / `color` (alias: `mode`) |
-| `lines` | ❌ (`git-log` / `pr-issue`, default: `8`) | Number of rows `3`–`15` |
+| `lines` | ❌ (`git-log` / `pr-issue` / `htop`, default: `8`) | Number of rows `3`–`15` |
 | `state` | ❌ (`pr-issue` only, default: all) | `open`, `closed`, or `merged`; unknown values keep all states |
 | `repo` | ✅ for `repo` / `contributors` | `owner/name`, or just `name` together with `user=owner` |
 | `years` | ❌ (`lang-history` only, default: `6`) | Number of years `3`–`10` |
@@ -248,10 +257,39 @@ https://github-readme-insight-terminal-asci.vercel.app/svg/skills?i=ICON1,ICON2,
 [![GitHub dashboard](https://github-readme-insight-terminal-asci.vercel.app/svg/dashboard?user=YOUR_GITHUB_ID&theme=mac&scale=0.7)](https://github-readme-insight-terminal-asci.vercel.app/)
 [![GitHub repo](https://github-readme-insight-terminal-asci.vercel.app/svg/repo?repo=YOUR_GITHUB_ID/YOUR_REPO&theme=mac)](https://github-readme-insight-terminal-asci.vercel.app/)
 [![GitHub language history](https://github-readme-insight-terminal-asci.vercel.app/svg/lang-history?user=YOUR_GITHUB_ID&theme=mac)](https://github-readme-insight-terminal-asci.vercel.app/)
+[![GitHub repositories in htop](https://github-readme-insight-terminal-asci.vercel.app/svg/htop?user=YOUR_GITHUB_ID&theme=mac)](https://github-readme-insight-terminal-asci.vercel.app/)
 [![ASCII avatar](https://github-readme-insight-terminal-asci.vercel.app/svg/ascii?user=YOUR_GITHUB_ID&theme=mac&color=1)](https://github-readme-insight-terminal-asci.vercel.app/)
 [![GitHub neofetch](https://github-readme-insight-terminal-asci.vercel.app/svg/neofetch?user=YOUR_GITHUB_ID&theme=mac&color=1)](https://github-readme-insight-terminal-asci.vercel.app/)
 [![Skills](https://github-readme-insight-terminal-asci.vercel.app/svg/skills?i=js,ts,react,nodejs,docker,postgres&theme=mac)](https://github-readme-insight-terminal-asci.vercel.app/)
 ```
+
+### htop card
+
+`/svg/htop?user=YOUR_GITHUB_ID` draws your public repositories the way `htop` draws processes. It reads the same data as the other cards (your profile, the repositories you own, and your latest 100 public events), so it needs no extra permissions. The labels are borrowed from htop, but every number comes from GitHub:
+
+| htop | What it shows |
+|------|---------------|
+| CPU meters | Your language mix: the share of your own (non-fork) repositories whose main language is each of your top 4 languages |
+| `Mem` | Disk size of the repositories in the table out of all your own repositories |
+| `Swp` | Disk size of your forks out of everything you own |
+| `Tasks: N, M thr; K running` | N own repositories, M forks, K repositories pushed in the last 7 days |
+| `Load average` | Public events per day over the last 1, 7 and 30 days |
+| `Uptime` | Age of your GitHub account |
+| `Stars` | Stars across your own repositories |
+| `PID` | Creation order: your oldest repository is PID 1 |
+| `USER` | Repository owner |
+| `PRI` / `NI` | Decoration: always 20 / 0, except archived repositories, which are niced to 19 |
+| `VIRT` | Repository size (KiB, `M` / `G` above 99999) |
+| `RES` / `SHR` | Stars / forks |
+| `S` | `R` pushed in the last 7 days, `S` sleeping, `Z` archived |
+| `CPU%` | Share of your latest 100 public events (pushes, PRs, issues, releases…) that happened in this repository. The table is sorted by it, then by last push |
+| `MEM%` | Share of your stars |
+| `TIME+` | Time since the repository was created (days and hours) |
+| `Command` | Repository name and main language |
+
+Forks are left out of the table and counted as threads. GitHub only returns events from the last 90 days and the card reads the latest 100, so CPU% and the load average describe recent activity; a busy account can fill 100 events in a few days. `lines=3`–`15` (default `8`) sets how many repositories are listed, and `exclude=` leaves repositories out of the table and every meter. On `win98` / `winxp` htop runs in an MS-DOS Prompt / Command Prompt window; on `editor` it runs in the IDE's terminal panel.
+
+[![GitHub repositories in htop](https://github-readme-insight-terminal-asci.vercel.app/svg/htop?user=YOUR_GITHUB_ID&theme=mac&lines=8)](https://github-readme-insight-terminal-asci.vercel.app/)
 
 ### Match the reader's dark/light mode
 
@@ -280,7 +318,7 @@ To host your own instance:
 
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `GITHUB_TOKEN` (or `GH_TOKEN`) | Recommended | GitHub personal access token used for GitHub API calls (`stats`, `top-lang`, `streak`, `git-log`, `pr-issue`, `repo`, `lang-history`, `ascii`, `neofetch`, `dashboard`). It needs no scopes, since only public data is read. Without it, requests share the 60 req/hour unauthenticated rate limit and cards will start failing quickly. `lang-history` uses the GraphQL API and always requires a token. |
+| `GITHUB_TOKEN` (or `GH_TOKEN`) | Recommended | GitHub personal access token used for GitHub API calls (`stats`, `top-lang`, `streak`, `git-log`, `pr-issue`, `repo`, `lang-history`, `htop`, `ascii`, `neofetch`, `dashboard`). It needs no scopes, since only public data is read. Without it, requests share the 60 req/hour unauthenticated rate limit and cards will start failing quickly. `lang-history` uses the GraphQL API and always requires a token. |
 | `PORT` | ❌ (default: `8000`) | Port for the local server |
 | `CACHE_TTL_SECONDS` | ❌ (default: `1800`) | How long a rendered card is reused, both in memory and by the CDN. `0` disables caching |
 | `CACHE_MAX_ENTRIES` | ❌ (default: `500`) | Max number of rendered cards kept in memory per server instance (least recently used are dropped first) |
@@ -315,6 +353,7 @@ Every card in each look. `windows` and `ubuntu` draw the same terminal as `mac` 
 <tr><td><b>PRs & issues</b></td><td align="center"><a href="https://github-readme-insight-terminal-asci.vercel.app/svg/pr-issue?user=sindresorhus&theme=mac"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/pr-issue?user=sindresorhus&theme=mac" width="150" alt="mac PRs & issues"></a></td><td align="center"><a href="https://github-readme-insight-terminal-asci.vercel.app/svg/pr-issue?user=sindresorhus&theme=win98"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/pr-issue?user=sindresorhus&theme=win98" width="150" alt="win98 PRs & issues"></a></td><td align="center"><a href="https://github-readme-insight-terminal-asci.vercel.app/svg/pr-issue?user=sindresorhus&theme=winxp"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/pr-issue?user=sindresorhus&theme=winxp" width="150" alt="winxp PRs & issues"></a></td><td align="center"><a href="https://github-readme-insight-terminal-asci.vercel.app/svg/pr-issue?user=sindresorhus&theme=editor"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/pr-issue?user=sindresorhus&theme=editor" width="150" alt="VS Code PRs & issues"></a></td><td align="center"><a href="https://github-readme-insight-terminal-asci.vercel.app/svg/pr-issue?user=sindresorhus&theme=editor&ide=intellij"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/pr-issue?user=sindresorhus&theme=editor&ide=intellij" width="150" alt="IntelliJ PRs & issues"></a></td></tr>
 <tr><td><b>Repo</b></td><td align="center"><a href="https://github-readme-insight-terminal-asci.vercel.app/svg/repo?repo=sindresorhus/got&theme=mac"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/repo?repo=sindresorhus/got&theme=mac" width="150" alt="mac Repo"></a></td><td align="center"><a href="https://github-readme-insight-terminal-asci.vercel.app/svg/repo?repo=sindresorhus/got&theme=win98"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/repo?repo=sindresorhus/got&theme=win98" width="150" alt="win98 Repo"></a></td><td align="center"><a href="https://github-readme-insight-terminal-asci.vercel.app/svg/repo?repo=sindresorhus/got&theme=winxp"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/repo?repo=sindresorhus/got&theme=winxp" width="150" alt="winxp Repo"></a></td><td align="center"><a href="https://github-readme-insight-terminal-asci.vercel.app/svg/repo?repo=sindresorhus/got&theme=editor"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/repo?repo=sindresorhus/got&theme=editor" width="150" alt="VS Code Repo"></a></td><td align="center"><a href="https://github-readme-insight-terminal-asci.vercel.app/svg/repo?repo=sindresorhus/got&theme=editor&ide=intellij"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/repo?repo=sindresorhus/got&theme=editor&ide=intellij" width="150" alt="IntelliJ Repo"></a></td></tr>
 <tr><td><b>Language history</b></td><td align="center"><a href="https://github-readme-insight-terminal-asci.vercel.app/svg/lang-history?user=mitchellh&theme=mac"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/lang-history?user=mitchellh&theme=mac" width="150" alt="mac Language history"></a></td><td align="center"><a href="https://github-readme-insight-terminal-asci.vercel.app/svg/lang-history?user=mitchellh&theme=win98"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/lang-history?user=mitchellh&theme=win98" width="150" alt="win98 Language history"></a></td><td align="center"><a href="https://github-readme-insight-terminal-asci.vercel.app/svg/lang-history?user=mitchellh&theme=winxp"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/lang-history?user=mitchellh&theme=winxp" width="150" alt="winxp Language history"></a></td><td align="center"><a href="https://github-readme-insight-terminal-asci.vercel.app/svg/lang-history?user=mitchellh&theme=editor"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/lang-history?user=mitchellh&theme=editor" width="150" alt="VS Code Language history"></a></td><td align="center"><a href="https://github-readme-insight-terminal-asci.vercel.app/svg/lang-history?user=mitchellh&theme=editor&ide=intellij"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/lang-history?user=mitchellh&theme=editor&ide=intellij" width="150" alt="IntelliJ Language history"></a></td></tr>
+<tr><td><b>htop</b></td><td align="center"><a href="https://github-readme-insight-terminal-asci.vercel.app/svg/htop?user=torvalds&theme=mac"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/htop?user=torvalds&theme=mac" width="150" alt="mac htop"></a></td><td align="center"><a href="https://github-readme-insight-terminal-asci.vercel.app/svg/htop?user=torvalds&theme=win98"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/htop?user=torvalds&theme=win98" width="150" alt="win98 htop"></a></td><td align="center"><a href="https://github-readme-insight-terminal-asci.vercel.app/svg/htop?user=torvalds&theme=winxp"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/htop?user=torvalds&theme=winxp" width="150" alt="winxp htop"></a></td><td align="center"><a href="https://github-readme-insight-terminal-asci.vercel.app/svg/htop?user=torvalds&theme=editor"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/htop?user=torvalds&theme=editor" width="150" alt="VS Code htop"></a></td><td align="center"><a href="https://github-readme-insight-terminal-asci.vercel.app/svg/htop?user=torvalds&theme=editor&ide=intellij"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/htop?user=torvalds&theme=editor&ide=intellij" width="150" alt="IntelliJ htop"></a></td></tr>
 <tr><td><b>Dashboard</b></td><td align="center"><a href="https://github-readme-insight-terminal-asci.vercel.app/svg/dashboard?user=torvalds&theme=mac"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/dashboard?user=torvalds&theme=mac" width="150" alt="mac Dashboard"></a></td><td align="center"><a href="https://github-readme-insight-terminal-asci.vercel.app/svg/dashboard?user=torvalds&theme=win98"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/dashboard?user=torvalds&theme=win98" width="150" alt="win98 Dashboard"></a></td><td align="center"><a href="https://github-readme-insight-terminal-asci.vercel.app/svg/dashboard?user=torvalds&theme=winxp"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/dashboard?user=torvalds&theme=winxp" width="150" alt="winxp Dashboard"></a></td><td align="center"><a href="https://github-readme-insight-terminal-asci.vercel.app/svg/dashboard?user=torvalds&theme=editor"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/dashboard?user=torvalds&theme=editor" width="150" alt="VS Code Dashboard"></a></td><td align="center"><a href="https://github-readme-insight-terminal-asci.vercel.app/svg/dashboard?user=torvalds&theme=editor&ide=intellij"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/dashboard?user=torvalds&theme=editor&ide=intellij" width="150" alt="IntelliJ Dashboard"></a></td></tr>
 <tr><td><b>GitHub neofetch</b></td><td align="center"><a href="https://github-readme-insight-terminal-asci.vercel.app/svg/neofetch?user=torvalds&theme=mac&color=1"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/neofetch?user=torvalds&theme=mac&color=1" width="150" alt="mac GitHub neofetch"></a></td><td align="center"><a href="https://github-readme-insight-terminal-asci.vercel.app/svg/neofetch?user=torvalds&theme=win98&color=1"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/neofetch?user=torvalds&theme=win98&color=1" width="150" alt="win98 GitHub neofetch"></a></td><td align="center"><a href="https://github-readme-insight-terminal-asci.vercel.app/svg/neofetch?user=torvalds&theme=winxp&color=1"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/neofetch?user=torvalds&theme=winxp&color=1" width="150" alt="winxp GitHub neofetch"></a></td><td align="center"><a href="https://github-readme-insight-terminal-asci.vercel.app/svg/neofetch?user=torvalds&theme=editor&color=1"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/neofetch?user=torvalds&theme=editor&color=1" width="150" alt="VS Code GitHub neofetch"></a></td><td align="center"><a href="https://github-readme-insight-terminal-asci.vercel.app/svg/neofetch?user=torvalds&theme=editor&color=1&ide=intellij"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/neofetch?user=torvalds&theme=editor&color=1&ide=intellij" width="150" alt="IntelliJ GitHub neofetch"></a></td></tr>
 <tr><td><b>ASCII avatar</b></td><td align="center"><a href="https://github-readme-insight-terminal-asci.vercel.app/svg/ascii?user=torvalds&theme=mac"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/ascii?user=torvalds&theme=mac" width="150" alt="mac ASCII avatar"></a></td><td align="center"><a href="https://github-readme-insight-terminal-asci.vercel.app/svg/ascii?user=torvalds&theme=win98"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/ascii?user=torvalds&theme=win98" width="150" alt="win98 ASCII avatar"></a></td><td align="center"><a href="https://github-readme-insight-terminal-asci.vercel.app/svg/ascii?user=torvalds&theme=winxp"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/ascii?user=torvalds&theme=winxp" width="150" alt="winxp ASCII avatar"></a></td><td align="center"><a href="https://github-readme-insight-terminal-asci.vercel.app/svg/ascii?user=torvalds&theme=editor"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/ascii?user=torvalds&theme=editor" width="150" alt="VS Code ASCII avatar"></a></td><td align="center"><a href="https://github-readme-insight-terminal-asci.vercel.app/svg/ascii?user=torvalds&theme=editor&ide=intellij"><img src="https://github-readme-insight-terminal-asci.vercel.app/svg/ascii?user=torvalds&theme=editor&ide=intellij" width="150" alt="IntelliJ ASCII avatar"></a></td></tr>
