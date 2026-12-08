@@ -314,6 +314,10 @@
       <div class="snippet-head"><span>HTML</span><button type="button" data-copy="html">Copy</button></div>
       <pre id="html"></pre>
     </div>
+    <div class="snippet" data-picture hidden>
+      <div class="snippet-head"><span>HTML (follows dark/light mode)</span><button type="button" data-copy="picture">Copy</button></div>
+      <pre id="picture"></pre>
+    </div>
     <div class="snippet">
       <div class="snippet-head"><span>URL</span><button type="button" data-copy="url">Copy</button></div>
       <pre id="url"></pre>
@@ -367,7 +371,7 @@
   var preview = document.getElementById("preview");
   var img = document.getElementById("img");
   var status = document.getElementById("status");
-  var out = { md: document.getElementById("md"), html: document.getElementById("html"), url: document.getElementById("url") };
+  var out = { md: document.getElementById("md"), html: document.getElementById("html"), picture: document.getElementById("picture"), url: document.getElementById("url") };
   var timer = null;
 
   function field(name) { return form.elements[name]; }
@@ -429,6 +433,20 @@
     return { params: params, example: example };
   }
 
+  // Editor theme only: one <picture> that serves scheme=dark or scheme=light to match the reader's mode.
+  function pictureSnippet(home, alt, url) {
+    var at = function (scheme) { return url.replace(/([?&]scheme=)[^&]*/, "$1" + scheme).replace(/&/g, "&amp;"); };
+    return [
+      '<a href="' + home + '">',
+      "  <picture>",
+      '    <source media="(prefers-color-scheme: dark)" srcset="' + at("dark") + '" />',
+      '    <source media="(prefers-color-scheme: light)" srcset="' + at("light") + '" />',
+      '    <img alt="' + alt + '" src="' + at("dark") + '" />',
+      "  </picture>",
+      "</a>"
+    ].join("\n");
+  }
+
   function toQuery(params) {
     return params.map(function (p) { return p[0] + "=" + encode(p[1]); }).join("&");
   }
@@ -456,6 +474,9 @@
     var home = location.origin + "/";
     out.md.textContent = "[![" + alt + "](" + snippetUrl + ")](" + home + ")";
     out.html.textContent = '<a href="' + home + '"><img src="' + snippetUrl.replace(/&/g, "&amp;") + '" alt="' + alt + '"></a>';
+    var editor = form.querySelector("input[name=theme]:checked").value === "editor";
+    document.querySelector("[data-picture]").hidden = !editor;
+    out.picture.textContent = editor ? pictureSnippet(home, alt, snippetUrl) : "";
 
     try { history.replaceState(null, "", "#" + type + "?" + toQuery(buildParams(type, "raw").params)); } catch (e) {}
 
