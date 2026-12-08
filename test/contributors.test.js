@@ -70,7 +70,7 @@ test("scale changes the output dimensions but preserves the natural viewBox", as
   const card = (scale) => generateContributorsSvg("mac", "", { repo: "octo/repo", scale });
   const dimensions = /<svg [^>]*width="(\d+)" height="(\d+)" viewBox="([^"]+)"/;
   const [, width, height, viewBox] = (await card()).match(dimensions);
-  for (const [input, factor] of [[0.5, 0.5], [0, 0.05], [10, 3]]) {
+  for (const [input, factor] of [[0.5, 0.5], [0, 0.05], [10, 3], ["abc", 1]]) {
     const [, w, h, view] = (await card(input)).match(dimensions);
     assert.equal(Number(w), Math.round(Number(width) * factor));
     assert.equal(Number(h), Math.round(Number(height) * factor));
