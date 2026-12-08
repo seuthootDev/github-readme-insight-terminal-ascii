@@ -169,3 +169,34 @@ test("builder offers a dark/light <picture> snippet for the editor theme", async
   // Every & is escaped, so the copied text is valid HTML.
   assert.doesNotMatch(snippet, /&(?!amp;)/);
 });
+
+test("htop route renders the card with lines= and exclude=, and errors for unknown users", async (t) => {
+  const realFetch = globalThis.fetch;
+  const repos = ["alpha", "beta", "gamma", "delta"].map((name, i) => ({
+    name, full_name: `octo/${name}`, owner: { login: "octo" }, fork: false, archived: false, language: "Go",
+    stargazers_count: i, forks_count: 0, size: 10, created_at: "2024-01-01T00:00:00Z", pushed_at: "2024-02-01T00:00:00Z"
+  }));
+  // Only GitHub is faked; requests to the local server still go through.
+  t.mock.method(globalThis, "fetch", async (input, init) => {
+    const href = String(input);
+    if (!href.startsWith("https://api.github.com/")) return realFetch(input, init);
+    if (href.endsWith("/users/octo")) return Response.json({ login: "octo", created_at: "2020-01-01T00:00:00Z" });
+    if (href.includes("/users/octo/repos")) return Response.json(repos);
+    if (href.includes("/users/octo/events/public")) return Response.json([]);
+    return new Response("{}", { status: 404 });
+  });
+
+  const res = await fetch(`${base}/svg/htop?user=octo&lines=3&exclude=beta&theme=win98&scale=0.5`);
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get("content-type"), /image\/svg\+xml/);
+  assert.match(res.headers.get("cache-control"), /s-maxage=1800/);
+  const svg = await res.text();
+  assert.match(svg, /<title>MS-DOS Prompt - HTOP<\/title>/);
+  assert.match(svg, /width="[\d.]+" height="[\d.]+" viewBox="0 0 (\d+) /);
+  for (const name of ["alpha", "gamma", "delta"]) assert.match(svg, new RegExp(`>${name}</tspan>`));
+  assert.doesNotMatch(svg, />beta</);
+
+  const missing = await fetch(`${base}/svg/htop?user=nobody`);
+  assert.equal(missing.headers.get("cache-control"), "no-store");
+  assert.match(await missing.text(), /user not found/);
+});

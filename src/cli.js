@@ -62,8 +62,8 @@ function printHelp() {
   console.log("  --output <file>        Output file (default: {theme}_style.svg for graph, {type}_{theme}.svg otherwise)");
   console.log("  --repo owner/name      repo / contributors card (makes --user optional)");
   console.log("  --top <6-12>           top-lang: languages shown");
-  console.log("  --exclude a,b          top-lang / git-log: repos to leave out");
-  console.log("  --lines <3-15>         git-log / pr-issue: rows");
+  console.log("  --exclude a,b          top-lang / git-log / htop / neofetch / dashboard: repos to leave out");
+  console.log("  --lines <3-15>         git-log / pr-issue / htop: rows");
   console.log("  --state <state>        pr-issue: open, closed or merged");
   console.log("  --years <3-10>         lang-history: years shown");
   console.log("  -i, --icons a,b,c      skills: icon names (makes --user optional)");
