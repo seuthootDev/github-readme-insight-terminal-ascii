@@ -143,3 +143,29 @@ test("animate=0 serves the final frame, cached apart from the animated card", as
   assert.equal(await card("&animate=off"), still);
   assert.equal(await card("&animate=1"), animated);
 });
+
+test("builder offers a dark/light <picture> snippet for the editor theme", async () => {
+  const html = await (await fetch(`${base}/`)).text();
+  // Starts hidden; render() shows it only for the editor theme.
+  assert.match(html, /<div class="snippet" data-picture hidden>[\s\S]*?data-copy="picture"[\s\S]*?<pre id="picture"><\/pre>/);
+  assert.match(html, /out\.picture\.textContent = editor \? pictureSnippet\(/);
+
+  const source = html.match(/function pictureSnippet\([\s\S]*?\n {2}\}\r?\n/)?.[0];
+  assert.ok(source, "pictureSnippet() not found in the builder page");
+  const pictureSnippet = new Function(`${source}; return pictureSnippet;`)();
+  const url = "https://example.com/svg/stats?user=YOUR_GITHUB_USERNAME&theme=editor&scheme=light&ide=intellij";
+  const snippet = pictureSnippet("https://example.com/", "GitHub stats", url);
+  const dark = "https://example.com/svg/stats?user=YOUR_GITHUB_USERNAME&amp;theme=editor&amp;scheme=dark&amp;ide=intellij";
+  const light = "https://example.com/svg/stats?user=YOUR_GITHUB_USERNAME&amp;theme=editor&amp;scheme=light&amp;ide=intellij";
+  assert.equal(snippet, [
+    '<a href="https://example.com/">',
+    "  <picture>",
+    `    <source media="(prefers-color-scheme: dark)" srcset="${dark}" />`,
+    `    <source media="(prefers-color-scheme: light)" srcset="${light}" />`,
+    `    <img alt="GitHub stats" src="${dark}" />`,
+    "  </picture>",
+    "</a>"
+  ].join("\n"));
+  // Every & is escaped, so the copied text is valid HTML.
+  assert.doesNotMatch(snippet, /&(?!amp;)/);
+});
