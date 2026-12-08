@@ -86,14 +86,20 @@ export function buildMonthLine(firstSunday) {
   return monthChars.join("");
 }
 
-// Appended to every card's <style>: with "reduce motion" enabled, skip the typing/reveal
-// animations and show the final frame right away (SMIL typing clips are lifted via CSS).
-export const REDUCED_MOTION_CSS = `
-  @media (prefers-reduced-motion: reduce) {
+// Skip the typing/reveal animations and show a terminal card's final frame (SMIL typing
+// clips are lifted via CSS). One string feeds both exports below so they can't drift apart.
+const STATIC_RULES = `
     * { animation: none !important; }
     [clip-path] { clip-path: none !important; }
     [class*="line-"], .log-row, .list-row, .p0, .p1, .p2, .p3, .p4, .bar { opacity: 1 !important; }
     .typing-cursor { visibility: hidden !important; }
     .cursor { visibility: visible !important; opacity: 1 !important; }
-  }
+`;
+
+// Appended to every card's <style>: with "reduce motion" enabled, show the final frame right away.
+export const REDUCED_MOTION_CSS = `
+  @media (prefers-reduced-motion: reduce) {${STATIC_RULES}  }
   `;
+
+// The same rules for every reader: the renderer inserts them when animate=0.
+export const STATIC_CSS = STATIC_RULES;

@@ -70,7 +70,7 @@ function sendErrorCard(res, { theme, user, type, message, scheme, ide }) {
 }
 
 async function handleSvgRequest(req, res, forcedType = null) {
-  const { user, repo, topN, scale, color, cols, lines, state, years, icons, perline, labels, excludeRepos, scheme, ide } = parseCardOptions(req.query);
+  const { user, repo, topN, scale, color, cols, lines, state, years, icons, perline, labels, excludeRepos, scheme, ide, animate } = parseCardOptions(req.query);
   const theme = String(req.query.theme ?? "mac").trim().toLowerCase() || "mac";
   const renderType = String(forcedType ?? req.params.type ?? "graph").trim().toLowerCase();
 
@@ -109,7 +109,8 @@ async function handleSvgRequest(req, res, forcedType = null) {
     labels,
     excludeRepos,
     scheme,
-    ide
+    ide,
+    animate
   };
 
   const ttlSeconds = cacheSecondsFor(req.query.cache_seconds);

@@ -60,3 +60,8 @@ test("card options parse and clamp like the URL parameters", () => {
   assert.deepEqual(options.excludeRepos, ["dotfiles", "blog"]);
   assert.equal(options.scheme, "light");
 });
+
+test("animate turns off only for 0 / false / off", () => {
+  for (const value of ["0", "false", "OFF", " off "]) assert.equal(parseCardOptions({ animate: value }).animate, false, value);
+  for (const value of [undefined, "", "1", "true", "on", "nope"]) assert.equal(parseCardOptions({ animate: value }).animate, undefined, String(value));
+});

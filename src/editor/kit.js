@@ -553,10 +553,15 @@ export function pill(p, x, y, label, { bg, fg = "#ffffff", size = 11, h = 16, fa
   };
 }
 
+// Shows the final frame; shared by the reduced-motion block and animate=0 (STATIC_CSS).
+const STATIC_RULES = " .ed-in { animation: none !important; opacity: 1 !important; } ";
+
 export const ANIM_CSS = `
   .ed-in { opacity: 0; animation: ed-in 0.35s ease-out forwards; }
   @keyframes ed-in { to { opacity: 1; } }
-  @media (prefers-reduced-motion: reduce) { .ed-in { animation: none !important; opacity: 1 !important; } }`;
+  @media (prefers-reduced-motion: reduce) {${STATIC_RULES}}`;
+
+export const STATIC_CSS = STATIC_RULES;
 
 export function fadeIn(svg, delay = 0) {
   return `<g class="ed-in" style="animation-delay:${delay.toFixed(2)}s">${svg}</g>`;

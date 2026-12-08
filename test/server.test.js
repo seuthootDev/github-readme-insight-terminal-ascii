@@ -132,3 +132,14 @@ test("editor theme switches to IntelliJ with ide=intellij", async () => {
   assert.equal(await card("&ide=vscode"), vscode);
   assert.equal(await card("&ide=nope"), vscode);
 });
+
+test("animate=0 serves the final frame, cached apart from the animated card", async () => {
+  const { STATIC_CSS } = await import("../src/win98/kit.js");
+  const card = async (query) => (await fetch(`${base}/svg/skills?i=js&theme=win98${query}`)).text();
+  const animated = await card("");
+  const still = await card("&animate=0");
+  assert.ok(!animated.includes(`${STATIC_CSS}</style>`));
+  assert.ok(still.includes(`${STATIC_CSS}</style>`));
+  assert.equal(await card("&animate=off"), still);
+  assert.equal(await card("&animate=1"), animated);
+});
