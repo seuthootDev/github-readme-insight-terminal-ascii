@@ -23,6 +23,78 @@ export function normalizeExcludedRepos(input) {
   return names.length > 0 ? new Set(names) : EMPTY_EXCLUDED_REPOS;
 }
 
+// Terminal column width of a single code point: East Asian Wide/Fullwidth text and
+// emoji occupy two columns; combining marks, ZWJ and variation selectors none.
+function codePointColumns(codePoint) {
+  if (
+    codePoint === 0x200d ||
+    (codePoint >= 0x0300 && codePoint <= 0x036f) ||
+    (codePoint >= 0xfe00 && codePoint <= 0xfe0f)
+  ) {
+    return 0;
+  }
+  if (
+    (codePoint >= 0x1100 && codePoint <= 0x11ff) || // Hangul Jamo
+    (codePoint >= 0x2600 && codePoint <= 0x27bf) || // misc symbols / dingbats: counted wide on purpose (some, e.g. ✓, are narrow; overcounting is safer than overflowing)
+    (codePoint >= 0x3000 && codePoint <= 0x303e) || // CJK punctuation
+    (codePoint >= 0x3040 && codePoint <= 0x30ff) || // Hiragana + Katakana
+    (codePoint >= 0x31f0 && codePoint <= 0x31ff) || // Katakana phonetic extensions
+    (codePoint >= 0x3400 && codePoint <= 0x4dbf) || // CJK Extension A
+    (codePoint >= 0x4e00 && codePoint <= 0x9fff) || // CJK Unified Ideographs
+    (codePoint >= 0xa960 && codePoint <= 0xa97f) || // Hangul Jamo Extended-A
+    (codePoint >= 0xac00 && codePoint <= 0xd7a3) || // Hangul Syllables
+    (codePoint >= 0xd7b0 && codePoint <= 0xd7ff) || // Hangul Jamo Extended-B
+    (codePoint >= 0xf900 && codePoint <= 0xfaff) || // CJK Compatibility Ideographs
+    (codePoint >= 0xff00 && codePoint <= 0xff60) || // Fullwidth Forms
+    (codePoint >= 0xffe0 && codePoint <= 0xffe6) || // Fullwidth Signs
+    (codePoint >= 0x1b000 && codePoint <= 0x1b16f) || // Kana Supplement / Extended
+    (codePoint >= 0x1f000 && codePoint <= 0x1f2ff) || // Mahjong, dominoes, enclosed
+    (codePoint >= 0x1f300 && codePoint <= 0x1faff) || // emoji
+    (codePoint >= 0x20000 && codePoint <= 0x2ebef) || // CJK Extensions B-F
+    (codePoint >= 0x2f800 && codePoint <= 0x2fa1f) || // CJK Compatibility Supplement
+    (codePoint >= 0x30000 && codePoint <= 0x323af) // CJK Extensions G-H
+  ) {
+    return 2;
+  }
+  return 1;
+}
+
+// Display width in terminal columns, counting code points rather than UTF-16 units.
+export function columnWidth(text) {
+  let width = 0;
+  for (const char of String(text)) width += codePointColumns(char.codePointAt(0));
+  return width;
+}
+
+// truncateFit that measures terminal columns, so wide glyphs are not counted as one.
+// Pure ASCII keeps the exact truncateFit contract (including its max(1, max - 1) floor).
+export function truncateColumns(text, maxColumns) {
+  const value = String(text);
+  let width = 0;
+  let ascii = true;
+  for (const char of value) {
+    const codePoint = char.codePointAt(0);
+    width += codePointColumns(codePoint);
+    if (codePoint > 0x7f) ascii = false;
+  }
+  if (width <= maxColumns) return value;
+  if (ascii) {
+    return `${value.slice(0, Math.max(1, maxColumns - 1))}…`;
+  }
+
+  // Reserve one column for the ellipsis, then keep whole code points while they fit.
+  const budget = Math.max(0, maxColumns - 1);
+  let used = 0;
+  let result = "";
+  for (const char of value) {
+    const charWidth = codePointColumns(char.codePointAt(0));
+    if (used + charWidth > budget) break;
+    used += charWidth;
+    result += char;
+  }
+  return `${result}…`;
+}
+
 export function levelFromCount(count) {
   if (count <= 0) return 0;
   if (count <= 3) return 1;

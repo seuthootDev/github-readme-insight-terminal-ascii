@@ -6,7 +6,7 @@ import { THEMES, isEditor, isWin98 } from "./themes.js";
 import { renderWin98GitLog } from "./win98/gitLog.js";
 import { withSkin } from "./win98/skin.js";
 import { renderEditorGitLog } from "./editor/gitLog.js";
-import { REDUCED_MOTION_CSS, normalizeExcludedRepos } from "./constants.js";
+import { REDUCED_MOTION_CSS, normalizeExcludedRepos, truncateColumns } from "./constants.js";
 
 const GITHUB_API_BASE = "https://api.github.com";
 const ASCII_ACCENT = "░▒▓█▓▒░";
@@ -428,8 +428,8 @@ export async function generateGitLogSvg(themeName, githubId, options = {}) {
   commits.forEach((commit, i) => {
     const y = rowsTop + i * rowH;
     const graphGlyph = themeName === "windows" ? "" : "* ";
-    const repoText = truncateFit(repoLabel(commit, githubId), repoMaxChars);
-    const messageText = truncateFit(commit.message, messageMaxChars);
+    const repoText = truncateColumns(repoLabel(commit, githubId), repoMaxChars);
+    const messageText = truncateColumns(commit.message, messageMaxChars);
     const timeText = formatRelativeTime(commit.date, now);
     svg.push(`<g class="log-row row-${i}">`);
     if (graphGlyph) {
