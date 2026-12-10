@@ -101,3 +101,11 @@ test("truncated output never exceeds the column budget", () => {
     }
   }
 });
+
+test("decomposed (NFD) Hangul is as wide as the composed syllables", () => {
+  const composed = "한글 커밋 메시지";
+  const decomposed = composed.normalize("NFD");
+  assert.notEqual(decomposed, composed);
+  assert.equal(columnWidth(decomposed), columnWidth(composed));
+  assert.equal(truncateColumns(decomposed, 8).normalize("NFC"), truncateColumns(composed, 8));
+});

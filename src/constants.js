@@ -29,12 +29,13 @@ function codePointColumns(codePoint) {
   if (
     codePoint === 0x200d ||
     (codePoint >= 0x0300 && codePoint <= 0x036f) ||
+    (codePoint >= 0x1160 && codePoint <= 0x11ff) || // decomposed Hangul vowels / finals join the leading consonant
     (codePoint >= 0xfe00 && codePoint <= 0xfe0f)
   ) {
     return 0;
   }
   if (
-    (codePoint >= 0x1100 && codePoint <= 0x11ff) || // Hangul Jamo
+    (codePoint >= 0x1100 && codePoint <= 0x115f) || // Hangul Jamo leading consonants
     (codePoint >= 0x2600 && codePoint <= 0x27bf) || // misc symbols / dingbats: counted wide on purpose (some, e.g. ✓, are narrow; overcounting is safer than overflowing)
     (codePoint >= 0x3000 && codePoint <= 0x303e) || // CJK punctuation
     (codePoint >= 0x3040 && codePoint <= 0x30ff) || // Hiragana + Katakana
