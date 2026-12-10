@@ -74,7 +74,7 @@
 <text x="378" y="245" font-size="15" font-family="Segoe UI, Arial, sans-serif" fill="#c5c8c6" font-weight="700" text-anchor="end">10</text>
 <circle cx="471" cy="184" r="4" fill="#98c379"/>
 <text x="483" y="189" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#8b949e">Total Stars</text>
-<text x="706" y="189" font-size="15" font-family="Segoe UI, Arial, sans-serif" fill="#c5c8c6" font-weight="700" text-anchor="end">270,021</text>
+<text x="706" y="189" font-size="15" font-family="Segoe UI, Arial, sans-serif" fill="#c5c8c6" font-weight="700" text-anchor="end">270,022</text>
 <circle cx="471" cy="212" r="4" fill="#98c379"/>
 <text x="483" y="217" font-size="14" font-family="Segoe UI, Arial, sans-serif" fill="#8b949e">Total Forks</text>
 <text x="706" y="217" font-size="15" font-family="Segoe UI, Arial, sans-serif" fill="#c5c8c6" font-weight="700" text-anchor="end">68,045</text>
