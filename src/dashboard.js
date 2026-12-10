@@ -535,7 +535,7 @@ export async function generateDashboardSvg(themeName, githubId, options = {}) {
   const excludedRepos = normalizeExcludedRepos(options.excludeRepos ?? options.exclude);
   const data = await fetchDashboardData(githubId, excludedRepos);
   if (isEditor(themeName)) {
-    const avatar = await avatarDataUri(sizedAvatarUrl(data.avatarUrl), 112);
+    const avatar = await avatarDataUri(sizedAvatarUrl(data.avatarUrl, 160), 112);
     return renderEditorDashboard(data, { avatar, githubId, scale: options.scale, scheme: options.scheme, ide: options.ide, languageColors: LANGUAGE_COLORS });
   }
   if (isWin98(themeName)) {

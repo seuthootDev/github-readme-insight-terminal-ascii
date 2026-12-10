@@ -33,7 +33,8 @@ function envInt(name, fallback) {
   return Number.isNaN(parsed) ? fallback : parsed;
 }
 
-const CACHE_TTL_SECONDS = Math.max(0, envInt("CACHE_TTL_SECONDS", 1800));
+// 6 hours: cards change slowly, and each re-render costs function CPU (avatars decode images).
+const CACHE_TTL_SECONDS = Math.max(0, envInt("CACHE_TTL_SECONDS", 21600));
 const CACHE_MAX_ENTRIES = Math.max(0, envInt("CACHE_MAX_ENTRIES", 500));
 const MAX_CACHE_SECONDS = 86400;
 
@@ -63,9 +64,13 @@ const REPO_URL = "https://github.com/seuthootDev/github-readme-insight-terminal-
 
 const svgCache = createTtlCache({ ttlMs: CACHE_TTL_SECONDS * 1000, maxEntries: CACHE_MAX_ENTRIES });
 
+// Errors are cached briefly so a rate-limited or broken card is not re-rendered on every view,
+// yet recovers within minutes once the cause is gone.
+const ERROR_CACHE_CONTROL = "public, max-age=300, s-maxage=300";
+
 function sendErrorCard(res, { theme, user, type, message, scheme, ide }) {
   const svg = generateErrorSvg(theme, { user, type, message, scheme, ide });
-  res.set("Cache-Control", "no-store");
+  res.set("Cache-Control", ERROR_CACHE_CONTROL);
   res.type("image/svg+xml").status(200).send(svg);
 }
 

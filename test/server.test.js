@@ -80,10 +80,10 @@ test("cache_seconds below the default or invalid is ignored", async () => {
   assert.match(invalid.headers.get("cache-control"), /s-maxage=1800/);
 });
 
-test("missing user returns an uncached error card", async () => {
+test("missing user returns a briefly cached error card", async () => {
   const res = await fetch(`${base}/svg/stats`);
   assert.equal(res.status, 200);
-  assert.equal(res.headers.get("cache-control"), "no-store");
+  assert.equal(res.headers.get("cache-control"), "public, max-age=300, s-maxage=300");
   assert.match(await res.text(), /user/i);
 });
 
@@ -197,6 +197,6 @@ test("htop route renders the card with lines= and exclude=, and errors for unkno
   assert.doesNotMatch(svg, />beta</);
 
   const missing = await fetch(`${base}/svg/htop?user=nobody`);
-  assert.equal(missing.headers.get("cache-control"), "no-store");
+  assert.equal(missing.headers.get("cache-control"), "public, max-age=300, s-maxage=300");
   assert.match(await missing.text(), /user not found/);
 });

@@ -192,6 +192,11 @@ async function fetchAsciiProfile(githubId) {
   const avatarUrl = profile.avatar_url
     ? `${profile.avatar_url}${profile.avatar_url.includes("?") ? "&" : "?"}s=480`
     : null;
+  // ASCII grids are at most 140 columns and Paint bitmaps at most 160 px, so a 160 px photo is
+  // enough and decodes ~9x fewer pixels than the 480 px one the editor preview needs.
+  const smallAvatarUrl = profile.avatar_url
+    ? `${profile.avatar_url}${profile.avatar_url.includes("?") ? "&" : "?"}s=160`
+    : null;
   if (!avatarUrl) {
     throw new Error(`No avatar found for user '${githubId}'`);
   }
@@ -199,7 +204,8 @@ async function fetchAsciiProfile(githubId) {
     login: profile.login || githubId,
     name: profile.name || profile.login || githubId,
     bio: profile.bio || "",
-    avatarUrl
+    avatarUrl,
+    smallAvatarUrl
   };
 }
 
@@ -310,7 +316,7 @@ export async function generateAsciiAvatarSvg(themeName, githubId, options = {}) 
   if (isWin98(themeName)) {
     let bitmap;
     try {
-      bitmap = await avatarToPaintBitmap(profile.avatarUrl, { cols, color });
+      bitmap = await avatarToPaintBitmap(profile.smallAvatarUrl, { cols, color });
     } catch (error) {
       throw new Error(`Failed to process avatar image for '${githubId}': ${error?.message ?? error}`);
     }
@@ -319,7 +325,7 @@ export async function generateAsciiAvatarSvg(themeName, githubId, options = {}) 
 
   let asciiRows;
   try {
-    asciiRows = await imageToAsciiGrid(profile.avatarUrl, { cols, color });
+    asciiRows = await imageToAsciiGrid(profile.smallAvatarUrl, { cols, color });
   } catch (error) {
     throw new Error(`Failed to process avatar image for '${githubId}': ${error?.message ?? error}`);
   }

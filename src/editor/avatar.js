@@ -3,10 +3,11 @@
 import { Jimp } from "jimp";
 import { esc } from "../win98/kit.js";
 
-// Same size parameter as the ASCII avatar card, so both cards share one request URL (and cache).
-export function sizedAvatarUrl(avatarUrl) {
+// Ask GitHub for a photo close to the size drawn: decoding is the costly part of these cards,
+// and a 480 px photo has ~9x the pixels of a 160 px one.
+export function sizedAvatarUrl(avatarUrl, size = 480) {
   if (!avatarUrl) return null;
-  return `${avatarUrl}${avatarUrl.includes("?") ? "&" : "?"}s=480`;
+  return `${avatarUrl}${avatarUrl.includes("?") ? "&" : "?"}s=${size}`;
 }
 
 // Returns a JPEG data URI `size` px square, or null when the photo can't be loaded (the cards
