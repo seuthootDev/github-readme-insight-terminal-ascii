@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="408" height="324" viewBox="0 0 2718 2162.4" role="img" aria-label="ASCII avatar for torvalds">
+<title>torvalds — zsh</title>
+<defs>
+<style>
+  .line-fetch { opacity: 0; animation: show-fetch 2.4s linear forwards; }
+  .line-success { opacity: 0; animation: show-success 2.4s linear forwards; }
+  .line-ascii { opacity: 0; animation: show-ascii 2.4s linear forwards; }
+  .line-bottom { opacity: 0; animation: show-bottom 2.4s linear forwards; }
+  .cursor {
+    opacity: 1;
+    visibility: hidden;
+    animation: cursor-window 2.4s steps(1, end) forwards, blink 0.8s steps(1,end) infinite;
+  }
+  .typing-cursor {
+    opacity: 1;
+    animation: typing-cursor-window 2.4s steps(1, end) forwards;
+  }
+  @keyframes show-fetch { 0%, 49.5833% { opacity: 0; } 50.0000%, 100% { opacity: 1; } }
+  @keyframes show-success { 0%, 80.8333% { opacity: 0; } 81.2500%, 100% { opacity: 1; } }
+  @keyframes show-ascii { 0%, 85.0000% { opacity: 0; } 85.4167%, 100% { opacity: 1; } }
+  @keyframes show-bottom { 0%, 99.5833% { opacity: 0; } 100.0000%, 100% { opacity: 1; } }
+  @keyframes cursor-window { 0%, 99.5833% { visibility: hidden; } 100.0000%, 100% { visibility: visible; } }
+  @keyframes typing-cursor-window { 0%, 50.0000% { opacity: 1; } 50.4167%, 100% { opacity: 0; } }
+  @keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+  
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; }
+    [clip-path] { clip-path: none !important; }
+    [class*="line-"], .log-row, .list-row, .p0, .p1, .p2, .p3, .p4, .bar { opacity: 1 !important; }
+    .typing-cursor { visibility: hidden !important; }
+    .cursor { visibility: visible !important; opacity: 1 !important; }
+  }
+  </style>
+<clipPath id="ascii-command-typing-clip"><rect x="1082.7839999999999" y="313.6" width="0" height="112"><animate attributeName="width" values="0;1563.456;1563.456" keyTimes="0;0.500000;1" dur="2.4s" fill="freeze" /></rect></clipPath>
+<clipPath id="ascii-fetch-typing-clip"><rect x="156.79999999999998" y="431.20000000000005" width="0" height="100.8"><animate attributeName="width" values="0;0;1424.5759999999998;1424.5759999999998" keyTimes="0;0.500000;0.812500;1" dur="2.4s" fill="freeze" /></rect></clipPath>
+</defs>
+<rect x="78.39999999999999" y="78.39999999999999" width="2561.2" height="2056" rx="14" fill="#292929"/>
+<rect x="80.39999999999999" y="280" width="2557.2" height="1852.4" rx="0" fill="#1e1e1e"/>
+<rect x="80.39999999999999" y="80.39999999999999" width="2557.2" height="201.6" rx="12" fill="#3a3a3a"/>
+
+      <circle cx="156.79999999999998" cy="179.39999999999998" r="16.799999999999997" fill="#ff5f56" />
+      <circle cx="212.79999999999998" cy="179.39999999999998" r="16.799999999999997" fill="#ffbd2e" />
+      <circle cx="268.79999999999995" cy="179.39999999999998" r="16.799999999999997" fill="#27c93f" />
+    
+<text x="1359" y="201.59999999999997" font-size="67.19999999999999" font-family="Consolas, Menlo, monospace" fill="#a8a8a8" text-anchor="middle">torvalds — zsh</text>
+<text x="156.79999999999998" y="392" font-size="78.39999999999999" font-family="Consolas, Menlo, monospace" xml:space="preserve" textLength="921.9839999999999" lengthAdjust="spacingAndGlyphs"><tspan fill="#98c379">torvalds@MacBook</tspan><tspan fill="#61afef"> ~ </tspan><tspan fill="#c5c8c6">% </tspan></text>
+<text x="1082.7839999999999" y="392" fill="#c5c8c6" font-size="78.39999999999999" font-family="Consolas, Menlo, monospace" clip-path="url(#ascii-command-typing-clip)">github-cli ascii --user torvalds</text>
+<text class="typing-cursor" x="1082.7839999999999" y="392" fill="#c5c8c6" font-size="78.39999999999999" font-family="Consolas, Menlo, monospace">█<animate attributeName="x" values="1082.7839999999999;2640.24;2640.24" keyTimes="0;0.500000;1" dur="2.4s" fill="freeze" /></text>
+<g class="line-fetch">
+<text x="156.79999999999998" y="509.6" fill="#8b949e" font-size="67.19999999999999" font-family="Consolas, Menlo, monospace" clip-path="url(#ascii-fetch-typing-clip)">Fetching avatar from GitHub API...</text>
+</g>
+<g class="line-success">
+<text x="156.79999999999998" y="616" font-size="67.19999999999999" font-family="Consolas, Menlo, monospace"><tspan fill="#98c379">✔ </tspan><tspan fill="#c5c8c6">Success! Generated mono ASCII avatar for &#39;torvalds&#39;.</tspan></text>
+</g>
+<g class="line-ascii">
+<text x="598.4" y="768" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="38.4" lengthAdjust="spacingAndGlyphs">░░</text>
+<text x="675.2" y="768" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="115.19999999999999" lengthAdjust="spacingAndGlyphs">░░░░░░</text>
+<text x="694.4000000000002" y="808" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="115.19999999999999" lengthAdjust="spacingAndGlyphs">░░░░░░</text>
+<text x="752.0000000000003" y="848" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="57.599999999999994" lengthAdjust="spacingAndGlyphs">░░░</text>
+<text x="848.0000000000005" y="848" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="19.2" lengthAdjust="spacingAndGlyphs">░</text>
+<text x="291.19999999999993" y="888" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="19.2" lengthAdjust="spacingAndGlyphs">░</text>
+<text x="387.1999999999999" y="888" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="19.2" lengthAdjust="spacingAndGlyphs">░</text>
+<text x="502.3999999999998" y="888" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="38.4" lengthAdjust="spacingAndGlyphs">░░</text>
+<text x="790.4000000000004" y="888" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="115.19999999999999" lengthAdjust="spacingAndGlyphs">░░░░░░</text>
+<text x="175.99999999999997" y="928" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="134.4" lengthAdjust="spacingAndGlyphs">░░░░░░░</text>
+<text x="329.59999999999997" y="928" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="57.599999999999994" lengthAdjust="spacingAndGlyphs">░░░</text>
+<text x="463.9999999999999" y="928" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="153.6" lengthAdjust="spacingAndGlyphs">░░░░░░░░</text>
+<text x="809.6000000000004" y="928" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="134.4" lengthAdjust="spacingAndGlyphs">░░░░░░░</text>
+<text x="156.79999999999998" y="968" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="211.2" lengthAdjust="spacingAndGlyphs">░░░░░░░░░░░</text>
+<text x="444.79999999999995" y="968" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="192" lengthAdjust="spacingAndGlyphs">░▒▒▒▒░░░░░</text>
+<text x="828.8000000000004" y="968" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="115.19999999999999" lengthAdjust="spacingAndGlyphs">░░░░░░</text>
+<text x="156.79999999999998" y="1008" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="211.2" lengthAdjust="spacingAndGlyphs">░░░░░░░░░░░</text>
+<text x="425.59999999999997" y="1008" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="230.39999999999998" lengthAdjust="spacingAndGlyphs">░▒▒▒▒▒▒▒░░░░</text>
+<text x="848.0000000000005" y="1008" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="96" lengthAdjust="spacingAndGlyphs">░░░░░</text>
+<text x="156.79999999999998" y="1048" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="211.2" lengthAdjust="spacingAndGlyphs">░░░░░░░░░░░</text>
+<text x="406.4" y="1048" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="268.8" lengthAdjust="spacingAndGlyphs">░▒▒▒▒▒▒▒▒▒░░░░</text>
+<text x="848.0000000000005" y="1048" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="115.19999999999999" lengthAdjust="spacingAndGlyphs">░░░░░░</text>
+<text x="156.79999999999998" y="1088" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="211.2" lengthAdjust="spacingAndGlyphs">░░░░░░░░░░░</text>
+<text x="406.4" y="1088" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="288" lengthAdjust="spacingAndGlyphs">░▒▒▒▒▒▒▒▒▒░░░░░</text>
+<text x="848.0000000000003" y="1088" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="134.4" lengthAdjust="spacingAndGlyphs">░░░░░░░</text>
+<text x="156.79999999999998" y="1128" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="230.39999999999998" lengthAdjust="spacingAndGlyphs">░░░░░░░░░░░░</text>
+<text x="406.3999999999999" y="1128" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="249.6" lengthAdjust="spacingAndGlyphs">░▒▒▒▒▒▒▒▒▒░░░</text>
+<text x="828.8000000000003" y="1128" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="172.79999999999998" lengthAdjust="spacingAndGlyphs">░░░░░░░░░</text>
+<text x="156.79999999999998" y="1168" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="230.39999999999998" lengthAdjust="spacingAndGlyphs">░░░░░░░░░▒░▒</text>
+<text x="406.3999999999999" y="1168" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="249.6" lengthAdjust="spacingAndGlyphs">░░░░░░░▒▒░░░░</text>
+<text x="828.8000000000003" y="1168" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="211.2" lengthAdjust="spacingAndGlyphs">░░░░░░░░░░░</text>
+<text x="156.79999999999998" y="1208" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="422.4" lengthAdjust="spacingAndGlyphs">░░░░░░░▒▒▒▒░░░▒▒▒░░░▒░</text>
+<text x="617.6" y="1208" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="76.8" lengthAdjust="spacingAndGlyphs">░░░░</text>
+<text x="713.6" y="1208" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="57.599999999999994" lengthAdjust="spacingAndGlyphs">░░░</text>
+<text x="828.8000000000002" y="1208" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="230.39999999999998" lengthAdjust="spacingAndGlyphs">░░░░░░░░░░░░</text>
+<text x="156.79999999999998" y="1248" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="422.4" lengthAdjust="spacingAndGlyphs">░░░░░░▒▒▒▒░░▒▒▒▒▒▒▒▒▒░</text>
+<text x="617.6" y="1248" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="153.6" lengthAdjust="spacingAndGlyphs">░░░░░░░░</text>
+<text x="828.8000000000002" y="1248" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="249.6" lengthAdjust="spacingAndGlyphs">░░░░░░░░░░░░░</text>
+<text x="156.79999999999998" y="1288" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="422.4" lengthAdjust="spacingAndGlyphs">░░░▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░</text>
+<text x="636.8000000000001" y="1288" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="153.6" lengthAdjust="spacingAndGlyphs">░░░░░░░░</text>
+<text x="828.8000000000002" y="1288" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="249.6" lengthAdjust="spacingAndGlyphs">░░░░░░░░░░░░░</text>
+<text x="156.79999999999998" y="1328" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="422.4" lengthAdjust="spacingAndGlyphs">░▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░</text>
+<text x="636.8000000000001" y="1328" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="134.4" lengthAdjust="spacingAndGlyphs">░░░░░░░</text>
+<text x="809.6000000000001" y="1328" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="268.8" lengthAdjust="spacingAndGlyphs">░▒▒▒▒░░░░░░░░░</text>
+<text x="156.79999999999998" y="1368" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="441.59999999999997" lengthAdjust="spacingAndGlyphs">▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░</text>
+<text x="656.0000000000001" y="1368" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="422.4" lengthAdjust="spacingAndGlyphs">░░░░░░░░▒▒▒░░░░░░░░░░░</text>
+<text x="156.79999999999998" y="1408" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="460.79999999999995" lengthAdjust="spacingAndGlyphs">▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░</text>
+<text x="656" y="1408" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="441.59999999999997" lengthAdjust="spacingAndGlyphs">░░░░░░░░▒▒▒▒▒▒░░░░░░░░░</text>
+<text x="156.79999999999998" y="1448" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="614.4" lengthAdjust="spacingAndGlyphs">▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░</text>
+<text x="809.6" y="1448" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="307.2" lengthAdjust="spacingAndGlyphs">░▒▒▒▒▒▒░░░░░░░░░</text>
+<text x="156.79999999999998" y="1488" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="595.1999999999999" lengthAdjust="spacingAndGlyphs">▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░</text>
+<text x="790.4" y="1488" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="326.4" lengthAdjust="spacingAndGlyphs">░▒░▒▒▒▒▒░░░░░░░░░</text>
+<text x="156.79999999999998" y="1528" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="576" lengthAdjust="spacingAndGlyphs">▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░</text>
+<text x="771.2" y="1528" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="345.59999999999997" lengthAdjust="spacingAndGlyphs">░▒▒▒▒▒▒▒▒░░░░░░░░░</text>
+<text x="156.79999999999998" y="1568" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="960" lengthAdjust="spacingAndGlyphs">▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▒▒▒▒░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒▒▒▒░░░░░░</text>
+<text x="156.79999999999998" y="1608" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="960" lengthAdjust="spacingAndGlyphs">▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▒▒▒▒▒░░░░░░░░▒▒▒▒▒▓▒▒▒▒▒▒▒▒▒▒░░░░</text>
+<text x="156.79999999999998" y="1648" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="960" lengthAdjust="spacingAndGlyphs">▒▒▒▒▒▒▒▒▒▒▒▒▒▒▓▓▓░▒▒▒▒▒▒▒▒▒░▒▓▒▓▓▓▓▒░▒▒▒▒▒▒▒▒▒▒░░░</text>
+<text x="156.79999999999998" y="1688" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="960" lengthAdjust="spacingAndGlyphs">▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓▓▓░░▒▒▒▒▒▒▒▒▒▓▒▒▓▓▒░░▒▒▒▓▓▓▒▒▒▒▒░░░</text>
+<text x="156.79999999999998" y="1728" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="960" lengthAdjust="spacingAndGlyphs">▒▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▒░▒▒▒▒▒▒▒▒▒▒▓▒▒▒▒▒▒▓▓▓▓▓▓▒▒▒▒░░░</text>
+<text x="156.79999999999998" y="1768" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="960" lengthAdjust="spacingAndGlyphs">▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▒▓▓▒░░▒▒▓▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒░░░</text>
+<text x="156.79999999999998" y="1808" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="960" lengthAdjust="spacingAndGlyphs">▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▒▓▒▒▒░▒▒░</text>
+<text x="156.79999999999998" y="1848" font-size="32" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" textLength="960" lengthAdjust="spacingAndGlyphs">▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▓▒▒▒▒▒▒░░</text>
+<text x="1273.6" y="1257.6" font-size="117.6" font-family="Segoe UI, Arial, sans-serif" fill="#3fb950" font-weight="700">Linus Torvalds</text>
+<text x="1273.6" y="1386.4" font-size="89.6" font-family="Consolas, Menlo, monospace" fill="#98c379">@torvalds</text>
+<text x="1273.6" y="1509.6" font-size="67.19999999999999" font-family="Segoe UI, Arial, sans-serif" fill="#8b949e">mono ascii · 50 cols</text>
+</g>
+<g class="line-bottom">
+<text x="156.79999999999998" y="2022.4" font-size="78.39999999999999" font-family="Consolas, Menlo, monospace" xml:space="preserve" textLength="921.9839999999999" lengthAdjust="spacingAndGlyphs"><tspan fill="#98c379">torvalds@MacBook</tspan><tspan fill="#61afef"> ~ </tspan><tspan fill="#c5c8c6">% </tspan></text>
+<text class="cursor" x="1078.7839999999999" y="2022.4" fill="#c5c8c6" font-size="78.39999999999999" font-family="Consolas, Menlo, monospace">█</text>
+</g>
+</svg>

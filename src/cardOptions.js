@@ -50,3 +50,31 @@ export function parseCardOptions(query = {}) {
 
   return { user, repo, topN, scale, color, cols, lines, state, years, icons, perline, labels, excludeRepos, scheme, ide, animate };
 }
+
+// Everything generateSvg needs for one card request. Shared by the server and
+// scripts/render-readme-cards.mjs so a README card renders exactly like its URL.
+export function renderOptionsFromQuery(query = {}, type = "graph") {
+  const { user, ...cardOptions } = parseCardOptions(query);
+  const { topN, scale, color, cols, lines, state, repo, years, icons, perline, labels, excludeRepos, scheme, ide, animate } = cardOptions;
+  const theme = String(query.theme ?? "mac").trim().toLowerCase() || "mac";
+  return {
+    type: String(type ?? "graph").trim().toLowerCase(),
+    themeName: theme,
+    githubId: user,
+    topN,
+    scale,
+    color,
+    cols,
+    lines,
+    state,
+    repo,
+    years,
+    icons,
+    perline,
+    labels,
+    excludeRepos,
+    scheme,
+    ide,
+    animate
+  };
+}

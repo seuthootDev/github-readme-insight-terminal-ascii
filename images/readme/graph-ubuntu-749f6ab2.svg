@@ -1,0 +1,451 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="708" height="272" viewBox="0 0 1180 454" role="img" aria-label="GitHub contribution graph for torvalds">
+<title>bash — torvalds@ubuntu: ~</title>
+<defs>
+<style>
+  .line-fetch { opacity: 0; animation: show-fetch 2.9s linear forwards; }
+  .line-success { opacity: 0; animation: show-success 2.9s linear forwards; }
+  .line-graph { opacity: 0; animation: show-graph 2.9s linear forwards; }
+  .line-bottom { opacity: 0; animation: show-bottom 2.9s linear forwards; }
+  .graph-cell-hitbox { cursor: help; }
+  .cursor {
+    opacity: 1;
+    visibility: hidden;
+    animation: cursor-window 2.9s steps(1, end) forwards, blink 0.8s steps(1,end) infinite;
+  }
+  .typing-cursor {
+    opacity: 1;
+    animation: typing-cursor-window 2.9s steps(1, end) forwards;
+  }
+  @keyframes show-fetch { 0%, 42.7586% { opacity: 0; } 43.1034%, 100% { opacity: 1; } }
+  @keyframes show-success { 0%, 61.7241% { opacity: 0; } 62.0690%, 100% { opacity: 1; } }
+  @keyframes show-graph { 0%, 78.9655% { opacity: 0; } 79.3103%, 100% { opacity: 1; } }
+  @keyframes show-bottom { 0%, 99.6552% { opacity: 0; } 100.0000%, 100% { opacity: 1; } }
+  @keyframes cursor-window { 0%, 99.6552% { visibility: hidden; } 100.0000%, 100% { visibility: visible; } }
+  @keyframes typing-cursor-window { 0%, 41.3793% { opacity: 1; } 41.7241%, 100% { opacity: 0; } }
+  @keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+  
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; }
+    [clip-path] { clip-path: none !important; }
+    [class*="line-"], .log-row, .list-row, .p0, .p1, .p2, .p3, .p4, .bar { opacity: 1 !important; }
+    .typing-cursor { visibility: hidden !important; }
+    .cursor { visibility: visible !important; opacity: 1 !important; }
+  }
+  </style>
+<clipPath id="command-typing-clip"><rect x="360.6000000000001" y="70" width="0" height="22"><animate attributeName="width" values="0;303.6;303.6" keyTimes="0;0.413793;1" dur="2.9s" fill="freeze" /></rect></clipPath>
+</defs>
+<rect x="20" y="20" width="1140" height="414" rx="10" fill="#1e1e1e"/>
+<rect x="21" y="60" width="1138" height="373" rx="0" fill="#1e1e1e"/>
+<rect x="21" y="21" width="1138" height="40" rx="8" fill="#2d2d2d"/>
+
+      <circle cx="1098" cy="40" r="7" fill="#5a5a5a" />
+      <circle cx="1120" cy="40" r="7" fill="#5a5a5a" />
+      <circle cx="1142" cy="40" r="7" fill="#e95420" />
+    
+<text x="590" y="45" font-size="13" font-family="Consolas, Menlo, monospace" fill="#a8a8a8" text-anchor="middle">bash — torvalds@ubuntu: ~</text>
+<g>
+<text x="44" y="86" font-size="16" font-family="Consolas, Menlo, monospace" xml:space="preserve" textLength="313.6000000000001" lengthAdjust="spacingAndGlyphs"><tspan fill="#8ae234">torvalds@ubuntu</tspan><tspan fill="#d3d7cf">:</tspan><tspan fill="#729fcf">~/github/torvalds</tspan><tspan fill="#d3d7cf">$ </tspan></text>
+<text x="360.6000000000001" y="86" fill="#d3d7cf" font-size="16" font-family="Consolas, Menlo, monospace" clip-path="url(#command-typing-clip)">./github-cli --target=torvalds</text>
+<text class="typing-cursor" x="360.6000000000001" y="86" fill="#d3d7cf" font-size="16" font-family="Consolas, Menlo, monospace">█<animate attributeName="x" values="360.6000000000001;660.2;660.2" keyTimes="0;0.413793;1" dur="2.9s" fill="freeze" /></text>
+</g>
+<text class="line-fetch" x="44" y="113" fill="#888a85" font-size="16" font-family="Consolas, Menlo, monospace">Fetching data from GitHub API...</text>
+<text class="line-success" x="44" y="136" fill="#8ae234" font-size="16" font-family="Consolas, Menlo, monospace">✔ Success! Generated contribution graph for 'torvalds'.</text>
+<text class="line-success" x="1136" y="136" fill="#888a85" font-size="14" font-family="Consolas, Menlo, monospace" text-anchor="end">2025-12-14 ~ 2026-12-10</text>
+<g class="line-graph">
+<text x="136" y="170" fill="#ffffff" font-size="14" font-family="Consolas, Menlo, monospace">Jan</text>
+<text x="236" y="170" fill="#ffffff" font-size="14" font-family="Consolas, Menlo, monospace">Feb</text>
+<text x="316" y="170" fill="#ffffff" font-size="14" font-family="Consolas, Menlo, monospace">Mar</text>
+<text x="396" y="170" fill="#ffffff" font-size="14" font-family="Consolas, Menlo, monospace">Apr</text>
+<text x="476" y="170" fill="#ffffff" font-size="14" font-family="Consolas, Menlo, monospace">May</text>
+<text x="576" y="170" fill="#ffffff" font-size="14" font-family="Consolas, Menlo, monospace">Jun</text>
+<text x="656" y="170" fill="#ffffff" font-size="14" font-family="Consolas, Menlo, monospace">Jul</text>
+<text x="736" y="170" fill="#ffffff" font-size="14" font-family="Consolas, Menlo, monospace">Aug</text>
+<text x="836" y="170" fill="#ffffff" font-size="14" font-family="Consolas, Menlo, monospace">Sep</text>
+<text x="916" y="170" fill="#ffffff" font-size="14" font-family="Consolas, Menlo, monospace">Oct</text>
+<text x="1016" y="170" fill="#ffffff" font-size="14" font-family="Consolas, Menlo, monospace">Nov</text>
+<text x="1096" y="170" fill="#ffffff" font-size="14" font-family="Consolas, Menlo, monospace">Dec</text>
+<text x="62" y="198" fill="#ffffff" font-size="14" font-family="Consolas, Menlo, monospace">Sun</text>
+<g><title>2025-12-14 (Sun) — 8 contributions</title><rect x="96" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="95" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2025-12-21 (Sun) — 7 contributions</title><rect x="116" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="115" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2025-12-28 (Sun) — 10 contributions</title><rect x="136" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="135" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-01-04 (Sun) — 7 contributions</title><rect x="156" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="155" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-01-11 (Sun) — 7 contributions</title><rect x="176" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="175" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-01-18 (Sun) — 26 contributions</title><rect x="196" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="195" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-01-25 (Sun) — 12 contributions</title><rect x="216" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="215" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-02-01 (Sun) — 6 contributions</title><rect x="236" y="187" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="235" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-02-08 (Sun) — 2 contributions</title><rect x="256" y="187" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="255" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-02-15 (Sun) — 7 contributions</title><rect x="276" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="275" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-02-22 (Sun) — 6 contributions</title><rect x="296" y="187" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="295" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-03-01 (Sun) — 10 contributions</title><rect x="316" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="315" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-03-08 (Sun) — 3 contributions</title><rect x="336" y="187" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="335" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-03-15 (Sun) — 11 contributions</title><rect x="356" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="355" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-03-22 (Sun) — 9 contributions</title><rect x="376" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="375" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-03-29 (Sun) — 13 contributions</title><rect x="396" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="395" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-04-05 (Sun) — 11 contributions</title><rect x="416" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="415" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-04-12 (Sun) — 8 contributions</title><rect x="436" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="435" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-04-19 (Sun) — 6 contributions</title><rect x="456" y="187" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="455" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-04-26 (Sun) — 3 contributions</title><rect x="476" y="187" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="475" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-05-03 (Sun) — 6 contributions</title><rect x="496" y="187" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="495" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-05-10 (Sun) — 3 contributions</title><rect x="516" y="187" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="515" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-05-17 (Sun) — 9 contributions</title><rect x="536" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="535" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-05-24 (Sun) — 10 contributions</title><rect x="556" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="555" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-05-31 (Sun) — 20 contributions</title><rect x="576" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="575" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-06-07 (Sun) — 9 contributions</title><rect x="596" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="595" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-06-14 (Sun) — 2 contributions</title><rect x="616" y="187" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="615" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-06-21 (Sun) — 8 contributions</title><rect x="636" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="635" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-06-28 (Sun) — 3 contributions</title><rect x="656" y="187" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="655" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-07-05 (Sun) — 7 contributions</title><rect x="676" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="675" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-07-12 (Sun) — 9 contributions</title><rect x="696" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="695" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-07-19 (Sun) — 7 contributions</title><rect x="716" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="715" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-07-26 (Sun) — 13 contributions</title><rect x="736" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="735" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-08-02 (Sun) — 35 contributions</title><rect x="756" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="755" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-08-09 (Sun) — 11 contributions</title><rect x="776" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="775" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-08-16 (Sun) — 15 contributions</title><rect x="796" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="795" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-08-23 (Sun) — 12 contributions</title><rect x="816" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="815" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-08-30 (Sun) — 10 contributions</title><rect x="836" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="835" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-09-06 (Sun) — 10 contributions</title><rect x="856" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="855" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-09-13 (Sun) — 13 contributions</title><rect x="876" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="875" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-09-20 (Sun) — 14 contributions</title><rect x="896" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="895" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-09-27 (Sun) — 10 contributions</title><rect x="916" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="915" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-10-04 (Sun) — 13 contributions</title><rect x="936" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="935" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-10-11 (Sun) — 26 contributions</title><rect x="956" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="955" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-10-18 (Sun) — 12 contributions</title><rect x="976" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="975" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-10-25 (Sun) — 19 contributions</title><rect x="996" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="995" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-11-01 (Sun) — 6 contributions</title><rect x="1016" y="187" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="1015" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-11-08 (Sun) — 11 contributions</title><rect x="1036" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="1035" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-11-15 (Sun) — 17 contributions</title><rect x="1056" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="1055" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-11-22 (Sun) — 11 contributions</title><rect x="1076" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="1075" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-11-29 (Sun) — 10 contributions</title><rect x="1096" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="1095" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-12-06 (Sun) — 8 contributions</title><rect x="1116" y="187" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="1115" y="186" width="15" height="15" fill="transparent" rx="3" /></g>
+<text x="62" y="222" fill="#ffffff" font-size="14" font-family="Consolas, Menlo, monospace">Mon</text>
+<g><title>2025-12-15 (Mon) — No contributions</title><rect x="96" y="211" width="13" height="13" fill="#2d2d2d" rx="2" /><rect class="graph-cell-hitbox" x="95" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2025-12-22 (Mon) — 2 contributions</title><rect x="116" y="211" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="115" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2025-12-29 (Mon) — 3 contributions</title><rect x="136" y="211" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="135" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-01-05 (Mon) — 3 contributions</title><rect x="156" y="211" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="155" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-01-12 (Mon) — 3 contributions</title><rect x="176" y="211" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="175" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-01-19 (Mon) — 10 contributions</title><rect x="196" y="211" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="195" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-01-26 (Mon) — 2 contributions</title><rect x="216" y="211" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="215" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-02-02 (Mon) — 2 contributions</title><rect x="236" y="211" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="235" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-02-09 (Mon) — 47 contributions</title><rect x="256" y="211" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="255" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-02-16 (Mon) — 10 contributions</title><rect x="276" y="211" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="275" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-02-23 (Mon) — 2 contributions</title><rect x="296" y="211" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="295" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-03-02 (Mon) — 1 contribution</title><rect x="316" y="211" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="315" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-03-09 (Mon) — No contributions</title><rect x="336" y="211" width="13" height="13" fill="#2d2d2d" rx="2" /><rect class="graph-cell-hitbox" x="335" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-03-16 (Mon) — 2 contributions</title><rect x="356" y="211" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="355" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-03-23 (Mon) — 1 contribution</title><rect x="376" y="211" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="375" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-03-30 (Mon) — 5 contributions</title><rect x="396" y="211" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="395" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-04-06 (Mon) — 1 contribution</title><rect x="416" y="211" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="415" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-04-13 (Mon) — 41 contributions</title><rect x="436" y="211" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="435" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-04-20 (Mon) — 16 contributions</title><rect x="456" y="211" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="455" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-04-27 (Mon) — 7 contributions</title><rect x="476" y="211" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="475" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-05-04 (Mon) — 2 contributions</title><rect x="496" y="211" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="495" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-05-11 (Mon) — 1 contribution</title><rect x="516" y="211" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="515" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-05-18 (Mon) — 3 contributions</title><rect x="536" y="211" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="535" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-05-25 (Mon) — 3 contributions</title><rect x="556" y="211" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="555" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-06-01 (Mon) — 13 contributions</title><rect x="576" y="211" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="575" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-06-08 (Mon) — 6 contributions</title><rect x="596" y="211" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="595" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-06-15 (Mon) — 46 contributions</title><rect x="616" y="211" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="615" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-06-22 (Mon) — 11 contributions</title><rect x="636" y="211" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="635" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-06-29 (Mon) — No contributions</title><rect x="656" y="211" width="13" height="13" fill="#2d2d2d" rx="2" /><rect class="graph-cell-hitbox" x="655" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-07-06 (Mon) — 1 contribution</title><rect x="676" y="211" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="675" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-07-13 (Mon) — 6 contributions</title><rect x="696" y="211" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="695" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-07-20 (Mon) — 3 contributions</title><rect x="716" y="211" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="715" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-07-27 (Mon) — 26 contributions</title><rect x="736" y="211" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="735" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-08-03 (Mon) — 65 contributions</title><rect x="756" y="211" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="755" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-08-10 (Mon) — 32 contributions</title><rect x="776" y="211" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="775" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-08-17 (Mon) — 25 contributions</title><rect x="796" y="211" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="795" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-08-24 (Mon) — 12 contributions</title><rect x="816" y="211" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="815" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-08-31 (Mon) — 24 contributions</title><rect x="836" y="211" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="835" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-09-07 (Mon) — 9 contributions</title><rect x="856" y="211" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="855" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-09-14 (Mon) — 6 contributions</title><rect x="876" y="211" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="875" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-09-21 (Mon) — 1 contribution</title><rect x="896" y="211" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="895" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-09-28 (Mon) — 11 contributions</title><rect x="916" y="211" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="915" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-10-05 (Mon) — 9 contributions</title><rect x="936" y="211" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="935" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-10-12 (Mon) — No contributions</title><rect x="956" y="211" width="13" height="13" fill="#2d2d2d" rx="2" /><rect class="graph-cell-hitbox" x="955" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-10-19 (Mon) — 47 contributions</title><rect x="976" y="211" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="975" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-10-26 (Mon) — 9 contributions</title><rect x="996" y="211" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="995" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-11-02 (Mon) — 4 contributions</title><rect x="1016" y="211" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="1015" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-11-09 (Mon) — 4 contributions</title><rect x="1036" y="211" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="1035" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-11-16 (Mon) — 5 contributions</title><rect x="1056" y="211" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="1055" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-11-23 (Mon) — 6 contributions</title><rect x="1076" y="211" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="1075" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-11-30 (Mon) — 2 contributions</title><rect x="1096" y="211" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="1095" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-12-07 (Mon) — 7 contributions</title><rect x="1116" y="211" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="1115" y="210" width="15" height="15" fill="transparent" rx="3" /></g>
+<text x="62" y="246" fill="#ffffff" font-size="14" font-family="Consolas, Menlo, monospace">Tue</text>
+<g><title>2025-12-16 (Tue) — 5 contributions</title><rect x="96" y="235" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="95" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2025-12-23 (Tue) — 2 contributions</title><rect x="116" y="235" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="115" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2025-12-30 (Tue) — 4 contributions</title><rect x="136" y="235" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="135" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-01-06 (Tue) — 2 contributions</title><rect x="156" y="235" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="155" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-01-13 (Tue) — 12 contributions</title><rect x="176" y="235" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="175" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-01-20 (Tue) — 9 contributions</title><rect x="196" y="235" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="195" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-01-27 (Tue) — 1 contribution</title><rect x="216" y="235" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="215" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-02-03 (Tue) — 3 contributions</title><rect x="236" y="235" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="235" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-02-10 (Tue) — 45 contributions</title><rect x="256" y="235" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="255" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-02-17 (Tue) — 15 contributions</title><rect x="276" y="235" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="275" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-02-24 (Tue) — 2 contributions</title><rect x="296" y="235" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="295" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-03-03 (Tue) — 3 contributions</title><rect x="316" y="235" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="315" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-03-10 (Tue) — 2 contributions</title><rect x="336" y="235" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="335" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-03-17 (Tue) — 3 contributions</title><rect x="356" y="235" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="355" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-03-24 (Tue) — 6 contributions</title><rect x="376" y="235" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="375" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-03-31 (Tue) — 4 contributions</title><rect x="396" y="235" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="395" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-04-07 (Tue) — 3 contributions</title><rect x="416" y="235" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="415" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-04-14 (Tue) — 41 contributions</title><rect x="436" y="235" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="435" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-04-21 (Tue) — 11 contributions</title><rect x="456" y="235" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="455" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-04-28 (Tue) — 1 contribution</title><rect x="476" y="235" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="475" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-05-05 (Tue) — 8 contributions</title><rect x="496" y="235" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="495" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-05-12 (Tue) — 1 contribution</title><rect x="516" y="235" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="515" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-05-19 (Tue) — 6 contributions</title><rect x="536" y="235" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="535" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-05-26 (Tue) — 3 contributions</title><rect x="556" y="235" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="555" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-06-02 (Tue) — 8 contributions</title><rect x="576" y="235" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="575" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-06-09 (Tue) — 13 contributions</title><rect x="596" y="235" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="595" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-06-16 (Tue) — 46 contributions</title><rect x="616" y="235" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="615" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-06-23 (Tue) — 22 contributions</title><rect x="636" y="235" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="635" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-06-30 (Tue) — 1 contribution</title><rect x="656" y="235" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="655" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-07-07 (Tue) — 1 contribution</title><rect x="676" y="235" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="675" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-07-14 (Tue) — 3 contributions</title><rect x="696" y="235" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="695" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-07-21 (Tue) — 7 contributions</title><rect x="716" y="235" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="715" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-07-28 (Tue) — 20 contributions</title><rect x="736" y="235" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="735" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-08-04 (Tue) — 54 contributions</title><rect x="756" y="235" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="755" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-08-11 (Tue) — 23 contributions</title><rect x="776" y="235" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="775" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-08-18 (Tue) — 46 contributions</title><rect x="796" y="235" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="795" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-08-25 (Tue) — 12 contributions</title><rect x="816" y="235" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="815" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-09-01 (Tue) — 18 contributions</title><rect x="836" y="235" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="835" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-09-08 (Tue) — 4 contributions</title><rect x="856" y="235" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="855" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-09-15 (Tue) — 5 contributions</title><rect x="876" y="235" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="875" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-09-22 (Tue) — 14 contributions</title><rect x="896" y="235" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="895" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-09-29 (Tue) — 23 contributions</title><rect x="916" y="235" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="915" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-10-06 (Tue) — 6 contributions</title><rect x="936" y="235" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="935" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-10-13 (Tue) — 5 contributions</title><rect x="956" y="235" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="955" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-10-20 (Tue) — 68 contributions</title><rect x="976" y="235" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="975" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-10-27 (Tue) — 11 contributions</title><rect x="996" y="235" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="995" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-11-03 (Tue) — 3 contributions</title><rect x="1016" y="235" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="1015" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-11-10 (Tue) — 5 contributions</title><rect x="1036" y="235" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="1035" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-11-17 (Tue) — 5 contributions</title><rect x="1056" y="235" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="1055" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-11-24 (Tue) — 2 contributions</title><rect x="1076" y="235" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="1075" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-12-01 (Tue) — 5 contributions</title><rect x="1096" y="235" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="1095" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-12-08 (Tue) — 3 contributions</title><rect x="1116" y="235" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="1115" y="234" width="15" height="15" fill="transparent" rx="3" /></g>
+<text x="62" y="270" fill="#ffffff" font-size="14" font-family="Consolas, Menlo, monospace">Wed</text>
+<g><title>2025-12-17 (Wed) — 2 contributions</title><rect x="96" y="259" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="95" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2025-12-24 (Wed) — 3 contributions</title><rect x="116" y="259" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="115" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2025-12-31 (Wed) — 6 contributions</title><rect x="136" y="259" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="135" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-01-07 (Wed) — 11 contributions</title><rect x="156" y="259" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="155" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-01-14 (Wed) — 5 contributions</title><rect x="176" y="259" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="175" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-01-21 (Wed) — 13 contributions</title><rect x="196" y="259" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="195" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-01-28 (Wed) — 1 contribution</title><rect x="216" y="259" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="215" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-02-04 (Wed) — 5 contributions</title><rect x="236" y="259" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="235" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-02-11 (Wed) — 28 contributions</title><rect x="256" y="259" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="255" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-02-18 (Wed) — 8 contributions</title><rect x="276" y="259" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="275" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-02-25 (Wed) — 3 contributions</title><rect x="296" y="259" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="295" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-03-04 (Wed) — 5 contributions</title><rect x="316" y="259" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="315" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-03-11 (Wed) — 2 contributions</title><rect x="336" y="259" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="335" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-03-18 (Wed) — 5 contributions</title><rect x="356" y="259" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="355" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-03-25 (Wed) — 4 contributions</title><rect x="376" y="259" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="375" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-04-01 (Wed) — No contributions</title><rect x="396" y="259" width="13" height="13" fill="#2d2d2d" rx="2" /><rect class="graph-cell-hitbox" x="395" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-04-08 (Wed) — 2 contributions</title><rect x="416" y="259" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="415" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-04-15 (Wed) — 37 contributions</title><rect x="436" y="259" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="435" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-04-22 (Wed) — 9 contributions</title><rect x="456" y="259" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="455" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-04-29 (Wed) — 2 contributions</title><rect x="476" y="259" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="475" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-05-06 (Wed) — 4 contributions</title><rect x="496" y="259" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="495" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-05-13 (Wed) — 16 contributions</title><rect x="516" y="259" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="515" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-05-20 (Wed) — 2 contributions</title><rect x="536" y="259" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="535" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-05-27 (Wed) — No contributions</title><rect x="556" y="259" width="13" height="13" fill="#2d2d2d" rx="2" /><rect class="graph-cell-hitbox" x="555" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-06-03 (Wed) — 3 contributions</title><rect x="576" y="259" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="575" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-06-10 (Wed) — 8 contributions</title><rect x="596" y="259" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="595" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-06-17 (Wed) — 26 contributions</title><rect x="616" y="259" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="615" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-06-24 (Wed) — 11 contributions</title><rect x="636" y="259" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="635" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-07-01 (Wed) — 1 contribution</title><rect x="656" y="259" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="655" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-07-08 (Wed) — 1 contribution</title><rect x="676" y="259" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="675" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-07-15 (Wed) — 2 contributions</title><rect x="696" y="259" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="695" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-07-22 (Wed) — 9 contributions</title><rect x="716" y="259" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="715" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-07-29 (Wed) — 29 contributions</title><rect x="736" y="259" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="735" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-08-05 (Wed) — 9 contributions</title><rect x="756" y="259" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="755" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-08-12 (Wed) — 6 contributions</title><rect x="776" y="259" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="775" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-08-19 (Wed) — 35 contributions</title><rect x="796" y="259" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="795" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-08-26 (Wed) — 10 contributions</title><rect x="816" y="259" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="815" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-09-02 (Wed) — 2 contributions</title><rect x="836" y="259" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="835" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-09-09 (Wed) — 6 contributions</title><rect x="856" y="259" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="855" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-09-16 (Wed) — 2 contributions</title><rect x="876" y="259" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="875" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-09-23 (Wed) — 9 contributions</title><rect x="896" y="259" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="895" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-09-30 (Wed) — 9 contributions</title><rect x="916" y="259" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="915" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-10-07 (Wed) — 5 contributions</title><rect x="936" y="259" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="935" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-10-14 (Wed) — 4 contributions</title><rect x="956" y="259" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="955" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-10-21 (Wed) — 17 contributions</title><rect x="976" y="259" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="975" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-10-28 (Wed) — 9 contributions</title><rect x="996" y="259" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="995" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-11-04 (Wed) — 1 contribution</title><rect x="1016" y="259" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="1015" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-11-11 (Wed) — 3 contributions</title><rect x="1036" y="259" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="1035" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-11-18 (Wed) — 5 contributions</title><rect x="1056" y="259" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="1055" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-11-25 (Wed) — 9 contributions</title><rect x="1076" y="259" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="1075" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-12-02 (Wed) — 4 contributions</title><rect x="1096" y="259" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="1095" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-12-09 (Wed) — 6 contributions</title><rect x="1116" y="259" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="1115" y="258" width="15" height="15" fill="transparent" rx="3" /></g>
+<text x="62" y="294" fill="#ffffff" font-size="14" font-family="Consolas, Menlo, monospace">Thu</text>
+<g><title>2025-12-18 (Thu) — No contributions</title><rect x="96" y="283" width="13" height="13" fill="#2d2d2d" rx="2" /><rect class="graph-cell-hitbox" x="95" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2025-12-25 (Thu) — 1 contribution</title><rect x="116" y="283" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="115" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-01-01 (Thu) — 4 contributions</title><rect x="136" y="283" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="135" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-01-08 (Thu) — 11 contributions</title><rect x="156" y="283" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="155" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-01-15 (Thu) — 7 contributions</title><rect x="176" y="283" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="175" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-01-22 (Thu) — 5 contributions</title><rect x="196" y="283" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="195" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-01-29 (Thu) — 6 contributions</title><rect x="216" y="283" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="215" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-02-05 (Thu) — 6 contributions</title><rect x="236" y="283" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="235" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-02-12 (Thu) — 25 contributions</title><rect x="256" y="283" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="255" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-02-19 (Thu) — 2 contributions</title><rect x="276" y="283" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="275" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-02-26 (Thu) — 10 contributions</title><rect x="296" y="283" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="295" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-03-05 (Thu) — 5 contributions</title><rect x="316" y="283" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="315" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-03-12 (Thu) — 6 contributions</title><rect x="336" y="283" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="335" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-03-19 (Thu) — 5 contributions</title><rect x="356" y="283" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="355" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-03-26 (Thu) — 8 contributions</title><rect x="376" y="283" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="375" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-04-02 (Thu) — 9 contributions</title><rect x="396" y="283" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="395" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-04-09 (Thu) — 9 contributions</title><rect x="416" y="283" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="415" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-04-16 (Thu) — 13 contributions</title><rect x="436" y="283" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="435" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-04-23 (Thu) — 10 contributions</title><rect x="456" y="283" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="455" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-04-30 (Thu) — 6 contributions</title><rect x="476" y="283" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="475" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-05-07 (Thu) — 6 contributions</title><rect x="496" y="283" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="495" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-05-14 (Thu) — 4 contributions</title><rect x="516" y="283" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="515" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-05-21 (Thu) — 6 contributions</title><rect x="536" y="283" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="535" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-05-28 (Thu) — 9 contributions</title><rect x="556" y="283" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="555" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-06-04 (Thu) — 4 contributions</title><rect x="576" y="283" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="575" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-06-11 (Thu) — 12 contributions</title><rect x="596" y="283" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="595" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-06-18 (Thu) — 20 contributions</title><rect x="616" y="283" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="615" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-06-25 (Thu) — 16 contributions</title><rect x="636" y="283" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="635" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-07-02 (Thu) — 7 contributions</title><rect x="656" y="283" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="655" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-07-09 (Thu) — 2 contributions</title><rect x="676" y="283" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="675" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-07-16 (Thu) — 7 contributions</title><rect x="696" y="283" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="695" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-07-23 (Thu) — 5 contributions</title><rect x="716" y="283" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="715" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-07-30 (Thu) — 40 contributions</title><rect x="736" y="283" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="735" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-08-06 (Thu) — 17 contributions</title><rect x="756" y="283" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="755" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-08-13 (Thu) — 9 contributions</title><rect x="776" y="283" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="775" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-08-20 (Thu) — 32 contributions</title><rect x="796" y="283" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="795" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-08-27 (Thu) — 10 contributions</title><rect x="816" y="283" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="815" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-09-03 (Thu) — 25 contributions</title><rect x="836" y="283" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="835" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-09-10 (Thu) — 10 contributions</title><rect x="856" y="283" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="855" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-09-17 (Thu) — 6 contributions</title><rect x="876" y="283" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="875" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-09-24 (Thu) — 42 contributions</title><rect x="896" y="283" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="895" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-10-01 (Thu) — 15 contributions</title><rect x="916" y="283" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="915" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-10-08 (Thu) — 7 contributions</title><rect x="936" y="283" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="935" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-10-15 (Thu) — 6 contributions</title><rect x="956" y="283" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="955" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-10-22 (Thu) — 42 contributions</title><rect x="976" y="283" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="975" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-10-29 (Thu) — 12 contributions</title><rect x="996" y="283" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="995" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-11-05 (Thu) — 9 contributions</title><rect x="1016" y="283" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="1015" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-11-12 (Thu) — 8 contributions</title><rect x="1036" y="283" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="1035" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-11-19 (Thu) — 6 contributions</title><rect x="1056" y="283" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="1055" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-11-26 (Thu) — 2 contributions</title><rect x="1076" y="283" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="1075" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-12-03 (Thu) — 3 contributions</title><rect x="1096" y="283" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="1095" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-12-10 (Thu) — No contributions</title><rect x="1116" y="283" width="13" height="13" fill="#2d2d2d" rx="2" /><rect class="graph-cell-hitbox" x="1115" y="282" width="15" height="15" fill="transparent" rx="3" /></g>
+<text x="62" y="318" fill="#ffffff" font-size="14" font-family="Consolas, Menlo, monospace">Fri</text>
+<g><title>2025-12-19 (Fri) — 9 contributions</title><rect x="96" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="95" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2025-12-26 (Fri) — 10 contributions</title><rect x="116" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="115" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-01-02 (Fri) — 16 contributions</title><rect x="136" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="135" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-01-09 (Fri) — 15 contributions</title><rect x="156" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="155" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-01-16 (Fri) — 14 contributions</title><rect x="176" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="175" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-01-23 (Fri) — 17 contributions</title><rect x="196" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="195" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-01-30 (Fri) — 7 contributions</title><rect x="216" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="215" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-02-06 (Fri) — 10 contributions</title><rect x="236" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="235" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-02-13 (Fri) — 9 contributions</title><rect x="256" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="255" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-02-20 (Fri) — 21 contributions</title><rect x="276" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="275" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-02-27 (Fri) — 11 contributions</title><rect x="296" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="295" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-03-06 (Fri) — 19 contributions</title><rect x="316" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="315" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-03-13 (Fri) — 16 contributions</title><rect x="336" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="335" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-03-20 (Fri) — 15 contributions</title><rect x="356" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="355" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-03-27 (Fri) — 18 contributions</title><rect x="376" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="375" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-04-03 (Fri) — 11 contributions</title><rect x="396" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="395" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-04-10 (Fri) — 6 contributions</title><rect x="416" y="307" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="415" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-04-17 (Fri) — 27 contributions</title><rect x="436" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="435" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-04-24 (Fri) — 24 contributions</title><rect x="456" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="455" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-05-01 (Fri) — 11 contributions</title><rect x="476" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="475" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-05-08 (Fri) — 13 contributions</title><rect x="496" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="495" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-05-15 (Fri) — 22 contributions</title><rect x="516" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="515" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-05-22 (Fri) — 26 contributions</title><rect x="536" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="535" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-05-29 (Fri) — 16 contributions</title><rect x="556" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="555" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-06-05 (Fri) — 12 contributions</title><rect x="576" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="575" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-06-12 (Fri) — 13 contributions</title><rect x="596" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="595" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-06-19 (Fri) — 11 contributions</title><rect x="616" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="615" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-06-26 (Fri) — 16 contributions</title><rect x="636" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="635" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-07-03 (Fri) — 9 contributions</title><rect x="656" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="655" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-07-10 (Fri) — 11 contributions</title><rect x="676" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="675" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-07-17 (Fri) — 11 contributions</title><rect x="696" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="695" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-07-24 (Fri) — 19 contributions</title><rect x="716" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="715" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-07-31 (Fri) — 17 contributions</title><rect x="736" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="735" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-08-07 (Fri) — 9 contributions</title><rect x="756" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="755" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-08-14 (Fri) — 17 contributions</title><rect x="776" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="775" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-08-21 (Fri) — 13 contributions</title><rect x="796" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="795" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-08-28 (Fri) — 14 contributions</title><rect x="816" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="815" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-09-04 (Fri) — 10 contributions</title><rect x="836" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="835" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-09-11 (Fri) — 11 contributions</title><rect x="856" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="855" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-09-18 (Fri) — 42 contributions</title><rect x="876" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="875" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-09-25 (Fri) — 22 contributions</title><rect x="896" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="895" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-10-02 (Fri) — 36 contributions</title><rect x="916" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="915" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-10-09 (Fri) — 3 contributions</title><rect x="936" y="307" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="935" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-10-16 (Fri) — 10 contributions</title><rect x="956" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="955" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-10-23 (Fri) — 22 contributions</title><rect x="976" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="975" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-10-30 (Fri) — 26 contributions</title><rect x="996" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="995" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-11-06 (Fri) — 11 contributions</title><rect x="1016" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="1015" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-11-13 (Fri) — 9 contributions</title><rect x="1036" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="1035" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-11-20 (Fri) — 18 contributions</title><rect x="1056" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="1055" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-11-27 (Fri) — 19 contributions</title><rect x="1076" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="1075" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-12-04 (Fri) — 15 contributions</title><rect x="1096" y="307" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="1095" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-12-11 (Fri) — No contributions</title><rect x="1116" y="307" width="13" height="13" fill="#2d2d2d" rx="2" /><rect class="graph-cell-hitbox" x="1115" y="306" width="15" height="15" fill="transparent" rx="3" /></g>
+<text x="62" y="342" fill="#ffffff" font-size="14" font-family="Consolas, Menlo, monospace">Sat</text>
+<g><title>2025-12-20 (Sat) — 16 contributions</title><rect x="96" y="331" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="95" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2025-12-27 (Sat) — 8 contributions</title><rect x="116" y="331" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="115" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-01-03 (Sat) — 3 contributions</title><rect x="136" y="331" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="135" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-01-10 (Sat) — 4 contributions</title><rect x="156" y="331" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="155" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-01-17 (Sat) — 10 contributions</title><rect x="176" y="331" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="175" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-01-24 (Sat) — 10 contributions</title><rect x="196" y="331" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="195" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-01-31 (Sat) — 4 contributions</title><rect x="216" y="331" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="215" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-02-07 (Sat) — 5 contributions</title><rect x="236" y="331" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="235" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-02-14 (Sat) — 9 contributions</title><rect x="256" y="331" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="255" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-02-21 (Sat) — 13 contributions</title><rect x="276" y="331" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="275" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-02-28 (Sat) — 6 contributions</title><rect x="296" y="331" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="295" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-03-07 (Sat) — 12 contributions</title><rect x="316" y="331" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="315" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-03-14 (Sat) — 6 contributions</title><rect x="336" y="331" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="335" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-03-21 (Sat) — 4 contributions</title><rect x="356" y="331" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="355" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-03-28 (Sat) — 4 contributions</title><rect x="376" y="331" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="375" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-04-04 (Sat) — 1 contribution</title><rect x="396" y="331" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="395" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-04-11 (Sat) — 7 contributions</title><rect x="416" y="331" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="415" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-04-18 (Sat) — 7 contributions</title><rect x="436" y="331" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="435" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-04-25 (Sat) — 6 contributions</title><rect x="456" y="331" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="455" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-05-02 (Sat) — 2 contributions</title><rect x="476" y="331" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="475" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-05-09 (Sat) — 8 contributions</title><rect x="496" y="331" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="495" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-05-16 (Sat) — 2 contributions</title><rect x="516" y="331" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="515" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-05-23 (Sat) — 11 contributions</title><rect x="536" y="331" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="535" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-05-30 (Sat) — 10 contributions</title><rect x="556" y="331" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="555" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-06-06 (Sat) — 13 contributions</title><rect x="576" y="331" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="575" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-06-13 (Sat) — 3 contributions</title><rect x="596" y="331" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="595" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-06-20 (Sat) — 7 contributions</title><rect x="616" y="331" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="615" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-06-27 (Sat) — 6 contributions</title><rect x="636" y="331" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="635" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-07-04 (Sat) — 2 contributions</title><rect x="656" y="331" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="655" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-07-11 (Sat) — 7 contributions</title><rect x="676" y="331" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="675" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-07-18 (Sat) — 4 contributions</title><rect x="696" y="331" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="695" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-07-25 (Sat) — 6 contributions</title><rect x="716" y="331" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="715" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-08-01 (Sat) — 13 contributions</title><rect x="736" y="331" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="735" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-08-08 (Sat) — 10 contributions</title><rect x="756" y="331" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="755" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-08-15 (Sat) — 5 contributions</title><rect x="776" y="331" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="775" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-08-22 (Sat) — 9 contributions</title><rect x="796" y="331" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="795" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-08-29 (Sat) — 2 contributions</title><rect x="816" y="331" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="815" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-09-05 (Sat) — 6 contributions</title><rect x="836" y="331" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="835" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-09-12 (Sat) — 9 contributions</title><rect x="856" y="331" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="855" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-09-19 (Sat) — 22 contributions</title><rect x="876" y="331" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="875" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-09-26 (Sat) — 8 contributions</title><rect x="896" y="331" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="895" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-10-03 (Sat) — 33 contributions</title><rect x="916" y="331" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="915" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-10-10 (Sat) — 10 contributions</title><rect x="936" y="331" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="935" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-10-17 (Sat) — No contributions</title><rect x="956" y="331" width="13" height="13" fill="#2d2d2d" rx="2" /><rect class="graph-cell-hitbox" x="955" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-10-24 (Sat) — 18 contributions</title><rect x="976" y="331" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="975" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-10-31 (Sat) — 3 contributions</title><rect x="996" y="331" width="13" height="13" fill="#5e2750" rx="2" /><rect class="graph-cell-hitbox" x="995" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-11-07 (Sat) — 9 contributions</title><rect x="1016" y="331" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="1015" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-11-14 (Sat) — 5 contributions</title><rect x="1036" y="331" width="13" height="13" fill="#c34113" rx="2" /><rect class="graph-cell-hitbox" x="1035" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-11-21 (Sat) — 7 contributions</title><rect x="1056" y="331" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="1055" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-11-28 (Sat) — 9 contributions</title><rect x="1076" y="331" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="1075" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-12-05 (Sat) — 9 contributions</title><rect x="1096" y="331" width="13" height="13" fill="#f0814f" rx="2" /><rect class="graph-cell-hitbox" x="1095" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<g><title>2026-12-12 (Sat) — No contributions</title><rect x="1116" y="331" width="13" height="13" fill="#2d2d2d" rx="2" /><rect class="graph-cell-hitbox" x="1115" y="330" width="15" height="15" fill="transparent" rx="3" /></g>
+<text x="44" y="388" fill="#888a85" font-size="14" font-family="Consolas, Menlo, monospace">3928 contributions in the last year</text>
+<text x="930" y="388" fill="#888a85" font-size="14" font-family="Consolas, Menlo, monospace">Less</text>
+<rect x="970" y="376" width="12" height="12" fill="#2d2d2d" rx="2" />
+<rect x="988" y="376" width="12" height="12" fill="#5e2750" rx="2" />
+<rect x="1006" y="376" width="12" height="12" fill="#c34113" rx="2" />
+<rect x="1024" y="376" width="12" height="12" fill="#f0814f" rx="2" />
+<text x="1044" y="388" fill="#888a85" font-size="14" font-family="Consolas, Menlo, monospace">More</text>
+</g>
+<g class="line-bottom">
+<text x="44" y="410" font-size="16" font-family="Consolas, Menlo, monospace" xml:space="preserve" textLength="313.6000000000001" lengthAdjust="spacingAndGlyphs"><tspan fill="#8ae234">torvalds@ubuntu</tspan><tspan fill="#d3d7cf">:</tspan><tspan fill="#729fcf">~/github/torvalds</tspan><tspan fill="#d3d7cf">$ </tspan></text>
+<text class="cursor" x="357.6000000000001" y="410" fill="#d3d7cf" font-size="16" font-family="Consolas, Menlo, monospace">█</text>
+</g>
+</svg>

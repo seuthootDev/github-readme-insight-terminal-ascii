@@ -15,7 +15,8 @@
     "cli": "node src/cli.js",
     "serve": "node src/server.js",
     "test": "node --test test/*.test.js",
-    "build:icons": "node scripts/build-skill-icons.mjs"
+    "build:icons": "node scripts/build-skill-icons.mjs",
+    "readme:cards": "node scripts/render-readme-cards.mjs"
   },
   "repository": {
     "type": "git",
