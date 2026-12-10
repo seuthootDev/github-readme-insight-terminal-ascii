@@ -6,7 +6,7 @@ import express from "express";
 import { generateErrorSvg } from "./errorCard.js";
 import { generateSvg, getAvailableRenderTypes } from "./renderer.js";
 import { createTtlCache } from "./cache.js";
-import { parseCardOptions } from "./cardOptions.js";
+import { parseCardOptions, renderOptionsFromQuery } from "./cardOptions.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 try {
@@ -75,7 +75,7 @@ function sendErrorCard(res, { theme, user, type, message, scheme, ide }) {
 }
 
 async function handleSvgRequest(req, res, forcedType = null) {
-  const { user, repo, topN, scale, color, cols, lines, state, years, icons, perline, labels, excludeRepos, scheme, ide, animate } = parseCardOptions(req.query);
+  const { user, scheme, ide } = parseCardOptions(req.query);
   const theme = String(req.query.theme ?? "mac").trim().toLowerCase() || "mac";
   const renderType = String(forcedType ?? req.params.type ?? "graph").trim().toLowerCase();
 
@@ -97,26 +97,7 @@ async function handleSvgRequest(req, res, forcedType = null) {
     return;
   }
 
-  const options = {
-    type: renderType,
-    themeName: theme,
-    githubId: user,
-    topN,
-    scale,
-    color,
-    cols,
-    lines,
-    state,
-    repo,
-    years,
-    icons,
-    perline,
-    labels,
-    excludeRepos,
-    scheme,
-    ide,
-    animate
-  };
+  const options = renderOptionsFromQuery(req.query, renderType);
 
   const ttlSeconds = cacheSecondsFor(req.query.cache_seconds);
 
