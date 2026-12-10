@@ -6,7 +6,7 @@ import { THEMES, isEditor, isWin98 } from "./themes.js";
 import { renderWin98PrIssue } from "./win98/prIssue.js";
 import { withSkin } from "./win98/skin.js";
 import { renderEditorPrIssue } from "./editor/prIssue.js";
-import { REDUCED_MOTION_CSS } from "./constants.js";
+import { REDUCED_MOTION_CSS, truncateColumns } from "./constants.js";
 
 const GITHUB_API_BASE = "https://api.github.com";
 const ASCII_ACCENT = "░▒▓█▓▒░";
@@ -400,8 +400,8 @@ export async function generatePrIssueSvg(themeName, githubId, options = {}) {
   }
   items.forEach((item, i) => {
     const y = rowsTop + i * rowH;
-    const repoText = truncateFit(repoLabel(item, githubId), repoMaxChars);
-    const titleText = truncateFit(item.title, titleMaxChars);
+    const repoText = truncateColumns(repoLabel(item, githubId), repoMaxChars);
+    const titleText = truncateColumns(item.title, titleMaxChars);
     const timeText = formatRelativeTime(item.date, now);
     svg.push(`<g class="list-row row-${i}">`);
     svg.push(`<text x="${stateX}" y="${y}" font-size="${rowFontSize}" font-family="Consolas, Menlo, monospace" fill="${palette.states[item.state]}" font-weight="700">${item.state}</text>`);
