@@ -10,6 +10,17 @@ export function normalizeUser(input) {
     .replace(/^@/, "");
 }
 
+// Normalize before deriving the prompt user, including links to a branch or issue.
+export function normalizeRepo(input) {
+  return String(input ?? "")
+    .trim()
+    .replace(/^(?:https?:\/\/)?(?:www\.)?github\.com\//i, "")
+    .split(/[?#]/, 1)[0]
+    .split("/", 2).join("/")
+    .replace(/\/+$/, "")
+    .replace(/\.git$/, "");
+}
+
 const EMPTY_EXCLUDED_REPOS = new Set();
 
 // Accepts "repo1,repo2", an array, or owner/name entries; comparison is by repo name.
