@@ -10,6 +10,20 @@ export function normalizeUser(input) {
     .replace(/^@/, "");
 }
 
+// Accepts "owner/name", a bare "name", or a pasted github.com repository URL
+// (with optional scheme, www, .git suffix or extra path segments like /tree/main).
+export function normalizeRepo(input) {
+  return String(input ?? "")
+    .trim()
+    .replace(/^(?:https?:\/\/)?(?:www\.)?github\.com\//i, "")
+    .replace(/\/+$/, "")
+    .split("/")
+    .filter(Boolean)
+    .slice(0, 2)
+    .join("/")
+    .replace(/\.git$/, "");
+}
+
 const EMPTY_EXCLUDED_REPOS = new Set();
 
 // Accepts "repo1,repo2", an array, or owner/name entries; comparison is by repo name.
