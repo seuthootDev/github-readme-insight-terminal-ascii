@@ -6,7 +6,7 @@ import { THEMES, isEditor, isWin98 } from "./themes.js";
 import { renderWin98Repo } from "./win98/repo.js";
 import { withSkin } from "./win98/skin.js";
 import { renderEditorRepo } from "./editor/repo.js";
-import { REDUCED_MOTION_CSS } from "./constants.js";
+import { REDUCED_MOTION_CSS, normalizeRepo } from "./constants.js";
 
 const GITHUB_API_BASE = "https://api.github.com";
 const MAX_TOPICS = 8;
@@ -108,7 +108,7 @@ function resolveOutputScale(input) {
 
 // Accepts `repo=owner/name`, or `user=owner&repo=name`.
 function resolveRepoTarget(githubId, repoInput) {
-  const raw = String(repoInput ?? "").trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\/+$/, "");
+  const raw = normalizeRepo(repoInput);
   if (!raw) {
     throw new Error("Query parameter 'repo' is required for the repo card (e.g. repo=owner/name).");
   }

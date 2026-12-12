@@ -236,7 +236,7 @@ https://github-readme-insight-terminal-asci.vercel.app/svg/skills?i=ICON1,ICON2,
 | `color` | ❌ (`ascii` / `neofetch`, default: mono) | `1` / `true` / `color` (alias: `mode`) |
 | `lines` | ❌ (`git-log` / `pr-issue` / `htop`, default: `8`) | Number of rows `3`–`15` |
 | `state` | ❌ (`pr-issue` only, default: all) | `open`, `closed`, or `merged`; unknown values keep all states |
-| `repo` | ✅ for `repo` / `contributors` | `owner/name`, or just `name` together with `user=owner` |
+| `repo` | ✅ for `repo` / `contributors` | `owner/name`, a github.com repository URL, or just `name` together with `user=owner` |
 | `years` | ❌ (`lang-history` only, default: `6`) | Number of years `3`–`10` |
 | `i` | ✅ for `skills` | Comma-separated icon names, up to 60 (alias: `icons`) |
 | `perline` | ❌ (`skills` only, default: `6`) | Icons per row `1`–`12` |
