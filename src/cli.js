@@ -14,42 +14,8 @@ import {
 import { fetchContributions, sumContributions } from "./githubContributions.js";
 import { generateSvg, getAvailableRenderTypes } from "./renderer.js";
 import { parseCardOptions } from "./cardOptions.js";
+import { parseArgs } from "./cliArgs.js";
 import { THEMES } from "./themes.js";
-
-const DEFAULT_TYPE = "graph";
-
-// Card options use the URL parameter names (see parseCardOptions); -i is short for --icons.
-const VALUE_FLAGS = new Set([
-  "user", "theme", "type", "output", "scheme", "ide",
-  "repo", "top", "lines", "years", "icons", "perline", "cols", "scale", "state", "exclude", "labels", "animate"
-]);
-
-function parseArgs(argv) {
-  const args = { theme: "mac", type: DEFAULT_TYPE, query: {} };
-  for (let i = 2; i < argv.length; i += 1) {
-    const token = argv[i];
-    const name = token === "-i" ? "icons" : token.startsWith("--") ? token.slice(2) : null;
-    if (token === "--help" || token === "-h") {
-      args.help = true;
-    } else if (name === "color") {
-      // --color on its own turns colour on; --color 0 / --color false turns it off.
-      const next = argv[i + 1];
-      if (next !== undefined && !next.startsWith("-")) {
-        args.query.color = next;
-        i += 1;
-      } else {
-        args.query.color = "1";
-      }
-    } else if (VALUE_FLAGS.has(name)) {
-      args.query[name] = argv[i + 1];
-      i += 1;
-    }
-  }
-  args.theme = String(args.query.theme ?? "mac").trim().toLowerCase() || "mac";
-  args.type = String(args.query.type ?? DEFAULT_TYPE).trim().toLowerCase() || DEFAULT_TYPE;
-  args.output = args.query.output;
-  return args;
-}
 
 function printHelp() {
   console.log("GitHub README Insight Terminal ASCII: write any card as an SVG file (Node.js)");
@@ -121,6 +87,13 @@ async function main() {
 
   if (args.help) {
     printHelp();
+    return;
+  }
+
+  if (args.error) {
+    console.error(args.error);
+    console.error("Run with --help to see the options.");
+    process.exitCode = 1;
     return;
   }
 
