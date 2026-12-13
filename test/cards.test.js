@@ -7,6 +7,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { generateSvg } from "../src/renderer.js";
+import { renderOptionsFromQuery } from "../src/cardOptions.js";
 import { generateErrorSvg } from "../src/errorCard.js";
 import { installFetchFixtures } from "./helpers/fetchFixtures.js";
 import { matchSnapshot } from "./helpers/snapshot.js";
@@ -114,6 +115,21 @@ for (const [name, options] of CASES) {
     matchSnapshot(name, svg);
   });
 }
+
+// #53: a repo= URL pasted from the browser renders exactly like repo=owner/name, owner in the prompt included.
+test("repo card from a pasted github.com URL matches the owner/name render", async () => {
+  const expected = await generateSvg(renderOptionsFromQuery({ repo: REPO }, "repo"));
+  assert.match(expected, new RegExp(`${USER}@`));
+  for (const repo of [
+    `https://github.com/${REPO}`,
+    `github.com/${REPO}`,
+    `https://github.com/${REPO}.git`,
+    `https://github.com/${REPO}/tree/main`
+  ]) {
+    const svg = await generateSvg(renderOptionsFromQuery({ repo }, "repo"));
+    assert.equal(svg, expected, repo);
+  }
+});
 
 test("renders error card", () => {
   const svg = generateErrorSvg("windows", { user: USER, type: "stats", message: "GitHub API rate limit exceeded." });

@@ -2,7 +2,7 @@
 // macOS-style terminal window. One design for every theme.
 import { Jimp } from "jimp";
 
-import { REDUCED_MOTION_CSS } from "./constants.js";
+import { normalizeRepo, REDUCED_MOTION_CSS } from "./constants.js";
 
 const GITHUB_API_BASE = "https://api.github.com";
 const MAX_PEOPLE = 30;
@@ -21,7 +21,7 @@ const luminance = (r, g, b) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
 
 // Accepts `repo=owner/name`, `user=owner&repo=name`, or a github.com URL.
 export function resolveContributorsRepo(githubId, repoInput) {
-  const raw = String(repoInput ?? "").trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\/+$/, "");
+  const raw = normalizeRepo(repoInput);
   if (!raw) {
     throw new Error("Query parameter 'repo' is required for the contributors card (e.g. repo=owner/name).");
   }

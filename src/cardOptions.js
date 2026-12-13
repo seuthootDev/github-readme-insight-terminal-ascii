@@ -1,10 +1,10 @@
-import { normalizeUser, normalizeExcludedRepos } from "./constants.js";
+import { normalizeUser, normalizeRepo, normalizeExcludedRepos } from "./constants.js";
 
 // Turns URL query parameters (or CLI flags with the same names) into card options.
 // Shared by the server and the CLI so both parse and clamp every option the same way;
 // the renderers clamp the rest (lines, years, cols, perline, scale).
 export function parseCardOptions(query = {}) {
-  const repo = String(query.repo ?? "").trim() || undefined;
+  const repo = normalizeRepo(query.repo) || undefined;
   // The repo and contributors cards can take everything from repo=owner/name, so user becomes optional there.
   const user = normalizeUser(query.user) || (repo?.includes("/") ? repo.split("/")[0] : "");
   const topRaw = query.top;
