@@ -62,7 +62,7 @@
 <text x="44" y="108" fill="#9a9a9a" font-size="13" font-family="Consolas, Menlo, monospace" clip-path="url(#prissue-fetch-typing-clip)">Searching pull requests and issues on GitHub...</text>
 </g>
 <g class="line-success">
-<text x="44" y="128" font-size="13" font-family="Consolas, Menlo, monospace"><tspan fill="#16c60c">✔ </tspan><tspan fill="#cccccc">Success! Showing 8 of 7,182 public PRs and issues by &#39;sindresorhus&#39;.</tspan></text>
+<text x="44" y="128" font-size="13" font-family="Consolas, Menlo, monospace"><tspan fill="#16c60c">✔ </tspan><tspan fill="#cccccc">Success! Showing 8 of 7,190 public PRs and issues by &#39;sindresorhus&#39;.</tspan></text>
 </g>
 <g class="line-card">
 <rect x="44" y="152" width="942" height="262" rx="12" fill="#0c0c0c" stroke="#26324a"/>
@@ -72,71 +72,71 @@
 <text x="119" y="315" font-size="11" font-family="Consolas, Menlo, monospace" fill="#9a9a9a" text-anchor="middle">@sindresorhus</text>
 <line x1="194" y1="168" x2="194" y2="398" stroke="#26324a"/>
 <g class="list-row row-0">
-<text x="214" y="186" font-size="13" font-family="Consolas, Menlo, monospace" fill="#b4009e" font-weight="700">merged</text>
-<text x="278.48" y="186" font-size="13" font-family="Consolas, Menlo, monospace" fill="#3b78ff">PR</text>
-<text x="334.90000000000003" y="186" font-size="13" font-family="Consolas, Menlo, monospace" fill="#61d6d6">eslint-plugin-uni…</text>
-<text x="496.1" y="186" font-size="13" font-family="Consolas, Menlo, monospace" fill="#f9f1a5">#4082</text>
-<text x="552.52" y="186" font-size="13" font-family="Consolas, Menlo, monospace" fill="#cccccc">`no-manually-wrapped-comments`: Suggest j…</text>
-<text x="966" y="186" font-size="12" font-family="Consolas, Menlo, monospace" fill="#9a9a9a" text-anchor="end">1h ago</text>
+<text x="214" y="186" font-size="13" font-family="Consolas, Menlo, monospace" fill="#16c60c" font-weight="700">open</text>
+<text x="278.48" y="186" font-size="13" font-family="Consolas, Menlo, monospace" fill="#3b78ff">issue</text>
+<text x="334.90000000000003" y="186" font-size="13" font-family="Consolas, Menlo, monospace" fill="#61d6d6">microsoft/tsdoc</text>
+<text x="496.1" y="186" font-size="13" font-family="Consolas, Menlo, monospace" fill="#f9f1a5">#166</text>
+<text x="552.52" y="186" font-size="13" font-family="Consolas, Menlo, monospace" fill="#cccccc">RFC: Escaping doc comments inside doc com…</text>
+<text x="966" y="186" font-size="12" font-family="Consolas, Menlo, monospace" fill="#9a9a9a" text-anchor="end">13m ago</text>
 </g>
 <g class="list-row row-1">
-<text x="214" y="210" font-size="13" font-family="Consolas, Menlo, monospace" fill="#b4009e" font-weight="700">merged</text>
+<text x="214" y="210" font-size="13" font-family="Consolas, Menlo, monospace" fill="#16c60c" font-weight="700">open</text>
 <text x="278.48" y="210" font-size="13" font-family="Consolas, Menlo, monospace" fill="#3b78ff">PR</text>
 <text x="334.90000000000003" y="210" font-size="13" font-family="Consolas, Menlo, monospace" fill="#61d6d6">eslint-plugin-uni…</text>
-<text x="496.1" y="210" font-size="13" font-family="Consolas, Menlo, monospace" fill="#f9f1a5">#4083</text>
-<text x="552.52" y="210" font-size="13" font-family="Consolas, Menlo, monospace" fill="#cccccc">Add `no-two-element-array-literal-loop` r…</text>
+<text x="496.1" y="210" font-size="13" font-family="Consolas, Menlo, monospace" fill="#f9f1a5">#4100</text>
+<text x="552.52" y="210" font-size="13" font-family="Consolas, Menlo, monospace" fill="#cccccc">`Preserve additional comment directives w…</text>
 <text x="966" y="210" font-size="12" font-family="Consolas, Menlo, monospace" fill="#9a9a9a" text-anchor="end">4h ago</text>
 </g>
 <g class="list-row row-2">
-<text x="214" y="234" font-size="13" font-family="Consolas, Menlo, monospace" fill="#b4009e" font-weight="700">merged</text>
-<text x="278.48" y="234" font-size="13" font-family="Consolas, Menlo, monospace" fill="#3b78ff">PR</text>
-<text x="334.90000000000003" y="234" font-size="13" font-family="Consolas, Menlo, monospace" fill="#61d6d6">eslint-plugin-uni…</text>
-<text x="496.1" y="234" font-size="13" font-family="Consolas, Menlo, monospace" fill="#f9f1a5">#4081</text>
-<text x="552.52" y="234" font-size="13" font-family="Consolas, Menlo, monospace" fill="#cccccc">`custom-error-definition`: Prefer prototy…</text>
-<text x="966" y="234" font-size="12" font-family="Consolas, Menlo, monospace" fill="#9a9a9a" text-anchor="end">6h ago</text>
+<text x="214" y="234" font-size="13" font-family="Consolas, Menlo, monospace" fill="#16c60c" font-weight="700">open</text>
+<text x="278.48" y="234" font-size="13" font-family="Consolas, Menlo, monospace" fill="#3b78ff">issue</text>
+<text x="334.90000000000003" y="234" font-size="13" font-family="Consolas, Menlo, monospace" fill="#61d6d6">ps-list</text>
+<text x="496.1" y="234" font-size="13" font-family="Consolas, Menlo, monospace" fill="#f9f1a5">#7</text>
+<text x="552.52" y="234" font-size="13" font-family="Consolas, Menlo, monospace" fill="#cccccc">Add new properties for the path and argum…</text>
+<text x="966" y="234" font-size="12" font-family="Consolas, Menlo, monospace" fill="#9a9a9a" text-anchor="end">10h ago</text>
 </g>
 <g class="list-row row-3">
-<text x="214" y="258" font-size="13" font-family="Consolas, Menlo, monospace" fill="#16c60c" font-weight="700">open</text>
-<text x="278.48" y="258" font-size="13" font-family="Consolas, Menlo, monospace" fill="#3b78ff">issue</text>
-<text x="334.90000000000003" y="258" font-size="13" font-family="Consolas, Menlo, monospace" fill="#61d6d6">wulkano/Kap</text>
-<text x="496.1" y="258" font-size="13" font-family="Consolas, Menlo, monospace" fill="#f9f1a5">#172</text>
-<text x="552.52" y="258" font-size="13" font-family="Consolas, Menlo, monospace" fill="#cccccc">Show estimated GIF size in the editor win…</text>
-<text x="966" y="258" font-size="12" font-family="Consolas, Menlo, monospace" fill="#9a9a9a" text-anchor="end">9h ago</text>
+<text x="214" y="258" font-size="13" font-family="Consolas, Menlo, monospace" fill="#b4009e" font-weight="700">merged</text>
+<text x="278.48" y="258" font-size="13" font-family="Consolas, Menlo, monospace" fill="#3b78ff">PR</text>
+<text x="334.90000000000003" y="258" font-size="13" font-family="Consolas, Menlo, monospace" fill="#61d6d6">eslint-plugin-uni…</text>
+<text x="496.1" y="258" font-size="13" font-family="Consolas, Menlo, monospace" fill="#f9f1a5">#4096</text>
+<text x="552.52" y="258" font-size="13" font-family="Consolas, Menlo, monospace" fill="#cccccc">Fix detection of TypeScript’s default `st…</text>
+<text x="966" y="258" font-size="12" font-family="Consolas, Menlo, monospace" fill="#9a9a9a" text-anchor="end">1d ago</text>
 </g>
 <g class="list-row row-4">
-<text x="214" y="282" font-size="13" font-family="Consolas, Menlo, monospace" fill="#16c60c" font-weight="700">open</text>
-<text x="278.48" y="282" font-size="13" font-family="Consolas, Menlo, monospace" fill="#3b78ff">issue</text>
-<text x="334.90000000000003" y="282" font-size="13" font-family="Consolas, Menlo, monospace" fill="#61d6d6">wulkano/Kap</text>
-<text x="496.1" y="282" font-size="13" font-family="Consolas, Menlo, monospace" fill="#f9f1a5">#515</text>
-<text x="552.52" y="282" font-size="13" font-family="Consolas, Menlo, monospace" fill="#cccccc">Disable Next.js SSR</text>
-<text x="966" y="282" font-size="12" font-family="Consolas, Menlo, monospace" fill="#9a9a9a" text-anchor="end">10h ago</text>
+<text x="214" y="282" font-size="13" font-family="Consolas, Menlo, monospace" fill="#b4009e" font-weight="700">merged</text>
+<text x="278.48" y="282" font-size="13" font-family="Consolas, Menlo, monospace" fill="#3b78ff">PR</text>
+<text x="334.90000000000003" y="282" font-size="13" font-family="Consolas, Menlo, monospace" fill="#61d6d6">eslint-plugin-uni…</text>
+<text x="496.1" y="282" font-size="13" font-family="Consolas, Menlo, monospace" fill="#f9f1a5">#4095</text>
+<text x="552.52" y="282" font-size="13" font-family="Consolas, Menlo, monospace" fill="#cccccc">`filename-case`: Allow GitHub issue templ…</text>
+<text x="966" y="282" font-size="12" font-family="Consolas, Menlo, monospace" fill="#9a9a9a" text-anchor="end">1d ago</text>
 </g>
 <g class="list-row row-5">
-<text x="214" y="306" font-size="13" font-family="Consolas, Menlo, monospace" fill="#16c60c" font-weight="700">open</text>
-<text x="278.48" y="306" font-size="13" font-family="Consolas, Menlo, monospace" fill="#3b78ff">issue</text>
-<text x="334.90000000000003" y="306" font-size="13" font-family="Consolas, Menlo, monospace" fill="#61d6d6">awesome</text>
-<text x="496.1" y="306" font-size="13" font-family="Consolas, Menlo, monospace" fill="#f9f1a5">#2242</text>
-<text x="552.52" y="306" font-size="13" font-family="Consolas, Menlo, monospace" fill="#cccccc">Incubate</text>
-<text x="966" y="306" font-size="12" font-family="Consolas, Menlo, monospace" fill="#9a9a9a" text-anchor="end">11h ago</text>
+<text x="214" y="306" font-size="13" font-family="Consolas, Menlo, monospace" fill="#b4009e" font-weight="700">merged</text>
+<text x="278.48" y="306" font-size="13" font-family="Consolas, Menlo, monospace" fill="#3b78ff">PR</text>
+<text x="334.90000000000003" y="306" font-size="13" font-family="Consolas, Menlo, monospace" fill="#61d6d6">eslint-plugin-uni…</text>
+<text x="496.1" y="306" font-size="13" font-family="Consolas, Menlo, monospace" fill="#f9f1a5">#4094</text>
+<text x="552.52" y="306" font-size="13" font-family="Consolas, Menlo, monospace" fill="#cccccc">`string-content`: Fix crash on TypeScript…</text>
+<text x="966" y="306" font-size="12" font-family="Consolas, Menlo, monospace" fill="#9a9a9a" text-anchor="end">1d ago</text>
 </g>
 <g class="list-row row-6">
-<text x="214" y="330" font-size="13" font-family="Consolas, Menlo, monospace" fill="#b4009e" font-weight="700">merged</text>
-<text x="278.48" y="330" font-size="13" font-family="Consolas, Menlo, monospace" fill="#3b78ff">PR</text>
-<text x="334.90000000000003" y="330" font-size="13" font-family="Consolas, Menlo, monospace" fill="#61d6d6">eslint-plugin-uni…</text>
-<text x="496.1" y="330" font-size="13" font-family="Consolas, Menlo, monospace" fill="#f9f1a5">#4080</text>
-<text x="552.52" y="330" font-size="13" font-family="Consolas, Menlo, monospace" fill="#cccccc">Add `no-caught-error-message-rewrite` rule</text>
-<text x="966" y="330" font-size="12" font-family="Consolas, Menlo, monospace" fill="#9a9a9a" text-anchor="end">11h ago</text>
+<text x="214" y="330" font-size="13" font-family="Consolas, Menlo, monospace" fill="#16c60c" font-weight="700">open</text>
+<text x="278.48" y="330" font-size="13" font-family="Consolas, Menlo, monospace" fill="#3b78ff">issue</text>
+<text x="334.90000000000003" y="330" font-size="13" font-family="Consolas, Menlo, monospace" fill="#61d6d6">awesome</text>
+<text x="496.1" y="330" font-size="13" font-family="Consolas, Menlo, monospace" fill="#f9f1a5">#2242</text>
+<text x="552.52" y="330" font-size="13" font-family="Consolas, Menlo, monospace" fill="#cccccc">Incubate</text>
+<text x="966" y="330" font-size="12" font-family="Consolas, Menlo, monospace" fill="#9a9a9a" text-anchor="end">1d ago</text>
 </g>
 <g class="list-row row-7">
 <text x="214" y="354" font-size="13" font-family="Consolas, Menlo, monospace" fill="#b4009e" font-weight="700">merged</text>
 <text x="278.48" y="354" font-size="13" font-family="Consolas, Menlo, monospace" fill="#3b78ff">PR</text>
 <text x="334.90000000000003" y="354" font-size="13" font-family="Consolas, Menlo, monospace" fill="#61d6d6">eslint-plugin-uni…</text>
-<text x="496.1" y="354" font-size="13" font-family="Consolas, Menlo, monospace" fill="#f9f1a5">#4079</text>
-<text x="552.52" y="354" font-size="13" font-family="Consolas, Menlo, monospace" fill="#cccccc">`to-eslint-create`: Share wrapped marker …</text>
-<text x="966" y="354" font-size="12" font-family="Consolas, Menlo, monospace" fill="#9a9a9a" text-anchor="end">12h ago</text>
+<text x="496.1" y="354" font-size="13" font-family="Consolas, Menlo, monospace" fill="#f9f1a5">#4089</text>
+<text x="552.52" y="354" font-size="13" font-family="Consolas, Menlo, monospace" fill="#cccccc">`prefer-default-parameters`: Support more…</text>
+<text x="966" y="354" font-size="12" font-family="Consolas, Menlo, monospace" fill="#9a9a9a" text-anchor="end">1d ago</text>
 </g>
 <line x1="214" y1="374" x2="966" y2="374" stroke="#26324a" stroke-dasharray="3,4"/>
-<text x="214" y="392" font-size="12" font-family="Consolas, Menlo, monospace"><tspan fill="#16c60c">3 open</tspan><tspan fill="#9a9a9a"> · </tspan><tspan fill="#b4009e">5 merged</tspan></text>
+<text x="214" y="392" font-size="12" font-family="Consolas, Menlo, monospace"><tspan fill="#16c60c">4 open</tspan><tspan fill="#9a9a9a"> · </tspan><tspan fill="#b4009e">4 merged</tspan></text>
 </g>
 <g class="line-bottom">
 <text x="44" y="442" font-size="15" font-family="Consolas, Menlo, monospace" xml:space="preserve" textLength="218.40000000000003" lengthAdjust="spacingAndGlyphs"><tspan fill="#b4009e">PS </tspan><tspan fill="#f9f1a5">C:\Users\sindresorhus</tspan><tspan fill="#cccccc">&gt; </tspan></text>

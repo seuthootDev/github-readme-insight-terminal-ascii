@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="176" viewBox="0 0 720 176" role="img" aria-label="GitHub stats card for seuthootDev" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13">
-<title>seuthootDev - dmesg</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="176" viewBox="0 0 720 176" role="img" aria-label="GitHub stats card for torvalds" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13">
+<title>torvalds - dmesg</title>
 <style>
   .bt-in { opacity: 0; animation: bt-in 0.01s linear forwards; }
   @keyframes bt-in { to { opacity: 1; } }
@@ -8,12 +8,12 @@
   @keyframes bt-blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .bt-in, .bt-cur { animation: none !important; opacity: 1 !important; } }</style>
 <rect width="720" height="176" rx="8" fill="#0c0c0c"/>
-<text x="16" y="31" class="bt-in" style="animation-delay:0.23s" xml:space="preserve"><tspan fill="#6e6e6e">[    0.000000] </tspan><tspan fill="#c8c8c8">DMI: GitHub seuthootDev/Profile, JUNG SEUNGHOON</tspan></text>
-<text x="16" y="49" class="bt-in" style="animation-delay:0.31s" xml:space="preserve"><tspan fill="#6e6e6e">[    0.102361] </tspan><tspan fill="#c8c8c8">stars: </tspan><tspan fill="#ffffff" font-weight="700">19</tspan><tspan fill="#c8c8c8"> detected</tspan></text>
-<text x="16" y="67" class="bt-in" style="animation-delay:0.39s" xml:space="preserve"><tspan fill="#6e6e6e">[    0.102378] </tspan><tspan fill="#c8c8c8">forks: </tspan><tspan fill="#ffffff" font-weight="700">3</tspan><tspan fill="#c8c8c8"></tspan></text>
-<text x="16" y="85" class="bt-in" style="animation-delay:0.47s" xml:space="preserve"><tspan fill="#6e6e6e">[    0.102395] </tspan><tspan fill="#c8c8c8">pull requests: </tspan><tspan fill="#ffffff" font-weight="700">71</tspan><tspan fill="#c8c8c8"> opened</tspan></text>
-<text x="16" y="103" class="bt-in" style="animation-delay:0.55s" xml:space="preserve"><tspan fill="#6e6e6e">[    0.102412] </tspan><tspan fill="#c8c8c8">issues: </tspan><tspan fill="#ffffff" font-weight="700">2</tspan><tspan fill="#c8c8c8"> opened</tspan></text>
-<text x="16" y="121" class="bt-in" style="animation-delay:0.63s" xml:space="preserve"><tspan fill="#6e6e6e">[    0.102429] </tspan><tspan fill="#c8c8c8">oss contributions: </tspan><tspan fill="#ffffff" font-weight="700">25</tspan><tspan fill="#c8c8c8"> to other repos</tspan></text>
-<text x="16" y="139" class="bt-in" style="animation-delay:0.71s" xml:space="preserve"><tspan fill="#6e6e6e">[    0.102446] </tspan><tspan fill="#c8c8c8">contributions: </tspan><tspan fill="#ffffff" font-weight="700">1,824</tspan><tspan fill="#c8c8c8"> in the last 365 days</tspan></text>
-<text x="16" y="157" class="bt-in" style="animation-delay:0.96s" xml:space="preserve"><tspan fill="#c8c8c8">[</tspan><tspan fill="#3fd14f">  OK  </tspan><tspan fill="#c8c8c8">] </tspan><tspan fill="#c8c8c8">Mounted </tspan><tspan fill="#ffffff" font-weight="700">/home/seuthootDev</tspan><tspan fill="#c8c8c8">.</tspan></text>
+<text x="16" y="31" class="bt-in" style="animation-delay:0.23s" xml:space="preserve"><tspan fill="#6e6e6e">[    0.000000] </tspan><tspan fill="#c8c8c8">DMI: GitHub torvalds/Profile, Linus Torvalds</tspan></text>
+<text x="16" y="49" class="bt-in" style="animation-delay:0.31s" xml:space="preserve"><tspan fill="#6e6e6e">[    0.102361] </tspan><tspan fill="#c8c8c8">stars: </tspan><tspan fill="#ffffff" font-weight="700">270,365</tspan><tspan fill="#c8c8c8"> detected</tspan></text>
+<text x="16" y="67" class="bt-in" style="animation-delay:0.39s" xml:space="preserve"><tspan fill="#6e6e6e">[    0.102378] </tspan><tspan fill="#c8c8c8">forks: </tspan><tspan fill="#ffffff" font-weight="700">68,012</tspan><tspan fill="#c8c8c8"></tspan></text>
+<text x="16" y="85" class="bt-in" style="animation-delay:0.47s" xml:space="preserve"><tspan fill="#6e6e6e">[    0.102395] </tspan><tspan fill="#c8c8c8">pull requests: </tspan><tspan fill="#ffffff" font-weight="700">87</tspan><tspan fill="#c8c8c8"> opened</tspan></text>
+<text x="16" y="103" class="bt-in" style="animation-delay:0.55s" xml:space="preserve"><tspan fill="#6e6e6e">[    0.102412] </tspan><tspan fill="#c8c8c8">issues: </tspan><tspan fill="#ffffff" font-weight="700">10</tspan><tspan fill="#c8c8c8"> opened</tspan></text>
+<text x="16" y="121" class="bt-in" style="animation-delay:0.63s" xml:space="preserve"><tspan fill="#6e6e6e">[    0.102429] </tspan><tspan fill="#c8c8c8">oss contributions: </tspan><tspan fill="#ffffff" font-weight="700">73</tspan><tspan fill="#c8c8c8"> to other repos</tspan></text>
+<text x="16" y="139" class="bt-in" style="animation-delay:0.71s" xml:space="preserve"><tspan fill="#6e6e6e">[    0.102446] </tspan><tspan fill="#c8c8c8">contributions: </tspan><tspan fill="#ffffff" font-weight="700">3,914</tspan><tspan fill="#c8c8c8"> in the last 365 days</tspan></text>
+<text x="16" y="157" class="bt-in" style="animation-delay:0.96s" xml:space="preserve"><tspan fill="#c8c8c8">[</tspan><tspan fill="#3fd14f">  OK  </tspan><tspan fill="#c8c8c8">] </tspan><tspan fill="#c8c8c8">Mounted </tspan><tspan fill="#ffffff" font-weight="700">/home/torvalds</tspan><tspan fill="#c8c8c8">.</tspan></text>
 </svg>
