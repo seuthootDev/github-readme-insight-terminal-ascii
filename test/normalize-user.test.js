@@ -12,7 +12,11 @@ test("normalizeUser strips @, GitHub profile URLs and whitespace", () => {
     "HTTPS://GitHub.com/torvalds",
     "github.com/torvalds/",
     " torvalds ",
-    " https://github.com/torvalds/ "
+    " https://github.com/torvalds/ ",
+    "https://www.github.com/torvalds",
+    "https://github.com/torvalds?tab=repositories",
+    "github.com/torvalds#readme",
+    "https://github.com/torvalds/linux"
   ]) {
     assert.equal(normalizeUser(input), "torvalds", JSON.stringify(input));
   }
