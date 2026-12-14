@@ -141,6 +141,11 @@ test("renders win98 error card", () => {
   matchSnapshot("error-win98", svg);
 });
 
+test("renders boot error card", () => {
+  const svg = generateErrorSvg("boot", { user: USER, type: "stats", message: "GitHub API rate limit exceeded." });
+  matchSnapshot("error-boot", svg);
+});
+
 test("renders winxp error card", () => {
   const svg = generateErrorSvg("winxp", { user: USER, type: "stats", message: "GitHub API rate limit exceeded." });
   matchSnapshot("error-winxp", svg);

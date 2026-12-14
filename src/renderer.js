@@ -15,6 +15,7 @@ import { generateTopLanguageSvg } from "./topLanguage.js";
 import { REDUCED_MOTION_CSS, STATIC_CSS } from "./constants.js";
 import { ANIM_CSS as WIN98_ANIM_CSS, STATIC_CSS as WIN98_STATIC_CSS } from "./win98/kit.js";
 import { ANIM_CSS as EDITOR_ANIM_CSS, STATIC_CSS as EDITOR_STATIC_CSS } from "./editor/kit.js";
+import { ANIM_CSS as BOOT_ANIM_CSS, STATIC_CSS as BOOT_STATIC_CSS } from "./boot/kit.js";
 
 const DEFAULT_RENDER_TYPE = "graph";
 
@@ -94,7 +95,8 @@ function resolveGenerateOptions(input, githubIdFallback) {
 const STATIC_RULES = [
   [REDUCED_MOTION_CSS, STATIC_CSS],
   [WIN98_ANIM_CSS, WIN98_STATIC_CSS],
-  [EDITOR_ANIM_CSS, EDITOR_STATIC_CSS]
+  [EDITOR_ANIM_CSS, EDITOR_STATIC_CSS],
+  [BOOT_ANIM_CSS, BOOT_STATIC_CSS]
 ];
 
 // Shows the card's final frame by inserting the static rules before the first </style>.

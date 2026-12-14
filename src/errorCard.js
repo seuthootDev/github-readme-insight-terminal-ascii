@@ -2,10 +2,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { THEMES, isEditor, isWin98 } from "./themes.js";
+import { THEMES, isBoot, isEditor, isWin98 } from "./themes.js";
 import { renderWin98Error } from "./win98/errorCard.js";
 import { withSkin } from "./win98/skin.js";
 import { renderEditorError } from "./editor/errorCard.js";
+import { renderBootError } from "./boot/errorCard.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -111,6 +112,14 @@ export function generateErrorSvg(themeName, options = {}) {
       message: String(options.message ?? "Something went wrong.").trim(),
       scale: options.scale,
       scheme: options.scheme, ide: options.ide
+    });
+  }
+  if (isBoot(themeName)) {
+    return renderBootError({
+      user: String(options.user ?? "").trim(),
+      type: String(options.type ?? "svg").trim(),
+      message: String(options.message ?? "Something went wrong.").trim(),
+      scale: options.scale
     });
   }
   if (isWin98(themeName)) {

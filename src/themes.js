@@ -54,6 +54,13 @@ const UBUNTU_PALETTE = createPalette({
   graph: ["#2d2d2d", "#5e2750", "#c34113", "#f0814f"]
 });
 
+const BOOT_PALETTE = createPalette({
+  fg: "#c8c8c8", mute: "#6e6e6e", border: "#0c0c0c", accent: "#3fd14f",
+  green: "#3fd14f", blue: "#5fa8ff", yellow: "#f5c542", purple: "#d67bff",
+  cyan: "#4fd6d6", red: "#ff4d4d", orange: "#f5c542",
+  graph: ["#161616", "#0e4429", "#006d32", "#26a641", "#39d353"]
+});
+
 const EDITOR_PALETTE = createPalette({
   fg: "#cccccc", mute: "#9d9d9d", border: "#2b2b2b", accent: "#0078d4",
   green: "#89d185", blue: "#4daafc", yellow: "#dcdcaa", purple: "#c586c0",
@@ -159,6 +166,21 @@ export const THEMES = {
     prompt: (user) => [{ text: `${user}@github:~$ `, fill: EDITOR_PALETTE.green }],
     command: (user) => `github-cli --user ${user} --theme editor`,
     controlsSvg: () => ""
+  },
+  // Linux boot log: cards are drawn by src/boot/* as console output. The terminal fields only
+  // keep shared lookups working.
+  boot: {
+    kind: "boot",
+    palette: BOOT_PALETTE,
+    title: (user) => `${user} - tty1`,
+    frameBg: "#0c0c0c",
+    bodyBg: "#0c0c0c",
+    headerBg: "#0c0c0c",
+    text: "#c8c8c8",
+    accentSuccess: "#3fd14f",
+    prompt: (user) => [{ text: `${user}@github:~$ `, fill: "#3fd14f" }],
+    command: (user) => `github-cli --user ${user} --theme boot`,
+    controlsSvg: () => ""
   }
 };
 
@@ -170,4 +192,8 @@ export function isWin98(themeName) {
 
 export function isEditor(themeName) {
   return THEMES[themeName]?.kind === "editor";
+}
+
+export function isBoot(themeName) {
+  return THEMES[themeName]?.kind === "boot";
 }
