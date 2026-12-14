@@ -1,9 +1,9 @@
 // Boot theme, contributors card: `loginctl list-users`, a round avatar and a log-scaled bar per person.
-import { C, CW, LH, PADX, consoleCard, fitCols, num, padCols, prompt, textLine } from "./kit.js";
+import { C, CW, LH, PADX, cols, consoleCard, fitCols, num, padCols, prompt, textLine } from "./kit.js";
 import { formatNumber } from "../win98/kit.js";
 
 const WIDTH = 720;
-const COLS = Math.floor((WIDTH - 2 * PADX) / CW);
+const COLS = cols(WIDTH);
 const UID_COL = 4; // the avatar sits in the first four columns
 const USER_COL = 10;
 const USER_COLS = 20;

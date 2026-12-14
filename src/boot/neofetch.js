@@ -1,18 +1,17 @@
 // Boot theme, neofetch card: a login prompt, the motd and a fresh shell prompt with a blinking cursor.
-import { C, CW, MONTHS, PADX, consoleCard, fitCols, pad2 } from "./kit.js";
+import { C, MONTHS, WEEKDAYS, cols, consoleCard, fitCols, pad2 } from "./kit.js";
 import { columnWidth } from "../constants.js";
 import { formatNumber } from "../win98/kit.js";
 
 const WIDTH = 720;
-const COLS = Math.floor((WIDTH - 2 * PADX) / CW);
+const COLS = cols(WIDTH);
 const LABEL = "  * Repositories:  "; // the widest label, so every value starts in the same column
 const VALUE_COLS = COLS - LABEL.length;
-const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const LANGUAGE_COLORS = [C.blue, C.warn, C.ok, C.magenta, C.cyan];
 
 const blank = [[""]];
 const row = (label, ...value) => [[`  * ${`${label}:`.padEnd(LABEL.length - 4)}`], ...value];
-const stamp = (d) => `${DAYS[d.getUTCDay()]} ${MONTHS[d.getUTCMonth()]} ${pad2(d.getUTCDate())} ${[d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds()].map(pad2).join(":")} ${d.getUTCFullYear()}`;
+const stamp = (d) => `${WEEKDAYS[d.getUTCDay()]} ${MONTHS[d.getUTCMonth()]} ${pad2(d.getUTCDate())} ${[d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds()].map(pad2).join(":")} ${d.getUTCFullYear()}`;
 
 // Language names, each cut to what the line still has left; colour per language only with color=1.
 function languageSegs(languages, color) {

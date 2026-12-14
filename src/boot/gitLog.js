@@ -1,18 +1,15 @@
 // Boot theme, git-log card: every recent commit is a service that "started" in the boot log.
-import { C, CW, PADX, consoleCard, fitCols, ok, padCols, starting } from "./kit.js";
+import { C, cols, consoleCard, fitCols, ok, padCols, repoLabel, starting } from "./kit.js";
 import { columnWidth } from "../constants.js";
 import { relativeTime } from "../editor/kit.js";
 
 const WIDTH = 760;
-const COLS = Math.floor((WIDTH - 2 * PADX) / CW);
+const COLS = cols(WIDTH);
 const TAG_COLS = 9; // "[  OK  ] "
 const STARTED = "Started commit ";
 const SHA_COLS = 7;
 const REPO_MAX = 24;
 const AGE_MIN = 4;
-
-const repoLabel = (c, githubId) =>
-  (String(c.ownerLogin).toLowerCase() === String(githubId).toLowerCase() ? c.repoName : c.repoFullName) ?? "";
 
 export function renderBootGitLog(commits, { githubId, scale, lines = 8 } = {}) {
   const shown = (Array.isArray(commits) ? commits : []).slice(0, lines);

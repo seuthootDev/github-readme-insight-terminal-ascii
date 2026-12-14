@@ -1,13 +1,11 @@
 // Boot theme, streak card: `uptime` plus the status of a streak.service unit.
-import { C, consoleCard, ok, prompt } from "./kit.js";
+import { C, WEEKDAYS, consoleCard, ok, plural, prompt } from "./kit.js";
 import { formatNumber } from "../win98/kit.js";
 
 const WIDTH = 720;
 const DAY = 86400000;
-const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 const utc = (iso) => new Date(`${iso}T00:00:00Z`);
-const plural = (n, word) => `${formatNumber(n)} ${word}${n === 1 ? "" : "s"}`;
 const dayRange = (r) => (!r ? "-" : r.start === r.end ? r.start : `${r.start} - ${r.end}`);
 
 function ago(days) {

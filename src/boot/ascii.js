@@ -1,5 +1,5 @@
 // Boot theme, ascii avatar: an initramfs splash that prints the avatar art the card computed.
-import { C, CW, FS, PADX, consoleCard, esc, fitCols, num, ts } from "./kit.js";
+import { C, CW, FS, PADX, STAMP_COLS, cols, consoleCard, esc, fitCols, num, ts } from "./kit.js";
 
 const MIN_WIDTH = 720;
 const ART_LH = CW / 0.58; // the art grid samples 0.58 rows per column, so cells are drawn that tall
@@ -29,9 +29,9 @@ function artRow(cells, fallback) {
 
 export function renderBootAscii(art, { githubId, scale, color = false } = {}) {
   const rows = Array.isArray(art) ? art : [];
-  const cols = Math.max(0, ...rows.map((r) => r.length));
-  const width = Math.max(MIN_WIDTH, Math.ceil(2 * PADX + cols * CW));
-  const budget = Math.floor((width - 2 * PADX) / CW) - 15;
+  const artCols = Math.max(0, ...rows.map((r) => r.length));
+  const width = Math.max(MIN_WIDTH, Math.ceil(2 * PADX + artCols * CW));
+  const budget = cols(width) - STAMP_COLS;
   const portrait = rows.map((cells, i) => ({
     gap: ART_STEP,
     h: ART_LH,
@@ -40,7 +40,7 @@ export function renderBootAscii(art, { githubId, scale, color = false } = {}) {
   const lines = [
     [ts(1.20441), [fitCols(`Loading initial ramdisk for ${githubId} ...`, budget)]],
     ...portrait,
-    { gap: 0.2, segs: [ts(1.39882), [`fb0: ${cols}x${rows.length} ASCII framebuffer, avatar ready`]] }
+    { gap: 0.2, segs: [ts(1.39882), [`fb0: ${artCols}x${rows.length} ASCII framebuffer, avatar ready`]] }
   ];
   return consoleCard({ lines, width, scale, title: `${githubId} - initramfs`, label: `ASCII avatar of ${githubId}` });
 }

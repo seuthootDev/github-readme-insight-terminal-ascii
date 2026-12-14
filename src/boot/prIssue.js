@@ -1,9 +1,9 @@
 // Boot theme, pr-issue card: pull requests and issues as unit results (OK / WAIT / FAILED).
-import { C, CW, PADX, consoleCard, fail, fitCols, ok, padCols, starting, wait } from "./kit.js";
+import { C, cols, consoleCard, fail, fitCols, ok, padCols, repoLabel, starting, wait } from "./kit.js";
 import { columnWidth } from "../constants.js";
 
 const WIDTH = 760;
-const COLS = Math.floor((WIDTH - 2 * PADX) / CW);
+const COLS = cols(WIDTH);
 const TAG_COLS = 9; // "[  OK  ] "
 const KIND_COLS = 6; // "ISSUE "
 const STATE_COLS = 7; // "merged "
@@ -15,9 +15,6 @@ const STATES = {
   draft: [wait, C.dim],
   closed: [fail, C.fail]
 };
-
-const repoLabel = (item, githubId) =>
-  (String(item.ownerLogin).toLowerCase() === String(githubId).toLowerCase() ? item.repoName : item.repoFullName) ?? "";
 
 export function renderBootPrIssue(items, { githubId, scale, lines = 8 } = {}) {
   const shown = (Array.isArray(items) ? items : []).slice(0, lines);

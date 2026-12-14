@@ -1,10 +1,10 @@
 // Boot theme, repo card: `systemctl status <repo>` with a weekly commit-activity strip.
 import { columnWidth } from "../constants.js";
-import { C, CW, FS, LH, MONTHS, PADX, consoleCard, esc, fitCols, num, pad2, prompt } from "./kit.js";
+import { C, CW, FS, GRAPH_GREEN, LH, MONTHS, PADX, cols, consoleCard, esc, fitCols, num, pad2, prompt } from "./kit.js";
 import { formatNumber } from "../win98/kit.js";
 
 const WIDTH = 720;
-const COLS = Math.floor((WIDTH - 2 * PADX) / CW);
+const COLS = cols(WIDTH);
 const LABEL_COLS = 13; // "     Loaded: "
 const VALUE_COLS = COLS - LABEL_COLS;
 const BAR_X = PADX + LABEL_COLS * CW;
@@ -32,7 +32,7 @@ function activityLine(activity) {
       let svg = `<text x="${PADX}" y="${y + FS}" class="bt-in" ${at} fill="${C.text}" xml:space="preserve">${esc(label("Activity")[0])}</text>\n`;
       weeks.forEach((count, i) => {
         const h = BAR_MIN + count * k;
-        svg += `<rect class="bt-in" style="animation-delay:${num(delay + i * 0.01)}s" x="${num(BAR_X + i * BAR_STEP)}" y="${num(y + 15 - h)}" width="${BAR_W}" height="${num(h)}" fill="#26a641"/>\n`;
+        svg += `<rect class="bt-in" style="animation-delay:${num(delay + i * 0.01)}s" x="${num(BAR_X + i * BAR_STEP)}" y="${num(y + 15 - h)}" width="${BAR_W}" height="${num(h)}" fill="${GRAPH_GREEN}"/>\n`;
       });
       svg += `<text x="${num(BAR_X + weeks.length * BAR_STEP + 8)}" y="${y + FS}" class="bt-in" style="animation-delay:${num(delay + weeks.length * 0.01)}s" fill="${C.dim}">${weeks.length} weeks</text>\n`;
       return svg;

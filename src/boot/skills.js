@@ -1,8 +1,8 @@
 // Boot theme, skills card: `modprobe` loading one kernel module per icon, a brand-colour tile beside each.
-import { C, CW, FS, LH, PADX, consoleCard, fail, fitCols, num, ok, prompt, textLine } from "./kit.js";
+import { C, CW, FS, LH, PADX, cols, consoleCard, fail, fitCols, num, ok, prompt, textLine } from "./kit.js";
 
 const WIDTH = 720;
-const COLS = Math.floor((WIDTH - 2 * PADX) / CW);
+const COLS = cols(WIDTH);
 const TAG_COLS = 9; // "[  OK  ] "
 const TILE = 13;
 const TILE_X = PADX + TAG_COLS * CW + 1;

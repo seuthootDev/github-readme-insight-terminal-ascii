@@ -1,3 +1,5 @@
+import { GRAPH_LEVELS } from "./boot/kit.js";
+
 function macPrompt(user) {
   return [
     { text: `${user}@MacBook-Pro`, fill: MAC_PALETTE.green },
@@ -58,7 +60,7 @@ const BOOT_PALETTE = createPalette({
   fg: "#c8c8c8", mute: "#6e6e6e", border: "#0c0c0c", accent: "#3fd14f",
   green: "#3fd14f", blue: "#5fa8ff", yellow: "#f5c542", purple: "#d67bff",
   cyan: "#4fd6d6", red: "#ff4d4d", orange: "#f5c542",
-  graph: ["#161616", "#0e4429", "#006d32", "#26a641", "#39d353"]
+  graph: GRAPH_LEVELS
 });
 
 const EDITOR_PALETTE = createPalette({

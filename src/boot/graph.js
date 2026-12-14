@@ -1,6 +1,6 @@
 // Boot theme, contribution graph: a disk scan whose blocks (days) fill in week by week.
 import { DAY_LABELS, NUM_WEEKS, addDays, dayTooltip, toIsoDate } from "../constants.js";
-import { C, CW, MONTHS, PADX, consoleCard, esc, fitCols, ok, ts } from "./kit.js";
+import { C, GRAPH_LEVELS, MONTHS, PADX, STAMP_COLS, cols, consoleCard, esc, fitCols, ok, plural, ts } from "./kit.js";
 import { formatNumber } from "../win98/kit.js";
 
 const WIDTH = 720;
@@ -9,13 +9,9 @@ const STEP = 12;
 const GRID_X = PADX + 38; // after the Mon/Wed/Fri labels
 const GRID_H = 7 * STEP + 6;
 const WEEK_DELAY = 0.012;
-const COLS = Math.floor((WIDTH - 2 * PADX) / CW);
-const STAMP_COLS = 15;
-// Level 0 is a near-black block, then the GitHub green ramp.
-const LEVELS = ["#1a1f1a", "#0e4429", "#006d32", "#26a641", "#39d353"];
+const COLS = cols(WIDTH);
 
 const num = (n) => Number(n.toFixed(3));
-const plural = (n, word) => `${formatNumber(n)} ${word}${n === 1 ? "" : "s"}`;
 // Quartiles of the busiest day, so even a quiet year uses the whole ramp.
 const levelOf = (count, max) => (count > 0 ? Math.min(4, Math.ceil((count / max) * 4)) : 0);
 const monthDay = (iso) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${Number(iso.slice(8, 10))}`;
@@ -39,7 +35,7 @@ function gridBlock({ contributions, firstSunday, today }) {
       if (label) svg += `<text x="${PADX}" y="${y + row * STEP + 9}" class="bt-in" style="animation-delay:${num(delay)}s" fill="${C.dim}" font-size="10">${label}</text>\n`;
     });
     for (const { col, row, iso, count } of days) {
-      svg += `<rect class="bt-in" style="animation-delay:${num(delay + col * WEEK_DELAY)}s" x="${GRID_X + col * STEP}" y="${y + row * STEP}" width="${CELL}" height="${CELL}" rx="1" fill="${LEVELS[levelOf(count, max)]}"><title>${esc(dayTooltip(iso, DAY_LABELS[row], count))}</title></rect>\n`;
+      svg += `<rect class="bt-in" style="animation-delay:${num(delay + col * WEEK_DELAY)}s" x="${GRID_X + col * STEP}" y="${y + row * STEP}" width="${CELL}" height="${CELL}" rx="1" fill="${GRAPH_LEVELS[levelOf(count, max)]}"><title>${esc(dayTooltip(iso, DAY_LABELS[row], count))}</title></rect>\n`;
     }
     return svg;
   };

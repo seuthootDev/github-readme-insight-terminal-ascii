@@ -1,12 +1,11 @@
 // Boot theme, dashboard: the whole profile as one boot log, from the kernel banner to the login prompt.
 // The dashboard model carries no commits or PRs, so the git-log / pr-issue services are not part of it.
-import { C, CW, FS, LH, PADX, consoleCard, esc, fitCols, num, ok, textLine, ts } from "./kit.js";
+import { C, CW, FS, GRAPH_GREEN, LH, PADX, STAMP_COLS, cols, consoleCard, esc, fitCols, num, ok, textLine, ts } from "./kit.js";
 import { addDays, toIsoDate } from "../constants.js";
 import { formatNumber } from "../win98/kit.js";
 
 const WIDTH = 760;
-const COLS = Math.floor((WIDTH - 2 * PADX) / CW);
-const STAMP_COLS = 15;
+const COLS = cols(WIDTH);
 const WEEKS = 26;
 const BAR_W = 5;
 const BAR_STEP = 7;
@@ -39,7 +38,7 @@ function contribLine(contributions, total) {
       let svg = textLine([ts(0.211002), [CONTRIB_LABEL]], y, delay);
       weeks.forEach((count, i) => {
         const h = BAR_MIN + count * k;
-        svg += `<rect class="bt-in" style="animation-delay:${num(delay + i * 0.02)}s" x="${num(BAR_X + i * BAR_STEP)}" y="${num(y + 16 - h)}" width="${BAR_W}" height="${num(h)}" fill="#26a641"/>\n`;
+        svg += `<rect class="bt-in" style="animation-delay:${num(delay + i * 0.02)}s" x="${num(BAR_X + i * BAR_STEP)}" y="${num(y + 16 - h)}" width="${BAR_W}" height="${num(h)}" fill="${GRAPH_GREEN}"/>\n`;
       });
       const tail = fitCols(`${formatNumber(total ?? 0)} in 365 days`, COLS - STAMP_COLS - CONTRIB_LABEL.length - Math.ceil(WEEKS * BAR_STEP / CW) - 2);
       svg += `<text x="${num(BAR_X + WEEKS * BAR_STEP + 8)}" y="${y + FS}" class="bt-in" style="animation-delay:${num(delay + WEEKS * 0.02)}s" fill="${C.text}">${esc(tail)}</text>\n`;

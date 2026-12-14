@@ -3,6 +3,7 @@
 // animates inside an <img>); rect graphics (bars, grids) come in through `draw` blocks.
 import { columnWidth, truncateColumns } from "../constants.js";
 import { esc, resolveScale } from "../editor/kit.js";
+import { formatNumber } from "../win98/kit.js";
 
 export { esc, resolveScale };
 
@@ -10,11 +11,20 @@ export const C = {
   bg: "#0c0c0c", text: "#c8c8c8", dim: "#6e6e6e", bright: "#ffffff",
   ok: "#3fd14f", fail: "#ff4d4d", warn: "#f5c542", blue: "#5fa8ff", cyan: "#4fd6d6", magenta: "#d67bff"
 };
+// GitHub's contribution ramp on the black console: level 0 is a near-black block, level 3 the bar green.
+export const GRAPH_LEVELS = ["#1a1f1a", "#0e4429", "#006d32", "#26a641", "#39d353"];
+export const GRAPH_GREEN = GRAPH_LEVELS[3];
 export const FONT = "'DejaVu Sans Mono', Consolas, Menlo, monospace";
 export const FS = 13, LH = 18, PADX = 16, PADY = 18;
 export const CW = 7.8; // width of one terminal column, in px
 export const STAMP_COLS = 15; // "[   612.004213] "
 export const cols = (width) => Math.floor((width - 2 * PADX) / CW); // terminal columns of a card
+
+export const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+export const plural = (n, word) => `${formatNumber(n)} ${word}${n === 1 ? "" : "s"}`;
+// Repo shown in a list: bare name for the user's own repos, owner/name for the rest.
+export const repoLabel = (item, githubId) =>
+  (String(item.ownerLogin).toLowerCase() === String(githubId).toLowerCase() ? item.repoName : item.repoFullName) ?? "";
 
 const seg = (text, color = C.text, bold) => [text, color, bold];
 

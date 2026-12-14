@@ -1,16 +1,16 @@
 // Boot theme, stats card: `dmesg` hardware detection, one kernel line per number.
-import { C, consoleCard, fitCols, CW, PADX, ok, ts } from "./kit.js";
+import { C, STAMP_COLS, cols, consoleCard, fitCols, ok, ts } from "./kit.js";
 import { formatNumber } from "../win98/kit.js";
 
 const WIDTH = 720;
-const COLS = Math.floor((WIDTH - 2 * PADX) / CW);
+const COLS = cols(WIDTH);
 
 export function renderBootStats(data, { githubId, scale } = {}) {
   const user = data.login || githubId;
   const t = 0.102344;
   const row = (i, label, value, rest = "") => [ts(t + i * 0.000017), [`${label}: `], [formatNumber(value ?? 0), C.bright, true], [rest]];
   const lines = [
-    [ts(0), [fitCols(`DMI: GitHub ${user}/Profile, ${data.name || user}`, COLS - 15)]],
+    [ts(0), [fitCols(`DMI: GitHub ${user}/Profile, ${data.name || user}`, COLS - STAMP_COLS)]],
     row(1, "stars", data.totalStars, " detected"),
     row(2, "forks", data.totalForks),
     row(3, "pull requests", data.totalPRs, " opened"),

@@ -1,9 +1,9 @@
 // Boot theme, htop card: `systemctl list-units --type=repo`, one unit per repository.
-import { C, CW, PADX, consoleCard, fitCols, padCols, prompt } from "./kit.js";
+import { C, cols, consoleCard, fitCols, padCols, prompt } from "./kit.js";
 import { formatUptime } from "../htop.js";
 
 const WIDTH = 800;
-const COLS = Math.floor((WIDTH - 2 * PADX) / CW);
+const COLS = cols(WIDTH);
 const DAY = 86400000;
 const UNIT_COLS = 28;
 const STAR_COLS = 5;

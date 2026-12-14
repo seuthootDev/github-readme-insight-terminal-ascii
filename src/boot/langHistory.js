@@ -1,5 +1,5 @@
 // Boot theme, language history: `journalctl --list-boots`, one boot per year with a stacked share bar.
-import { C, CW, FS, LH, PADX, consoleCard, esc, fitCols, num, padCols, prompt } from "./kit.js";
+import { C, CW, FS, LH, PADX, cols, consoleCard, esc, fitCols, num, padCols, prompt } from "./kit.js";
 import { columnWidth } from "../constants.js";
 
 const WIDTH = 760;
@@ -62,9 +62,8 @@ export function renderBootLangHistory({ rows, colors, mover }, { githubId, scale
     const first = years.findIndex((row) => row.year === mover.since);
     const sign = mover.delta > 0 ? "+" : "";
     const boots = first >= 0 ? ` (boot ${first - (years.length - 1)} → 0)` : "";
-    const cols = Math.floor((WIDTH - 2 * PADX) / CW);
     const tail = ` ${sign}${Math.round(mover.delta)}% since ${mover.since}${boots}`;
-    lines.push({ gap: 0.25, segs: [["Biggest shift: "], [fitCols(mover.language, cols - 15 - columnWidth(tail)), C.bright, true], [tail]] });
+    lines.push({ gap: 0.25, segs: [["Biggest shift: "], [fitCols(mover.language, cols(WIDTH) - 15 - columnWidth(tail)), C.bright, true], [tail]] });
   }
   return consoleCard({ lines, width: WIDTH, scale, title: `${githubId} - language history`, label: `Language history card for ${githubId}` });
 }

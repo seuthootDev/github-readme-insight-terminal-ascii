@@ -1,10 +1,10 @@
 // Boot theme, top languages: SMP bring-up, one CPU per language with a rect bar.
-import { C, CW, FS, LH, PADX, consoleCard, esc, fitCols, num, ts } from "./kit.js";
+import { C, CW, FS, LH, PADX, STAMP_COLS, consoleCard, esc, fitCols, num, ts } from "./kit.js";
 
 const WIDTH = 720;
 const BAR_COLS = 24;
 const NAME_COLS = 12;
-const BAR_X = PADX + (15 + 6 + NAME_COLS) * CW; // after the timestamp, "CPUi: " and the language name
+const BAR_X = PADX + (STAMP_COLS + 6 + NAME_COLS) * CW; // after the timestamp, "CPUi: " and the language name
 const BAR_W = BAR_COLS * CW;
 
 
