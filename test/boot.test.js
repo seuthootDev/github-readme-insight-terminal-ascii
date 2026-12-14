@@ -54,3 +54,15 @@ test("fitCols truncates wide characters by columns", () => {
   assert.equal(fitCols("abcdef", 4), "abc…");
   assert.equal(fitCols("한한한", 5), "한한…");
 });
+
+test("boot streak card reports an inactive unit when the streak is 0", async () => {
+  const { renderBootStreak } = await import("../src/boot/streak.js");
+  const base = { totalContributions: 40, longestStreak: 9, longestRange: { start: "2026-01-01", end: "2026-01-09" }, totalRange: { start: "2025-12-14", end: "2026-12-13" } };
+  const idle = renderBootStreak({ contributions: {}, streak: { ...base, currentStreak: 0, currentRange: null } }, { githubId: "u" });
+  assert.match(idle, /inactive \(dead\)/);
+  assert.doesNotMatch(idle, /active \(running\)/);
+  const live = renderBootStreak({ contributions: { "2026-12-13": 3 }, streak: { ...base, currentStreak: 23, currentRange: { start: "2026-11-21", end: "2026-12-13" } } }, { githubId: "u" });
+  assert.match(live, /up <\/tspan><tspan[^>]*>23 days/);
+  assert.match(live, /active \(running\)/);
+  assert.match(live, /Today: 3 contributions/);
+});

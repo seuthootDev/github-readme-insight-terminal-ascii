@@ -65,6 +65,9 @@ const CASES = [
   ["neofetch-mac-exclude", { type: "neofetch", themeName: "mac", exclude: "dash_vtk_and_vtk.js,qml-vtk-python-pyside6,RAG_test" }],
   ["ascii-mac-mono", { type: "ascii", themeName: "mac" }],
   ["skills-mac", { type: "skills", themeName: "mac", icons: "js,ts,react,nodejs,docker,postgres,unknown-icon-xyz" }],
+  ["stats-boot", { type: "stats", themeName: "boot" }],
+  ["top-lang-boot", { type: "top-lang", themeName: "boot" }],
+  ["streak-boot", { type: "streak", themeName: "boot" }],
   ["stats-win98", { type: "stats", themeName: "win98" }],
   ["graph-win98", { type: "graph", themeName: "win98" }],
   ["top-lang-win98", { type: "top-lang", themeName: "win98" }],
@@ -165,7 +168,8 @@ test("animate=0 freezes every card on its final frame", async () => {
   const { STATIC_CSS } = await import("../src/constants.js");
   const { STATIC_CSS: WIN98_STATIC_CSS } = await import("../src/win98/kit.js");
   const { STATIC_CSS: EDITOR_STATIC_CSS } = await import("../src/editor/kit.js");
-  const expected = (theme) => (theme === "win98" || theme === "winxp" ? WIN98_STATIC_CSS : theme === "editor" ? EDITOR_STATIC_CSS : STATIC_CSS);
+  const { STATIC_CSS: BOOT_STATIC_CSS } = await import("../src/boot/kit.js");
+  const expected = (theme) => (theme === "boot" ? BOOT_STATIC_CSS : theme === "win98" || theme === "winxp" ? WIN98_STATIC_CSS : theme === "editor" ? EDITOR_STATIC_CSS : STATIC_CSS);
   for (const [name, options] of CASES) {
     if (options.animate === false) continue;
     const animated = await generateSvg({ githubId: USER, ...options });
