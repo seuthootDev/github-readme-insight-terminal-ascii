@@ -6,6 +6,7 @@ import { isBoot } from "../src/themes.js";
 import { generateErrorSvg } from "../src/errorCard.js";
 import { freezeAnimation } from "../src/renderer.js";
 import { STATIC_CSS, consoleCard, fitCols } from "../src/boot/kit.js";
+import { columnWidth } from "../src/constants.js";
 
 test("isBoot recognises only the boot theme", () => {
   assert.equal(isBoot("boot"), true);
@@ -211,4 +212,90 @@ test("boot repo card handles archived, private, empty and long/CJK data", async 
   assert.doesNotMatch(svg, /width="4" height=/);
   assert.match(lines, /Activity: .*computed/);
   assert.ok(fits(svg));
+});
+
+const CARD760_COLS = Math.floor((760 - 2 * 16) / 7.8);
+const fits760 = (svg) => textLines(svg).every((l) => columnWidth(l) <= CARD760_COLS);
+
+test("boot git-log lists one started unit per commit and honours the commit count", async () => {
+  const { renderBootGitLog } = await import("../src/boot/gitLog.js");
+  const date = new Date(Date.now() - 2 * 3600 * 1000).toISOString();
+  const commits = [
+    { sha: "f41d132", repoFullName: "u/terminal-shields", repoName: "terminal-shields", ownerLogin: "u", message: "fix: support CSS named colors", date },
+    { sha: "fbcac53", repoFullName: "o/termtab", repoName: "termtab", ownerLogin: "o", message: "test: cover edge cases", date }
+  ];
+  const svg = renderBootGitLog(commits, { githubId: "u", lines: 8 });
+  const lines = textLines(svg).join("\n");
+  assert.match(lines, /Starting git-log\.service - Recent commits\.\.\./);
+  assert.match(lines, /Started commit f41d132 fix: support CSS named colors\s+terminal-shields\s+2h/);
+  assert.match(lines, /Started commit fbcac53 test: cover edge cases\s+o\/termtab\s+2h/);
+  assert.equal(lines.match(/Started commit/g).length, 2);
+  assert.match(lines, /Finished git-log\.service - 2 commits\./);
+  assert.equal(renderBootGitLog(commits, { githubId: "u", lines: 1 }).match(/Started commit/g).length, 1);
+  assert.ok(fits760(svg));
+});
+
+test("boot git-log with no commits finishes with 0 commits", async () => {
+  const { renderBootGitLog } = await import("../src/boot/gitLog.js");
+  const svg = renderBootGitLog([], { githubId: "u" });
+  assert.match(textLines(svg).join("\n"), /Finished git-log\.service - 0 commits\./);
+  assert.doesNotMatch(svg, /Started commit/);
+});
+
+test("boot git-log truncates CJK messages and long repo names within the column budget", async () => {
+  const { renderBootGitLog } = await import("../src/boot/gitLog.js");
+  const commits = [
+    { sha: "abcdef0", repoFullName: `o/${"r".repeat(60)}`, repoName: "r".repeat(60), ownerLogin: "o", message: "한".repeat(35) + "漢".repeat(35), date: "2026-12-01T00:00:00Z" },
+    { sha: "abcdef1", repoFullName: "u/x", repoName: "x", ownerLogin: "u", message: "😀 emoji ".repeat(20), date: null }
+  ];
+  const svg = renderBootGitLog(commits, { githubId: "u" });
+  assert.match(svg, /…/);
+  assert.doesNotMatch(svg, /한{35}/);
+  assert.ok(fits760(svg));
+  // Every commit line has the same width, so the repo and age columns line up.
+  const rows = textLines(svg).filter((l) => l.includes("Started commit")).map(columnWidth);
+  assert.equal(new Set(rows).size, 1);
+});
+
+const ITEM = (over) => ({ number: 7, kind: "PR", state: "open", repoFullName: "o/r", repoName: "r", ownerLogin: "o", title: "A title", date: "2026-12-01T00:00:00Z", ...over });
+
+test("boot pr-issue maps item state to the unit result tag", async () => {
+  const { renderBootPrIssue } = await import("../src/boot/prIssue.js");
+  const items = [
+    ITEM({ number: 1, state: "merged", title: "merged one" }),
+    ITEM({ number: 2, state: "open", title: "open one" }),
+    ITEM({ number: 3, state: "draft", title: "draft one" }),
+    ITEM({ number: 4, state: "closed", title: "closed one", kind: "issue" })
+  ];
+  const svg = renderBootPrIssue(items, { githubId: "u" });
+  const rows = textLines(svg);
+  const row = (title) => rows.find((l) => l.includes(title));
+  assert.match(row("merged one"), /^\[  OK  \] PR\s+#1\s+merged\s+merged one\s+o\/r$/);
+  assert.match(row("open one"), /^\[ WAIT \] PR\s+#2\s+open\s+open one/);
+  assert.match(row("draft one"), /^\[ WAIT \] PR\s+#3\s+draft\s+draft one/);
+  assert.match(row("closed one"), /^\[FAILED\] ISSUE\s+#4\s+closed\s+closed one/);
+  assert.match(rows.join("\n"), /Starting pr-issue\.service - Pull requests &amp; issues\.\.\./);
+  assert.ok(fits760(svg));
+});
+
+test("boot pr-issue shows an empty state and honours the line count", async () => {
+  const { renderBootPrIssue } = await import("../src/boot/prIssue.js");
+  const none = renderBootPrIssue([], { githubId: "u" });
+  assert.match(textLines(none).join("\n"), /No pull requests or issues found\./);
+  assert.equal(textLines(none).filter((l) => /^\[/.test(l)).length, 0);
+  const items = [1, 2, 3, 4].map((n) => ITEM({ number: n, title: `t${n}` }));
+  const svg = renderBootPrIssue(items, { githubId: "u", lines: 3 });
+  assert.equal(textLines(svg).filter((l) => l.startsWith("[ WAIT ]")).length, 3);
+});
+
+test("boot pr-issue truncates CJK titles and long repos within the column budget", async () => {
+  const { renderBootPrIssue } = await import("../src/boot/prIssue.js");
+  const items = [
+    ITEM({ number: 123456, state: "merged", title: "한".repeat(80), repoFullName: `${"o".repeat(30)}/${"r".repeat(60)}`, ownerLogin: "o".repeat(30) }),
+    ITEM({ number: 2, title: "😀 ".repeat(60) })
+  ];
+  const svg = renderBootPrIssue(items, { githubId: "u" });
+  assert.match(svg, /…/);
+  assert.doesNotMatch(svg, /한{40}/);
+  assert.ok(fits760(svg));
 });

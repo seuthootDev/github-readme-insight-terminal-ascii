@@ -1,7 +1,7 @@
 // Shared drawing kit for theme=boot: every card is a Linux boot log on a black console. Lines are
 // arrays of [text, colour, bold] segments that fade in one after another (CSS only, so it also
 // animates inside an <img>); rect graphics (bars, grids) come in through `draw` blocks.
-import { truncateColumns } from "../constants.js";
+import { columnWidth, truncateColumns } from "../constants.js";
 import { esc, resolveScale } from "../editor/kit.js";
 
 export { esc, resolveScale };
@@ -28,6 +28,11 @@ export const starting = (unit, desc) => [
 export const prompt = (cmd) => [seg("$ ", C.ok), seg(cmd)];
 
 export const fitCols = (text, cols) => truncateColumns(text, Math.max(1, cols));
+// Pads (left-aligned, or right-aligned with `right`) to `cols` terminal columns; CJK counts as two.
+export const padCols = (text, cols, right = false) => {
+  const gap = " ".repeat(Math.max(0, cols - columnWidth(text)));
+  return right ? gap + text : text + gap;
+};
 
 // Shows the final frame; shared by the reduced-motion block and animate=0 (STATIC_CSS).
 const STATIC_RULES = " .bt-in, .bt-cur { animation: none !important; opacity: 1 !important; } ";
