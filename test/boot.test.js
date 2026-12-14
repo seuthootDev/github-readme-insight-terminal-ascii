@@ -66,3 +66,58 @@ test("boot streak card reports an inactive unit when the streak is 0", async () 
   assert.match(live, /active \(running\)/);
   assert.match(live, /Today: 3 contributions/);
 });
+
+const textLines = (svg) => [...svg.matchAll(/<text [^>]*>(.*?)<\/text>/g)].map((m) => [...m[1].matchAll(/<tspan[^>]*>(.*?)<\/tspan>/g)].map((t) => t[1]).join("") || m[1]);
+const CARD_COLS = Math.floor((720 - 2 * 16) / 7.8);
+const fits = (svg) => textLines(svg).every((l) => fitCols(l, CARD_COLS) === l);
+
+test("boot top-lang draws exactly one CPU line per row it is given", async () => {
+  const { renderBootTopLang } = await import("../src/boot/topLang.js");
+  const rows = ["A", "B", "C", "D", "E"].map((language, i) => ({ language, pct: 50 - i * 10, color: "#123456" }));
+  for (const n of [1, 3, 5]) {
+    const svg = renderBootTopLang({ login: "u", rows: rows.slice(0, n) }, { githubId: "u", repoCount: 9 });
+    assert.equal(svg.match(/CPU\d+: /g).length, n);
+    assert.match(svg, new RegExp(`${n} language${n === 1 ? "" : "s"}`));
+    assert.equal(svg.match(/<rect x="[\d.]+" y="[\d.]+" width="[\d.]+" height="10"/g).length, n);
+  }
+});
+
+test("boot top-lang with no rows shows the empty-state line instead of CPUs", async () => {
+  const { renderBootTopLang } = await import("../src/boot/topLang.js");
+  const svg = renderBootTopLang({ login: "u", rows: [], emptyLines: ["No language data found", "Push some code."] }, { githubId: "u" });
+  assert.match(svg, /No language data found/);
+  assert.match(svg, /Push some code\./);
+  assert.doesNotMatch(svg, /CPU\d+: /);
+  assert.match(svg, /0 languages/);
+});
+
+test("boot top-lang truncates long and CJK language names by columns", async () => {
+  const { renderBootTopLang } = await import("../src/boot/topLang.js");
+  const rows = [{ language: "VeryLongLanguageNameThatOverflows", pct: 60, color: "#fff" }, { language: "한".repeat(30), pct: 40, color: "#fff" }];
+  const svg = renderBootTopLang({ login: "u", rows }, { githubId: "u", repoCount: 2 });
+  assert.match(svg, /VeryLongLa…/);
+  assert.match(svg, /한{5}…/);
+  assert.doesNotMatch(svg, /한{6}/);
+  assert.doesNotMatch(svg, /OverflowS|Overflows/);
+  assert.ok(fits(svg));
+});
+
+test("boot stats truncates a long or CJK name and user within the column budget", async () => {
+  const { renderBootStats } = await import("../src/boot/stats.js");
+  for (const name of ["x".repeat(200), "한".repeat(200)]) {
+    const svg = renderBootStats({ login: "u".repeat(60), name, totalStars: 1 }, { githubId: "u" });
+    assert.match(svg, /DMI: [^\n]*…/);
+    assert.ok(fits(svg), name.slice(0, 3));
+  }
+  const svg = renderBootStats({ login: "한".repeat(80), name: "n" }, { githubId: "u" });
+  assert.match(svg, /\/home\/한+…/);
+  assert.ok(fits(svg));
+});
+
+test("boot stats flags partial data with a warn line", async () => {
+  const { renderBootStats } = await import("../src/boot/stats.js");
+  const partial = renderBootStats({ login: "u", partial: true }, { githubId: "u" });
+  assert.match(partial, /some GitHub data was unavailable/);
+  assert.match(partial, /#f5c542/);
+  assert.doesNotMatch(renderBootStats({ login: "u" }, { githubId: "u" }), /unavailable/);
+});
