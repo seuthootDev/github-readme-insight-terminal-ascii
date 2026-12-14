@@ -1,6 +1,6 @@
 // Boot theme, contribution graph: a disk scan whose blocks (days) fill in week by week.
 import { DAY_LABELS, NUM_WEEKS, addDays, dayTooltip, toIsoDate } from "../constants.js";
-import { C, CW, PADX, consoleCard, esc, fitCols, ok, ts } from "./kit.js";
+import { C, CW, MONTHS, PADX, consoleCard, esc, fitCols, ok, ts } from "./kit.js";
 import { formatNumber } from "../win98/kit.js";
 
 const WIDTH = 720;
@@ -13,7 +13,6 @@ const COLS = Math.floor((WIDTH - 2 * PADX) / CW);
 const STAMP_COLS = 15;
 // Level 0 is a near-black block, then the GitHub green ramp.
 const LEVELS = ["#1a1f1a", "#0e4429", "#006d32", "#26a641", "#39d353"];
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 const num = (n) => Number(n.toFixed(3));
 const plural = (n, word) => `${formatNumber(n)} ${word}${n === 1 ? "" : "s"}`;

@@ -1,6 +1,6 @@
 // Boot theme, repo card: `systemctl status <repo>` with a weekly commit-activity strip.
 import { columnWidth } from "../constants.js";
-import { C, CW, FS, LH, PADX, consoleCard, esc, fitCols, prompt } from "./kit.js";
+import { C, CW, FS, LH, MONTHS, PADX, consoleCard, esc, fitCols, num, pad2, prompt } from "./kit.js";
 import { formatNumber } from "../win98/kit.js";
 
 const WIDTH = 720;
@@ -12,13 +12,10 @@ const BAR_W = 4;
 const BAR_STEP = 6;
 const BAR_MIN = 2;
 const BAR_MAX = 14;
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const LANG_COLS = 14, LICENSE_COLS = 12, BRANCH_COLS = 12;
 
-const num = (n) => Number(n.toFixed(2));
 const label = (name) => [`${name.padStart(LABEL_COLS - 2)}: `];
 const isoDay = (iso) => new Date(iso).toISOString().slice(0, 10);
-const pad2 = (n) => String(n).padStart(2, "0");
 const syslogStamp = (iso) => {
   const d = new Date(iso);
   return `${MONTHS[d.getUTCMonth()]} ${pad2(d.getUTCDate())} ${pad2(d.getUTCHours())}:${pad2(d.getUTCMinutes())}`;

@@ -4,7 +4,8 @@ import { fileURLToPath } from "node:url";
 
 import { Jimp } from "jimp";
 
-import { THEMES, isEditor, isWin98 } from "./themes.js";
+import { THEMES, isBoot, isEditor, isWin98 } from "./themes.js";
+import { renderBootAscii } from "./boot/ascii.js";
 import { renderWin98Ascii } from "./win98/ascii.js";
 import { withSkin } from "./win98/skin.js";
 import { renderEditorAscii } from "./editor/ascii.js";
@@ -305,6 +306,16 @@ export async function generateAsciiAvatarSvg(themeName, githubId, options = {}) 
   const color = resolveColorMode(options.color ?? options.mode);
   const cols = clampCols(options.cols ?? options.size);
   const profile = await fetchAsciiProfile(githubId);
+
+  if (isBoot(themeName)) {
+    let art;
+    try {
+      art = await imageToAsciiGrid(profile.smallAvatarUrl, { cols, color });
+    } catch (error) {
+      throw new Error(`Failed to process avatar image for '${githubId}': ${error?.message ?? error}`);
+    }
+    return renderBootAscii(art, { githubId, scale: options.scale, color });
+  }
 
   // The editor theme shows the photo itself (an image preview), not ASCII art.
   if (isEditor(themeName)) {

@@ -3,6 +3,8 @@
 import { Jimp } from "jimp";
 
 import { normalizeRepo, REDUCED_MOTION_CSS } from "./constants.js";
+import { isBoot } from "./themes.js";
+import { renderBootContributors } from "./boot/contributors.js";
 
 const GITHUB_API_BASE = "https://api.github.com";
 const MAX_PEOPLE = 30;
@@ -232,10 +234,11 @@ ${REDUCED_MOTION_CSS}</style>`);
   return svg.join("\n");
 }
 
-export async function generateContributorsSvg(_themeName, githubId, options = {}) {
+export async function generateContributorsSvg(themeName, githubId, options = {}) {
   const target = resolveContributorsRepo(githubId, options.repo);
   const people = await fetchContributors(target.owner, target.name);
   const layout = avatarLayout(Math.max(1, people.length));
   const grids = await Promise.all(people.map((person) => loadAvatarGrid(person, layout)));
+  if (isBoot(themeName)) return renderBootContributors(target, people, grids, { scale: options.scale });
   return buildContributorsSvg(target, people, grids, resolveOutputScale(options.scale));
 }

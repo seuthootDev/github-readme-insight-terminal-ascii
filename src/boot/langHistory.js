@@ -1,5 +1,5 @@
 // Boot theme, language history: `journalctl --list-boots`, one boot per year with a stacked share bar.
-import { C, CW, FS, LH, PADX, consoleCard, esc, fitCols, padCols, prompt } from "./kit.js";
+import { C, CW, FS, LH, PADX, consoleCard, esc, fitCols, num, padCols, prompt } from "./kit.js";
 import { columnWidth } from "../constants.js";
 
 const WIDTH = 760;
@@ -8,7 +8,6 @@ const IDX_COLS = 4, YEAR_COLS = 6, LANG_COLS = 22;
 const BAR_X = PADX + (IDX_COLS + 2 + YEAR_COLS + 2 * LANG_COLS) * CW;
 const BAR_W = 30 * CW;
 
-const num = (n) => Number(n.toFixed(2));
 const pct = (count, total) => Math.round((count / total) * 100);
 
 // The two biggest named languages of a year, as [name, count], biggest first.

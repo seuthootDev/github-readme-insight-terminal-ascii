@@ -46,7 +46,15 @@ export const ANIM_CSS = `
 
 export const STATIC_CSS = STATIC_RULES;
 
-const num = (n) => Number(n.toFixed(2));
+export const num = (n) => Number(n.toFixed(2));
+export const pad2 = (n) => String(n).padStart(2, "0");
+export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+// One fading text line from segments; draw blocks use it for the text half of a row.
+export function textLine(segs, y, delay) {
+  const spans = segs.map(([s, c = C.text, b]) => `<tspan fill="${c}"${b ? ' font-weight="700"' : ""}>${esc(s)}</tspan>`).join("");
+  return `<text x="${PADX}" y="${y + FS}" class="bt-in" style="animation-delay:${num(delay)}s" xml:space="preserve">${spans}</text>\n`;
+}
 
 // lines: Seg[] | { segs?, gap?, h?, draw?(y, delay) } ; gap = seconds before the line appears.
 export function consoleCard({ lines, width, scale, title, label, cursor = false, start = 0.15, step = 0.08 }) {
@@ -63,9 +71,8 @@ export function consoleCard({ lines, width, scale, title, label, cursor = false,
       continue;
     }
     const segs = o.segs ?? [];
-    const spans = segs.map(([s, c = C.text, b]) => `<tspan fill="${c}"${b ? ' font-weight="700"' : ""}>${esc(s)}</tspan>`).join("");
-    body += `<text x="${PADX}" y="${y + FS}" class="bt-in" style="animation-delay:${num(t)}s" xml:space="preserve">${spans}</text>\n`;
-    lastCols = segs.reduce((n, s) => n + [...s[0]].length, 0);
+    body += textLine(segs, y, t);
+    lastCols = segs.reduce((n, s) => n + columnWidth(s[0]), 0);
     y += o.h ?? LH;
   }
   const height = y + PADY - 4;

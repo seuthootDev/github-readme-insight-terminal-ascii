@@ -1,6 +1,6 @@
 import "./helpers/env.js";
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { mock, test } from "node:test";
 
 import { isBoot } from "../src/themes.js";
 import { generateErrorSvg } from "../src/errorCard.js";
@@ -414,4 +414,139 @@ test("boot lang-history truncates long and CJK language names within the column 
   assert.doesNotMatch(svg, /한{32}/);
   assert.doesNotMatch(svg, /L{30}/);
   assert.ok(fits760(svg));
+});
+
+// ---- cursor placement
+
+test("consoleCard puts the cursor after the full terminal width of the last line, CJK included", () => {
+  const cursorX = (text) => Number(consoleCard({ lines: [[[text]]], width: 400, title: "t", label: "l", cursor: true }).match(/class="bt-cur"[^>]* x="([\d.]+)"/)[1]);
+  assert.equal(cursorX("ab"), 16 + 2 * 7.8 + 1);
+  assert.equal(cursorX("한한"), 16 + 4 * 7.8 + 1);
+});
+
+// ---- neofetch, ascii, skills, contributors
+
+const FIELDS = (extra = {}) => ({
+  login: "octo", name: "Octo Cat", publicRepos: 31, followers: 1234, totalStars: 5678, contributionsYear: 2481,
+  languages: ["TypeScript", "JavaScript", "Python"], partial: false, ...extra
+});
+const cols760 = (svg) => svg.split("\n").filter((l) => l.startsWith("<text")).every((l) => {
+  const text = l.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
+  return columnWidth(text) <= Math.floor((720 - 32) / 7.8);
+});
+
+test("boot neofetch is a login, motd and prompt with the profile fields", async (t) => {
+  const { renderBootNeofetch } = await import("../src/boot/neofetch.js");
+  mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-11-10T12:00:00Z") });
+  t.after(() => mock.timers.reset());
+  const svg = renderBootNeofetch(FIELDS(), { githubId: "octo", color: true });
+  const text = svg.replace(/<[^>]+>/g, "");
+  for (const part of ["octo login: octo", "Password:", "Last login: Tue Nov 10 12:00:00 2026 from github.com", "Welcome to octo GNU/Linux 6.8 (GitHub)", "Name:", "Octo Cat",
+    "Repositories:  31 public", "Followers:     1,234", "Stars:         5,678", "Contributions: 2,481", "Languages:     TypeScript, JavaScript, Python", "octo@github:~$"]) {
+    assert.ok(text.includes(part), part);
+  }
+  assert.match(svg, /class="bt-cur"/);
+  assert.doesNotMatch(svg, /pull request/);
+});
+
+test("boot neofetch colours languages only with color=1, and flags partial data", async () => {
+  const { renderBootNeofetch } = await import("../src/boot/neofetch.js");
+  const mono = renderBootNeofetch(FIELDS({ partial: true }), { githubId: "octo" });
+  const colour = renderBootNeofetch(FIELDS(), { githubId: "octo", color: true });
+  assert.match(mono, /some fields limited by API/);
+  assert.doesNotMatch(colour, /some fields limited/);
+  assert.match(colour, /<tspan fill="#5fa8ff">TypeScript/);
+  assert.doesNotMatch(mono, /<tspan fill="#5fa8ff">TypeScript/);
+});
+
+test("boot neofetch handles no languages and truncates long / CJK values within the column budget", async () => {
+  const { renderBootNeofetch } = await import("../src/boot/neofetch.js");
+  assert.match(renderBootNeofetch(FIELDS({ languages: [] }), { githubId: "octo" }), /Languages:[^\n]*none/);
+  const svg = renderBootNeofetch(FIELDS({ login: "u".repeat(60), name: "한".repeat(80), languages: ["Language".repeat(20), "Go"] }), { githubId: "u".repeat(60) });
+  assert.match(svg, /…/);
+  assert.doesNotMatch(svg, /한{40}/);
+  assert.ok(cols760(svg));
+});
+
+const ART = (fill = null) => ["@@  ##", "  %%  ", "##  @@"].map((row) => [...row].map((ch) => ({ ch, fill: ch === " " ? null : fill })));
+
+test("boot ascii loads an initramfs splash around the art the card computed", async () => {
+  const { renderBootAscii } = await import("../src/boot/ascii.js");
+  const svg = renderBootAscii(ART(), { githubId: "octo" });
+  assert.match(svg, /Loading initial ramdisk for <\/tspan>|Loading initial ramdisk for octo \.\.\./);
+  assert.match(svg, /fb0: 6x3 ASCII framebuffer, avatar ready/);
+  assert.match(svg, /textLength="/);
+});
+
+test("boot ascii keeps cell colours with color=1 and falls back to console tones without", async () => {
+  const { renderBootAscii } = await import("../src/boot/ascii.js");
+  const colour = renderBootAscii(ART("#ff8800"), { githubId: "octo", color: true });
+  const mono = renderBootAscii(ART("#ff8800"), { githubId: "octo" });
+  assert.match(colour, /fill="#ff8800"/);
+  assert.doesNotMatch(mono, /fill="#ff8800"/);
+  assert.match(renderBootAscii([], { githubId: "octo" }), /fb0: 0x0 ASCII framebuffer/);
+});
+
+test("boot ascii widens the card for wide art and truncates a long user name", async () => {
+  const { renderBootAscii } = await import("../src/boot/ascii.js");
+  const wide = [Array.from({ length: 140 }, () => ({ ch: "@", fill: null }))];
+  assert.match(renderBootAscii(wide, { githubId: "octo" }), /viewBox="0 0 (1[1-9]\d\d|[2-9]\d\d\d) /);
+  assert.ok(cols760(renderBootAscii(ART(), { githubId: "한".repeat(80) })));
+});
+
+const ICON = (slug, hex, title = slug) => ({ slug, title, hex });
+
+test("boot skills loads one kernel module per icon with a brand-colour tile", async () => {
+  const { renderBootSkills } = await import("../src/boot/skills.js");
+  const svg = renderBootSkills([ICON("typescript", "3178C6"), ICON("go", "00ADD8")], []);
+  assert.match(svg, /modprobe -a typescript go/);
+  assert.equal((svg.match(/Loaded kernel module/g) ?? []).length, 2);
+  assert.match(svg, /typescript\.ko/);
+  assert.match(svg, /<rect [^>]*width="13" height="13"[^>]*fill="#3178C6"/);
+  assert.match(svg, /<rect [^>]*width="13" height="13"[^>]*fill="#00ADD8"/);
+});
+
+test("boot skills fails unknown icons and loads nothing when every icon is unknown", async () => {
+  const { generateSkillsSvg } = await import("../src/skillIcons.js");
+  const svg = await generateSkillsSvg("boot", "octo", { icons: "foo,bar" });
+  assert.equal((svg.match(/>FAILED</g) ?? []).length, 2);
+  assert.match(svg, /foo\.ko/);
+  assert.match(svg, /bar\.ko/);
+  assert.match(svg, /: not found/);
+  assert.doesNotMatch(svg, /Loaded kernel module/);
+});
+
+test("boot skills keeps the order, lifts near-black tiles and truncates long names", async () => {
+  const { renderBootSkills } = await import("../src/boot/skills.js");
+  const svg = renderBootSkills([ICON("rust", "000000"), ICON("x".repeat(200), "ffffff")], ["한".repeat(80)]);
+  assert.doesNotMatch(svg, /fill="#000000"/);
+  assert.match(svg, /…/);
+  assert.ok(cols760(svg));
+});
+
+const PEOPLE = [{ login: "alice", commits: 412 }, { login: "bob", commits: 1 }];
+const GRID = (fill) => [[{ ch: "@", fill }, { ch: "@", fill }, { ch: "#", fill: "#00f" }], [null, { ch: "@", fill }, null]];
+
+test("boot contributors lists users with a dominant-colour avatar and a log-scaled bar", async () => {
+  const { renderBootContributors } = await import("../src/boot/contributors.js");
+  const svg = renderBootContributors({ owner: "octo", name: "repo" }, PEOPLE, [GRID("#f00"), null]);
+  for (const part of ["loginctl list-users --repo octo/repo", "UID", "USER", "COMMITS", "1000", "1001", "alice", "bob", "412", "2 users listed."]) {
+    assert.ok(svg.includes(part), part);
+  }
+  assert.match(svg, /<circle [^>]*r="7"[^>]*fill="#f00"/);
+  const widths = [...svg.matchAll(/<rect class="bt-in"[^>]*width="([\d.]+)" height="10"/g)].map((m) => Number(m[1]));
+  assert.equal(widths.length, 2);
+  assert.ok(widths[0] > widths[1] && widths[1] > 0);
+  assert.match(svg, /<circle [^>]*r="7"[^>]*fill="none"/); // bob has no avatar: an empty ring
+});
+
+test("boot contributors handles nobody, one user and long / CJK names within the column budget", async () => {
+  const { renderBootContributors } = await import("../src/boot/contributors.js");
+  const none = renderBootContributors({ owner: "o", name: "r" }, [], []);
+  assert.match(none, /No contributors found/);
+  assert.match(none, /0 users listed\./);
+  assert.match(renderBootContributors({ owner: "o", name: "r" }, [PEOPLE[0]], [null]), /1 user listed\./);
+  const svg = renderBootContributors({ owner: "o".repeat(40), name: "r".repeat(60) }, [{ login: "한".repeat(40), commits: 1e9 }], [null]);
+  assert.match(svg, /…/);
+  assert.ok(cols760(svg));
 });

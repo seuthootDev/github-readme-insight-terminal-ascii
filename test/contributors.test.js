@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Jimp } from "jimp";
 
+import { matchSnapshot } from "./helpers/snapshot.js";
 import { avatarLayout, generateContributorsSvg, resolveContributorsRepo } from "../src/contributors.js";
 
 async function pngBytes(color) {
@@ -76,4 +77,19 @@ test("scale changes the output dimensions but preserves the natural viewBox", as
     assert.equal(Number(h), Math.round(Number(height) * factor));
     assert.equal(view, viewBox);
   }
+});
+
+test("renders the boot theme as a loginctl user list, other themes untouched", async (t) => {
+  mockGithub(t, [
+    { login: "alice", type: "User", contributions: 412, avatar_url: "https://avatars.example/u/1?v=4" },
+    { login: "dependabot[bot]", type: "Bot", contributions: 9, avatar_url: "https://avatars.example/u/2?v=4" },
+    { login: "bob", type: "User", contributions: 6, avatar_url: "https://avatars.example/u/3?v=4" },
+    { login: "carol", type: "User", contributions: 1, avatar_url: "https://avatars.example/u/9?v=4" }
+  ], { failAvatarFor: "/u/9" });
+  const boot = await generateContributorsSvg("boot", "", { repo: "octo/repo" });
+  matchSnapshot("contributors-boot", boot);
+  assert.match(boot, /loginctl list-users --repo octo\/repo/);
+  assert.match(boot, /3 users listed\./);
+  assert.doesNotMatch(boot, /dependabot/);
+  assert.equal(await generateContributorsSvg("mac", "", { repo: "octo/repo" }), await generateContributorsSvg("ubuntu", "", { repo: "octo/repo" }));
 });
