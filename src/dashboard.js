@@ -4,7 +4,8 @@ import { fileURLToPath } from "node:url";
 
 import { addDays, toIsoDate, REDUCED_MOTION_CSS, normalizeExcludedRepos } from "./constants.js";
 import { fetchContributions, sumContributions } from "./githubContributions.js";
-import { THEMES, isEditor, isWin98 } from "./themes.js";
+import { THEMES, isBoot, isEditor, isWin98 } from "./themes.js";
+import { renderBootDashboard } from "./boot/dashboard.js";
 import { renderWin98Dashboard } from "./win98/dashboard.js";
 import { withSkin } from "./win98/skin.js";
 import { renderEditorDashboard } from "./editor/dashboard.js";
@@ -534,6 +535,9 @@ export async function generateDashboardSvg(themeName, githubId, options = {}) {
 
   const excludedRepos = normalizeExcludedRepos(options.excludeRepos ?? options.exclude);
   const data = await fetchDashboardData(githubId, excludedRepos);
+  if (isBoot(themeName)) {
+    return renderBootDashboard(data, { githubId, scale: options.scale, languageColors: LANGUAGE_COLORS });
+  }
   if (isEditor(themeName)) {
     const avatar = await avatarDataUri(sizedAvatarUrl(data.avatarUrl, 160), 112);
     return renderEditorDashboard(data, { avatar, githubId, scale: options.scale, scheme: options.scheme, ide: options.ide, languageColors: LANGUAGE_COLORS });

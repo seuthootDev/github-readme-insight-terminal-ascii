@@ -550,3 +550,45 @@ test("boot contributors handles nobody, one user and long / CJK names within the
   assert.match(svg, /…/);
   assert.ok(cols760(svg));
 });
+
+const DASH_COLS = Math.floor((760 - 2 * 16) / 7.8);
+const dashFits = (svg) => textLines(svg).every((l) => fitCols(l, DASH_COLS) === l);
+const dashModel = (over = {}) => ({
+  login: "octo", publicRepos: 31, stars: 1204, prs: 77, issues: 5, contributionsYear: 2481,
+  contributions: { "2026-12-13": 5, "2026-12-10": 2, "2026-06-20": 40 },
+  streak: { current: 23, longest: 90 },
+  languages: [{ name: "TypeScript", pct: 41 }, { name: "JavaScript", pct: 33 }, { name: "Python", pct: 11 }, { name: "Go", pct: 9 }, { name: "Other", pct: 6 }],
+  ...over
+});
+
+test("boot dashboard is a full boot log ending on the login prompt with a cursor", async () => {
+  const { renderBootDashboard } = await import("../src/boot/dashboard.js");
+  const svg = renderBootDashboard(dashModel(), { githubId: "octo", languageColors: { TypeScript: "#3178c6" } });
+  const text = textLines(svg).join("\n");
+  for (const part of ["Linux version 6.8.0-octo (root@github) #2481 SMP", "user=octo theme=boot", "CPU0: TypeScript 41%  JavaScript 33%  Python 11%", "Memory: 31 repos, 1,204 stars, 77 PRs available", "contrib: ", "2,481 in 365 days", "Reached target streak.target - 23-day contribution streak.", "octo GNU/Linux 6.8 tty1", "octo login: "]) {
+    assert.ok(text.includes(part), part);
+  }
+  assert.doesNotMatch(svg, /Go<\/tspan>/);
+  assert.match(svg, /fill="#3178c6"/);
+  assert.equal(svg.match(/<rect class="bt-in"[^>]*width="5"/g).length, 26);
+  assert.match(svg, / login: <\/tspan><\/text>\s*<rect class="bt-cur"/);
+  assert.doesNotMatch(svg, /git-log|pr-issue/);
+});
+
+test("boot dashboard handles missing data", async () => {
+  const { renderBootDashboard } = await import("../src/boot/dashboard.js");
+  const svg = renderBootDashboard(dashModel({ publicRepos: null, stars: null, prs: null, languages: [], contributions: {}, contributionsYear: 0, streak: { current: 0, longest: 0 } }), { githubId: "octo" });
+  assert.match(svg, /no language data/);
+  assert.match(svg, /n\/a/);
+  assert.match(svg, /no active contribution streak/);
+  assert.match(svg, / login: <\/tspan><\/text>\s*<rect class="bt-cur"/);
+});
+
+test("boot dashboard truncates long and CJK names within the column budget", async () => {
+  const { renderBootDashboard } = await import("../src/boot/dashboard.js");
+  for (const login of ["u".repeat(120), "한".repeat(60)]) {
+    const svg = renderBootDashboard(dashModel({ login, languages: [{ name: "한".repeat(60), pct: 50 }, { name: "L".repeat(80), pct: 50 }] }), { githubId: "u" });
+    assert.match(svg, /…/);
+    assert.ok(dashFits(svg), login.slice(0, 2));
+  }
+});

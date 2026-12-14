@@ -66,6 +66,8 @@ const CASES = [
   ["ascii-mac-mono", { type: "ascii", themeName: "mac" }],
   ["skills-mac", { type: "skills", themeName: "mac", icons: "js,ts,react,nodejs,docker,postgres,unknown-icon-xyz" }],
   ["stats-boot", { type: "stats", themeName: "boot" }],
+  ["dashboard-boot", { type: "dashboard", themeName: "boot" }],
+  ["dashboard-boot-exclude", { type: "dashboard", themeName: "boot", exclude: "dash_vtk_and_vtk.js,qml-vtk-python-pyside6,RAG_test" }],
   ["top-lang-boot", { type: "top-lang", themeName: "boot" }],
   ["streak-boot", { type: "streak", themeName: "boot" }],
   ["graph-boot", { type: "graph", themeName: "boot" }],
