@@ -21,12 +21,13 @@ test("boot error card is a kernel panic", () => {
   assert.match(svg, /Comm: stats-card/);
 });
 
-test("boot error card truncates a long message by terminal columns", () => {
+test("boot error card wraps a long CJK message and ends the last of 4 lines in an ellipsis", () => {
   const svg = generateErrorSvg("boot", { user: "u", type: "stats", message: "한".repeat(200) });
-  assert.match(svg, /…/);
-  const panic = svg.split("\n").find((l) => l.startsWith("<text") && l.includes("Kernel panic - not syncing: <"));
-  assert.match(panic, /한+…<\/tspan>/);
-  assert.doesNotMatch(panic, /한{100}/);
+  const rows = svg.split("\n").filter((l) => l.startsWith("<text") && /한/.test(l));
+  assert.equal(rows.length, 4);
+  assert.match(rows[0], /Kernel panic - not syncing: <\/tspan><tspan[^>]*>한+<\/tspan>/);
+  assert.match(rows[3], /한+…<\/tspan>/);
+  assert.doesNotMatch(rows.join(""), /한{100}/);
 });
 
 test("animate=0 swaps in the boot static rules", () => {
@@ -592,3 +593,30 @@ test("boot dashboard truncates long and CJK names within the column budget", asy
     assert.ok(dashFits(svg), login.slice(0, 2));
   }
 });
+
+test("boot error card wraps a long message instead of cutting it", () => {
+  const message = "GitHub API rate limit exceeded. Set GITHUB_TOKEN or GH_TOKEN to raise the limit. Resets at 12:00 UTC.";
+  const svg = generateErrorSvg("boot", { user: "u", type: "stats", message });
+  const text = svg.replace(/<[^>]+>/g, "");
+  assert.match(text, /raise the limit/);
+  assert.match(text, /Resets at 12:00 UTC/);
+});
+
+test("boot error card keeps a long login and type inside the column budget", () => {
+  const svg = generateErrorSvg("boot", { user: "u".repeat(39), type: "lang-history-extra-long-type", message: "Unknown theme: foo. Use one of: mac, powershell, ubuntu, win98, winxp, editor, boot" });
+  const message = svg.replace(/<[^>]+>/g, "").replace(/\n\[ *\d+\.\d+\] /g, " ");
+  assert.match(message, /Use one of: mac, powershell, ubuntu, win98, winxp, editor, boot/);
+  assertFits("error", svg);
+});
+
+const unesc = (s) => s.replace(/<[^>]+>/g, "").replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&quot;", '"').replaceAll("&#39;", "'").replaceAll("&amp;", "&");
+function assertFits(name, svg) {
+  const width = Number(svg.match(/viewBox="0 0 (\d+)/)[1]);
+  const budget = Math.floor((width - 2 * 16) / 7.8);
+  for (const t of svg.matchAll(/<text x="([\d.]+)"([^>]*)>([\s\S]*?)<\/text>/g)) {
+    if (t[2].includes("textLength") || t[2].includes("text-anchor")) continue;
+    const text = unesc(t[3]);
+    const used = (Number(t[1]) - 16) / 7.8 + columnWidth(text);
+    assert.ok(used <= budget + 0.01, `${name}: ${used.toFixed(1)} > ${budget} cols: ${text.slice(0, 80)}`);
+  }
+}

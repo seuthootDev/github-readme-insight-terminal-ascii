@@ -157,7 +157,7 @@ test("renders win98 error card", () => {
 });
 
 test("renders boot error card", () => {
-  const svg = generateErrorSvg("boot", { user: USER, type: "stats", message: "GitHub API rate limit exceeded." });
+  const svg = generateErrorSvg("boot", { user: USER, type: "stats", message: "GitHub API rate limit exceeded. Set GITHUB_TOKEN or GH_TOKEN to raise the limit; it resets at 12:00 UTC." });
   matchSnapshot("error-boot", svg);
 });
 

@@ -13,6 +13,8 @@ export const C = {
 export const FONT = "'DejaVu Sans Mono', Consolas, Menlo, monospace";
 export const FS = 13, LH = 18, PADX = 16, PADY = 18;
 export const CW = 7.8; // width of one terminal column, in px
+export const STAMP_COLS = 15; // "[   612.004213] "
+export const cols = (width) => Math.floor((width - 2 * PADX) / CW); // terminal columns of a card
 
 const seg = (text, color = C.text, bold) => [text, color, bold];
 
@@ -28,6 +30,32 @@ export const starting = (unit, desc) => [
 export const prompt = (cmd) => [seg("$ ", C.ok), seg(cmd)];
 
 export const fitCols = (text, cols) => truncateColumns(text, Math.max(1, cols));
+// Greedy word wrap by terminal columns into at most `maxLines` lines (the first has `firstCols`
+// columns, the rest `cols`); a word wider than a line is split, and what does not fit ends in "…".
+export function wrapCols(text, firstCols, cols, maxLines) {
+  const lines = [];
+  let rest = String(text).trim();
+  while (rest && lines.length < maxLines) {
+    const room = Math.max(1, lines.length ? cols : firstCols);
+    if (lines.length === maxLines - 1 || columnWidth(rest) <= room) {
+      lines.push(fitCols(rest, room));
+      break;
+    }
+    let cut = 0, width = 0, space = -1;
+    for (const ch of rest) {
+      const w = columnWidth(ch);
+      if (width + w > room) break;
+      width += w;
+      cut += ch.length;
+      if (ch === " ") space = cut;
+    }
+    const at = space > 0 ? space : Math.max(cut, 1);
+    lines.push(rest.slice(0, at).trimEnd());
+    rest = rest.slice(at).trimStart();
+  }
+  return lines;
+}
+
 // Pads (left-aligned, or right-aligned with `right`) to `cols` terminal columns; CJK counts as two.
 export const padCols = (text, cols, right = false) => {
   const gap = " ".repeat(Math.max(0, cols - columnWidth(text)));
