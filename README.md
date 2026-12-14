@@ -43,7 +43,7 @@ Add `ide=intellij` to draw the same cards as an IntelliJ-style IDE instead of VS
 
 [![editor intellij stats](images/readme/stats-editor-448195ad.svg)](https://github-readme-insight-terminal-asci.vercel.app/)
 
-**theme=boot** — a Linux boot log. Not a shell session: every card is the console output of a machine starting up, with systemd `[  OK  ]` lines, kernel timestamps and `Mounted /home/…` / `Started …` messages carrying your numbers (stats as mounted filesystems, git log as a journal, the dashboard as a full boot sequence…). The console has no light scheme, so `scheme` and `ide` are ignored. The lines print one after another; add `animate=0` to show the final screen at once.
+**theme=boot** — a Linux boot log. Not a shell session: every card is the console output of a machine starting up, with systemd `[  OK  ]` lines, kernel timestamps and `Started …` / `Mounted /home/…` messages carrying your numbers (stats as `dmesg` hardware-detection lines ending in a `Mounted` line, git log as `[  OK  ] Started commit` service lines, the dashboard as a full boot sequence…). The console has no light scheme, so `scheme` and `ide` are ignored. The lines print one after another; add `animate=0` to show the final screen at once.
 
 [![boot dashboard](images/readme/dashboard-boot-7b100842.svg)](https://github-readme-insight-terminal-asci.vercel.app/)
 [![boot git log](images/readme/git-log-boot-65529962.svg)](https://github-readme-insight-terminal-asci.vercel.app/)
