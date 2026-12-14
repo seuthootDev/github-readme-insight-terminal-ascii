@@ -620,3 +620,30 @@ function assertFits(name, svg) {
     assert.ok(used <= budget + 0.01, `${name}: ${used.toFixed(1)} > ${budget} cols: ${text.slice(0, 80)}`);
   }
 }
+
+test("every boot card fits its column budget with a 39-char login and long CJK text", async () => {
+  const m = (f) => import(`../src/boot/${f}.js`);
+  const evil = `<b>&"'</b> 한국어커밋메시지가아주길어서잘려야합니다 😀😀😀 ${"x".repeat(120)}`;
+  const longRepo = "r".repeat(70);
+  const login = "u".repeat(39);
+  const now = new Date().toISOString();
+  const cases = {
+    error: (await m("errorCard")).renderBootError({ user: login, type: "graph", message: evil }),
+    gitlog: (await m("gitLog")).renderBootGitLog([{ sha: "abcdef1234", message: evil, repoName: longRepo, repoFullName: `o/${longRepo}`, ownerLogin: "other", date: "2020-01-01T00:00:00Z" }], { githubId: login, lines: 8 }),
+    prissue: (await m("prIssue")).renderBootPrIssue([{ kind: "PR", number: 123456, state: "merged", title: evil, repoName: longRepo, repoFullName: `x/${longRepo}`, ownerLogin: "x" }], { githubId: login }),
+    htop: (await m("htop")).renderBootHtop({ login, rows: [{ name: longRepo, res: 123456789, description: evil, pushedAt: Date.now() }], load: [1234.5, 2, 3], uptimeMs: 1e12 }, { githubId: login }),
+    repo: (await m("repo")).renderBootRepo({ fullName: `${"o".repeat(39)}/${longRepo}`, name: longRepo, description: evil, language: "Jupyter Notebook Extra Long", license: "Apache-2.0-with-LLVM-exception", branch: "feature/very-long-branch-name", release: "v1.2.3-alpha.very.long.tag.name (3 days ago)", stars: 1234567, forks: 123456, watchers: 99999, openIssues: 12345, topics: [evil, "a"], activity: Array(52).fill(3), pushedAt: now, pushed: "now", createdAt: now, created: "now", isPrivate: true }),
+    stats: (await m("stats")).renderBootStats({ login, name: evil, totalStars: 1e9, partial: true }, {}),
+    streak: (await m("streak")).renderBootStreak({ contributions: {}, streak: { currentStreak: 3, currentRange: { start: "2026-12-10", end: "2026-12-14" } } }, { githubId: login }),
+    toplang: (await m("topLang")).renderBootTopLang({ login, rows: [{ language: "한국어언어이름이길다", pct: 100, color: "#fff" }] }, { repoCount: 3 }),
+    neofetch: (await m("neofetch")).renderBootNeofetch({ login, name: evil, languages: [evil, "Go", "Rust"], partial: true }, { color: true }),
+    skills: (await m("skills")).renderBootSkills([], [evil, "foo"], {}),
+    contributors: (await m("contributors")).renderBootContributors({ owner: "o".repeat(39), name: longRepo }, [{ login: evil, commits: 123456789 }], [[]], {}),
+    langhistory: (await m("langHistory")).renderBootLangHistory({ rows: [{ year: 2020, total: 0, byLanguage: {} }, { year: 2021, total: 10, byLanguage: { [evil]: 7, Other: 3 }, segments: [[evil, 7], ["Other", 3]] }], colors: {}, mover: { language: evil, delta: 12.4, since: 2020 } }, { githubId: login }),
+    dashboard: (await m("dashboard")).renderBootDashboard({ login, languages: [{ name: evil, pct: 33.3 }, { name: "Other", pct: 1 }], contributions: {}, contributionsYear: 1234567 }, {}),
+    ascii: (await m("ascii")).renderBootAscii([[{ ch: "<", fill: "#fff" }, { ch: " " }, { ch: "&" }]], { githubId: login }),
+    graph: (await m("graph")).renderBootGraph({ contributions: {}, total: 0, firstSunday: new Date("2025-12-14T00:00:00"), today: new Date() }, { githubId: login })
+  };
+  assert.equal(Object.keys(cases).length, 15);
+  for (const [name, svg] of Object.entries(cases)) assertFits(name, svg);
+});
