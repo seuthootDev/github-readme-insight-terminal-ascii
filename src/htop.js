@@ -17,11 +17,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { THEMES, isEditor, isWin98 } from "./themes.js";
+import { THEMES, isBoot, isEditor, isWin98 } from "./themes.js";
 import { REDUCED_MOTION_CSS, normalizeExcludedRepos } from "./constants.js";
 import { HTOP_COLS, drawHtopGrid, escapeXml } from "./htopGrid.js";
 import { renderWin98Htop } from "./win98/htop.js";
 import { renderEditorHtop } from "./editor/htop.js";
+import { renderBootHtop } from "./boot/htop.js";
 
 const GITHUB_API_BASE = "https://api.github.com";
 const POWERSHELL_ICON_PATH = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "resources", "PowerShell_icon.svg");
@@ -160,6 +161,7 @@ export function buildHtopModel({ profile = {}, repos = [], events = [] }, { line
       mem: totalStars > 0 ? (stars / totalStars) * 100 : 0,
       uptimeMs: created !== null ? Math.max(0, now - created) : 0,
       pushedAt: pushed ?? 0,
+      description: repo.description ? String(repo.description) : "",
       name: String(repo.name),
       language: repo.language ? String(repo.language) : ""
     };
@@ -200,7 +202,8 @@ export function buildHtopModel({ profile = {}, repos = [], events = [] }, { line
     stars: totalStars,
     events: totalEvents,
     rows,
-    rowCount
+    rowCount,
+    now
   };
 }
 
@@ -457,6 +460,9 @@ export async function generateHtopSvg(themeName, githubId, options = {}) {
   const model = buildHtopModel(data, { lines: options.lines, excludeRepos: options.excludeRepos ?? options.exclude });
   const login = model.login || githubId;
   const screen = buildHtopScreen(model);
+  if (isBoot(themeName)) {
+    return renderBootHtop(model, { githubId: login, scale: options.scale });
+  }
   if (isEditor(themeName)) {
     return renderEditorHtop(model, screen, { githubId: login, scale: options.scale, scheme: options.scheme, ide: options.ide });
   }

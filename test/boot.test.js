@@ -299,3 +299,119 @@ test("boot pr-issue truncates CJK titles and long repos within the column budget
   assert.doesNotMatch(svg, /한{40}/);
   assert.ok(fits760(svg));
 });
+
+// ---- htop and lang-history
+
+const HNOW = Date.parse("2026-11-10T12:00:00Z");
+const hdays = (d) => new Date(HNOW - d * 86400000).toISOString();
+const HREPO = (name, extra = {}) => ({
+  name, full_name: `octo/${name}`, owner: { login: "octo" }, fork: false, archived: false, language: "Go",
+  stargazers_count: 3, forks_count: 0, size: 10, created_at: hdays(900), pushed_at: hdays(1), description: `desc of ${name}`, ...extra
+});
+
+async function htopModel(repos, events = [], opts = {}) {
+  const { buildHtopModel } = await import("../src/htop.js");
+  return buildHtopModel({ profile: { login: "octo", created_at: hdays(400) }, repos, events }, { now: HNOW, ...opts });
+}
+
+test("boot htop maps push age to the unit SUB state and active column", async () => {
+  const { renderBootHtop } = await import("../src/boot/htop.js");
+  const model = await htopModel([
+    HREPO("fresh", { pushed_at: hdays(30) }), HREPO("steady", { pushed_at: hdays(31) }), HREPO("lazy", { pushed_at: hdays(365) }),
+    HREPO("stale", { pushed_at: hdays(366) }), HREPO("shelved", { archived: true, pushed_at: hdays(1) })
+  ]);
+  const svg = renderBootHtop(model, { githubId: "octo" });
+  const rows = textLines(svg);
+  const row = (name) => rows.find((l) => l.includes(`${name}.repo`));
+  assert.match(row("fresh"), /^● fresh\.repo\s+loaded\s+active\s+running\s+3\s+desc of fresh$/);
+  assert.match(row("steady"), /loaded\s+active\s+idle\s/);
+  assert.match(row("lazy"), /loaded\s+active\s+idle\s/);
+  assert.match(row("stale"), /loaded\s+inactive\s+dead\s/);
+  assert.match(row("shelved"), /loaded\s+inactive\s+dead\s/);
+  assert.match(rows.join("\n"), /\$ systemctl list-units --type=repo/);
+  assert.match(rows.find((l) => l.includes("UNIT")), /UNIT\s+LOAD\s+ACTIVE\s+SUB\s+★\s+DESCRIPTION/);
+});
+
+test("boot htop reuses the model's row order, load average and uptime", async () => {
+  const { renderBootHtop } = await import("../src/boot/htop.js");
+  const { formatUptime } = await import("../src/htop.js");
+  const events = [{ type: "PushEvent", repo: { name: "octo/b" }, created_at: hdays(0.5) }, { type: "PushEvent", repo: { name: "octo/b" }, created_at: hdays(2) }];
+  const model = await htopModel([HREPO("a"), HREPO("b")], events);
+  assert.deepEqual(model.rows.map((r) => r.name), ["b", "a"]);
+  const text = textLines(renderBootHtop(model, { githubId: "octo" }));
+  const order = text.filter((l) => l.startsWith("● ")).map((l) => l.match(/^● (\w+)\.repo/)[1]);
+  assert.deepEqual(order, ["b", "a"]);
+  const footer = text.find((l) => l.includes("loaded units listed"));
+  assert.match(footer, /^2 loaded units listed\./);
+  assert.ok(footer.includes(`Load average: ${model.load.map((n) => n.toFixed(2)).join(" ")}`), footer);
+  assert.ok(footer.includes(`up ${formatUptime(model.uptimeMs)}`), footer);
+});
+
+test("boot htop shows an empty state", async () => {
+  const { renderBootHtop } = await import("../src/boot/htop.js");
+  const svg = renderBootHtop(await htopModel([]), { githubId: "octo" });
+  assert.match(textLines(svg).join("\n"), /0 loaded units listed\./);
+  assert.match(textLines(svg).join("\n"), /No repositories found\./);
+});
+
+test("boot htop truncates long unit names, CJK descriptions and keeps columns aligned", async () => {
+  const { renderBootHtop } = await import("../src/boot/htop.js");
+  const model = await htopModel([
+    HREPO("r".repeat(80), { description: "한".repeat(100) }), HREPO("short", { description: "漢".repeat(100) }), HREPO("한글저장소", { description: null })
+  ]);
+  const svg = renderBootHtop(model, { githubId: "octo" });
+  assert.doesNotMatch(svg, /r{40}/);
+  assert.doesNotMatch(svg, /한{40}/);
+  assert.match(svg, /…/);
+  const rows = textLines(svg).filter((l) => l.startsWith("● "));
+  assert.equal(new Set(rows.map((l) => columnWidth(l.slice(0, l.indexOf("loaded"))))).size, 1);
+  const wide = (svg.match(/viewBox="0 0 (\d+)/) ?? [])[1];
+  const cols = Math.floor((Number(wide) - 32) / 7.8);
+  assert.ok(textLines(svg).every((l) => columnWidth(l) <= cols));
+});
+
+const HIST = (year, byLanguage) => ({ year, byLanguage, total: Object.values(byLanguage).reduce((a, b) => a + b, 0) });
+const withSegments = (row, legend) => {
+  const segments = legend.map((l) => [l, row.byLanguage[l] ?? 0]);
+  segments.push(["Other", row.total - segments.reduce((a, [, c]) => a + c, 0)]);
+  return { ...row, segments: segments.filter(([, c]) => c > 0) };
+};
+const HLEGEND = ["Python", "TypeScript", "Java"];
+const HROWS = [
+  HIST(2024, { Python: 60, Java: 20, Go: 20 }), HIST(2025, { Python: 30, TypeScript: 50, Java: 10, Go: 10 }), HIST(2026, {})
+].map((r) => withSegments(r, HLEGEND));
+const HCOLORS = { Python: "#3572a5", TypeScript: "#3178c6", Java: "#b07219", Go: "#00add8" };
+
+test("boot lang-history lists a boot per year with top and second language", async () => {
+  const { renderBootLangHistory } = await import("../src/boot/langHistory.js");
+  const model = { rows: HROWS, colors: HCOLORS, legend: HLEGEND, mover: { language: "TypeScript", delta: 50, since: 2024 }, yearCount: 3 };
+  const svg = renderBootLangHistory(model, { githubId: "octo" });
+  const rows = textLines(svg);
+  assert.match(rows.join("\n"), /\$ journalctl --list-boots/);
+  assert.match(rows.find((l) => l.includes("IDX")), /IDX\s+YEAR\s+TOP LANGUAGE\s+SECOND\s+SHARE/);
+  assert.match(rows.find((l) => l.includes("2024")), /^\s*-2\s+2024\s+Python 60%\s+Go 20%\s*$/);
+  assert.match(rows.find((l) => l.includes("2025")), /^\s*-1\s+2025\s+TypeScript 50%\s+Python 30%/);
+  assert.match(rows.find((l) => l.includes("2026")), /^\s*0\s+2026\s+no commits/);
+  assert.match(rows.join("\n"), /Biggest shift: TypeScript \+50% since 2024 \(boot -2 → 0\)/);
+  // The stacked share bar is made of rects in the language colours.
+  assert.match(svg, /<rect [^>]*fill="#3572a5"/);
+  assert.match(svg, /<rect [^>]*fill="#3178c6"/);
+});
+
+test("boot lang-history omits the shift without a mover and handles no history", async () => {
+  const { renderBootLangHistory } = await import("../src/boot/langHistory.js");
+  const none = renderBootLangHistory({ rows: [], colors: {}, legend: [], mover: null, yearCount: 3 }, { githubId: "octo" });
+  assert.match(textLines(none).join("\n"), /No commit history found\./);
+  const still = renderBootLangHistory({ rows: HROWS.slice(0, 1), colors: HCOLORS, legend: HLEGEND, mover: null, yearCount: 3 }, { githubId: "octo" });
+  assert.doesNotMatch(textLines(still).join("\n"), /Biggest shift/);
+});
+
+test("boot lang-history truncates long and CJK language names within the column budget", async () => {
+  const { renderBootLangHistory } = await import("../src/boot/langHistory.js");
+  const row = withSegments(HIST(2026, { ["한".repeat(40)]: 70, ["L".repeat(60)]: 30 }), []);
+  const svg = renderBootLangHistory({ rows: [row], colors: {}, legend: [], mover: { language: "한".repeat(60), delta: -5, since: 2025 }, yearCount: 1 }, { githubId: "octo" });
+  assert.match(svg, /…/);
+  assert.doesNotMatch(svg, /한{32}/);
+  assert.doesNotMatch(svg, /L{30}/);
+  assert.ok(fits760(svg));
+});
