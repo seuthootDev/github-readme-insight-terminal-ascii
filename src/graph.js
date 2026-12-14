@@ -167,7 +167,8 @@ export async function generateGraphSvg(themeName, githubId, options = {}) {
   const grid = buildGridData(firstSunday, today, contributions);
 
   const maxPromptCommandWidth = Math.max(
-    ...Object.keys(THEMES).map((themeVariant) => {
+    // Only terminal themes size this window; win98/editor/boot (any theme with a `kind`) draw their own card.
+    ...Object.keys(THEMES).filter((themeVariant) => !THEMES[themeVariant].kind).map((themeVariant) => {
       const variantTheme = THEMES[themeVariant];
       return promptPartsWidth(variantTheme.prompt(githubId), 16) + 3 + textWidth(variantTheme.command(githubId), 16);
     })
