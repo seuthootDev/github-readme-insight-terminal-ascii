@@ -7,15 +7,17 @@ import {
   NUM_WEEKS,
   REDUCED_MOTION_CSS,
   addDays,
+  dayTooltip,
   getGraphRange,
   levelFromCount,
   toIsoDate
 } from "./constants.js";
 import { fetchContributions, sumContributions } from "./githubContributions.js";
-import { THEMES, isEditor, isWin98 } from "./themes.js";
+import { THEMES, isBoot, isEditor, isWin98 } from "./themes.js";
 import { renderWin98Graph } from "./win98/graph.js";
 import { withSkin } from "./win98/skin.js";
 import { renderEditorGraph } from "./editor/graph.js";
+import { renderBootGraph } from "./boot/graph.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -153,6 +155,9 @@ export async function generateGraphSvg(themeName, githubId, options = {}) {
   const contributions = await fetchContributions(githubId);
   const total = sumContributions(contributions);
   const { firstSunday, today } = getGraphRange();
+  if (isBoot(themeName)) {
+    return renderBootGraph({ contributions, total, firstSunday, today }, { githubId, scale: options.scale });
+  }
   if (isEditor(themeName)) {
     return renderEditorGraph({ contributions, total, firstSunday, today }, { githubId, scale: options.scale, scheme: options.scheme, ide: options.ide });
   }
@@ -264,9 +269,7 @@ export async function generateGraphSvg(themeName, githubId, options = {}) {
       const cell = grid[row][col];
       const x = gridStartX + col * colStep;
       const fill = palette.graph[cell.level];
-      const tooltip = cell.count > 0
-        ? `${cell.iso} (${DAY_LABELS[row]}) — ${cell.count} contribution${cell.count === 1 ? "" : "s"}`
-        : `${cell.iso} (${DAY_LABELS[row]}) — No contributions`;
+      const tooltip = dayTooltip(cell.iso, DAY_LABELS[row], cell.count);
 
       svgParts.push(`<g><title>${escapeXml(tooltip)}</title><rect x="${x}" y="${y - 11}" width="${cellSize}" height="${cellSize}" fill="${fill}" rx="2" /><rect class="graph-cell-hitbox" x="${x - 1}" y="${y - 12}" width="${cellSize + 2}" height="${cellSize + 2}" fill="transparent" rx="3" /></g>`);
     }

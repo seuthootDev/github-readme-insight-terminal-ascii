@@ -68,6 +68,8 @@ const CASES = [
   ["stats-boot", { type: "stats", themeName: "boot" }],
   ["top-lang-boot", { type: "top-lang", themeName: "boot" }],
   ["streak-boot", { type: "streak", themeName: "boot" }],
+  ["graph-boot", { type: "graph", themeName: "boot" }],
+  ["repo-boot", { type: "repo", themeName: "boot", repo: REPO }],
   ["stats-win98", { type: "stats", themeName: "win98" }],
   ["graph-win98", { type: "graph", themeName: "win98" }],
   ["top-lang-win98", { type: "top-lang", themeName: "win98" }],

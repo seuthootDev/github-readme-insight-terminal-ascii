@@ -114,6 +114,13 @@ export function levelFromCount(count) {
   return 3;
 }
 
+// Hover text of one graph cell ("2026-01-02 (Fri) — 3 contributions"), shared by the graph themes.
+export function dayTooltip(iso, dayLabel, count) {
+  return count > 0
+    ? `${iso} (${dayLabel}) — ${count} contribution${count === 1 ? "" : "s"}`
+    : `${iso} (${dayLabel}) — No contributions`;
+}
+
 export function getGraphRange() {
   const today = new Date();
   today.setHours(0, 0, 0, 0);

@@ -2,10 +2,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { THEMES, isEditor, isWin98 } from "./themes.js";
+import { THEMES, isBoot, isEditor, isWin98 } from "./themes.js";
 import { renderWin98Repo } from "./win98/repo.js";
 import { withSkin } from "./win98/skin.js";
 import { renderEditorRepo } from "./editor/repo.js";
+import { renderBootRepo } from "./boot/repo.js";
 import { normalizeRepo, REDUCED_MOTION_CSS } from "./constants.js";
 
 const GITHUB_API_BASE = "https://api.github.com";
@@ -273,7 +274,7 @@ export async function generateRepoCardSvg(themeName, githubId, options = {}) {
   const user = String(githubId ?? "").trim() || repo.owner?.login || owner;
   const fullName = repo.full_name ?? `${owner}/${name}`;
   const [ownerLabel, repoNameLabel] = fullName.split("/");
-  if (isWin98(themeName) || isEditor(themeName)) {
+  if (isWin98(themeName) || isEditor(themeName) || isBoot(themeName)) {
     const total = Object.values(languages).reduce((acc, size) => acc + Number(size), 0);
     const language = repo.language ?? Object.keys(languages)[0] ?? null;
     const windowData = {
@@ -289,6 +290,9 @@ export async function generateRepoCardSvg(themeName, githubId, options = {}) {
       release: release?.tag_name ? `${release.tag_name} (${formatRelativeTime(release.published_at, now)})` : "",
       pushed: formatRelativeTime(repo.pushed_at, now),
       pushedAt: repo.pushed_at,
+      createdAt: repo.created_at,
+      created: formatRelativeTime(repo.created_at, now),
+      isPrivate: Boolean(repo.private),
       openIssues: repo.open_issues_count,
       stars: repo.stargazers_count,
       forks: repo.forks_count,
@@ -298,6 +302,7 @@ export async function generateRepoCardSvg(themeName, githubId, options = {}) {
       archived: Boolean(repo.archived),
       fork: Boolean(repo.fork)
     };
+    if (isBoot(themeName)) return renderBootRepo(windowData, { scale: options.scale });
     if (isEditor(themeName)) {
       return renderEditorRepo(windowData, { githubId, scale: options.scale, scheme: options.scheme, ide: options.ide });
     }
