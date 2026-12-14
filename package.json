@@ -1,7 +1,7 @@
 {
   "name": "github-readme-insight-terminal-ascii",
   "version": "1.6.0",
-  "description": "Terminal-style GitHub README cards as SVG: contribution graph, stats, top languages, streak, git log, PRs & issues, repo, language history, htop, dashboard, skill icons, ASCII avatar and neofetch (macOS, PowerShell, Ubuntu, Windows 98, Windows XP, and VS Code / IntelliJ code editor themes).",
+  "description": "Terminal-style GitHub README cards as SVG: contribution graph, stats, top languages, streak, git log, PRs & issues, repo, language history, htop, dashboard, skill icons, ASCII avatar and neofetch (macOS, PowerShell, Ubuntu, Windows 98, Windows XP, VS Code / IntelliJ code editor and Linux boot log themes).",
   "type": "module",
   "main": "src/index.js",
   "bin": {
@@ -59,6 +59,9 @@
     "windows-xp",
     "vscode",
     "intellij",
+    "boot",
+    "linux",
+    "systemd",
     "readme-cards"
   ],
   "license": "MIT",

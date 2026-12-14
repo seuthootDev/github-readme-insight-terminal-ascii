@@ -46,6 +46,15 @@ test("skills needs no --user and defaults to <type>_<theme>.svg", async () => {
   assert.doesNotMatch(stdout, /contributions in the last year/);
 });
 
+test("--theme boot writes the boot console card and the help lists the theme", async () => {
+  const { code, stdout } = await runCli(["--type", "skills", "-i", "js", "--theme", "boot", "--output", "boot.svg"]);
+  assert.equal(code, 0);
+  assert.match(stdout, /Saved SVG: .*boot\.svg/);
+  assert.match(readFileSync(join(workDir, "boot.svg"), "utf8"), /<svg/);
+  const help = await runCli([]);
+  assert.match(help.stdout, /Themes: .*\bboot\b/);
+});
+
 test("--output overrides the default file name", async () => {
   const { code } = await runCli(["--type", "skills", "--icons", "docker", "--output", "custom.svg"]);
   assert.equal(code, 0);

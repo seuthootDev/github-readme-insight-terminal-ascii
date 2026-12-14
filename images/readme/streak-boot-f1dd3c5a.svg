@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="194" viewBox="0 0 720 194" role="img" aria-label="GitHub streak card for seuthootDev" font-family="'DejaVu Sans Mono', Consolas, Menlo, monospace" font-size="13">
+<title>seuthootDev - streak.service</title>
+<style>
+  .bt-in { opacity: 0; animation: bt-in 0.01s linear forwards; }
+  @keyframes bt-in { to { opacity: 1; } }
+  .bt-cur { opacity: 0; animation: bt-blink 1.1s steps(1) infinite; }
+  @keyframes bt-blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .bt-in, .bt-cur { animation: none !important; opacity: 1 !important; } }</style>
+<rect width="720" height="194" rx="8" fill="#0c0c0c"/>
+<text x="16" y="31" class="bt-in" style="animation-delay:0.23s" xml:space="preserve"><tspan fill="#c8c8c8">[</tspan><tspan fill="#3fd14f">  OK  </tspan><tspan fill="#c8c8c8">] </tspan><tspan fill="#c8c8c8">Reached target </tspan><tspan fill="#ffffff" font-weight="700">streak.target</tspan><tspan fill="#c8c8c8"> - Contribution streak.</tspan></text>
+<text x="16" y="49" class="bt-in" style="animation-delay:0.31s" xml:space="preserve"><tspan fill="#c8c8c8"></tspan></text>
+<text x="16" y="67" class="bt-in" style="animation-delay:0.61s" xml:space="preserve"><tspan fill="#3fd14f">$ </tspan><tspan fill="#c8c8c8">uptime</tspan></text>
+<text x="16" y="85" class="bt-in" style="animation-delay:0.96s" xml:space="preserve"><tspan fill="#c8c8c8"> up </tspan><tspan fill="#3fd14f" font-weight="700">2 days</tspan><tspan fill="#c8c8c8">,  longest </tspan><tspan fill="#f5c542" font-weight="700">17 days</tspan><tspan fill="#c8c8c8">,  1,824 contributions</tspan></text>
+<text x="16" y="103" class="bt-in" style="animation-delay:1.26s" xml:space="preserve"><tspan fill="#3fd14f">$ </tspan><tspan fill="#c8c8c8">systemctl status streak</tspan></text>
+<text x="16" y="121" class="bt-in" style="animation-delay:1.34s" xml:space="preserve"><tspan fill="#3fd14f">● </tspan><tspan fill="#ffffff" font-weight="700">streak.service</tspan><tspan fill="#c8c8c8"> - Daily contribution streak</tspan></text>
+<text x="16" y="139" class="bt-in" style="animation-delay:1.42s" xml:space="preserve"><tspan fill="#c8c8c8">     Active: </tspan><tspan fill="#3fd14f" font-weight="700">active (running)</tspan><tspan fill="#c8c8c8"> since Mon 2026-11-09; 1 day ago</tspan></text>
+<text x="16" y="157" class="bt-in" style="animation-delay:1.5s" xml:space="preserve"><tspan fill="#c8c8c8">    Longest: 17 days (2026-03-29 - 2026-04-14)</tspan></text>
+<text x="16" y="175" class="bt-in" style="animation-delay:1.58s" xml:space="preserve"><tspan fill="#c8c8c8">      Today: 2 contributions</tspan></text>
+</svg>

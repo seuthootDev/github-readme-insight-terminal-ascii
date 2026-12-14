@@ -1,4 +1,5 @@
-import { THEMES, isEditor, isWin98 } from "./themes.js";
+import { THEMES, isBoot, isEditor, isWin98 } from "./themes.js";
+import { renderBootSkills } from "./boot/skills.js";
 import { renderWin98Skills } from "./win98/skills.js";
 import { withSkin } from "./win98/skin.js";
 import { renderEditorSkills, vectorIconPaths } from "./editor/skills.js";
@@ -150,6 +151,9 @@ export function generateSkillsSvg(themeName = "mac", githubId = "", options = {}
   const perLine = Math.min(clampInt(options.perline, 1, 12, DEFAULT_PER_LINE), Math.max(1, icons.length));
   // The editor theme draws the real vector logos (loaded on first use); brands that only exist
   // as letter tiles keep their bitmap.
+  if (isBoot(themeName)) {
+    return renderBootSkills(icons, missing, { scale: options.scale });
+  }
   if (isEditor(themeName)) {
     return vectorIconPaths().then((vectors) => renderEditorSkills({
       icons: icons.map((icon) => ({ ...icon, path: bitmapToPath(icon.bitmap), vector: vectors.get(icon.slug) ?? null })),

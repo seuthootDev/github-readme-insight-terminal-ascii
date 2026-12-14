@@ -3,7 +3,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { fetchContributions, sumContributions } from "./githubContributions.js";
-import { THEMES, isEditor, isWin98 } from "./themes.js";
+import { THEMES, isBoot, isEditor, isWin98 } from "./themes.js";
+import { renderBootNeofetch } from "./boot/neofetch.js";
 import { renderWin98Neofetch } from "./win98/neofetch.js";
 import { withSkin } from "./win98/skin.js";
 import { renderEditorNeofetch } from "./editor/neofetch.js";
@@ -486,6 +487,9 @@ export async function generateNeofetchSvg(themeName, githubId, options = {}) {
   const color = resolveColorMode(options.color ?? options.mode);
   const excludedRepos = normalizeExcludedRepos(options.excludeRepos ?? options.exclude);
   const data = await fetchNeofetchData(githubId, excludedRepos);
+  if (isBoot(themeName)) {
+    return renderBootNeofetch(data, { githubId, scale: options.scale, color });
+  }
   if (isEditor(themeName)) {
     const logoPath = (await vectorIconPaths()).get("github") ?? null;
     return renderEditorNeofetch(data, { githubId, scale: options.scale, scheme: options.scheme, ide: options.ide, logoPath });

@@ -65,6 +65,21 @@ const CASES = [
   ["neofetch-mac-exclude", { type: "neofetch", themeName: "mac", exclude: "dash_vtk_and_vtk.js,qml-vtk-python-pyside6,RAG_test" }],
   ["ascii-mac-mono", { type: "ascii", themeName: "mac" }],
   ["skills-mac", { type: "skills", themeName: "mac", icons: "js,ts,react,nodejs,docker,postgres,unknown-icon-xyz" }],
+  ["stats-boot", { type: "stats", themeName: "boot" }],
+  ["dashboard-boot", { type: "dashboard", themeName: "boot" }],
+  ["dashboard-boot-exclude", { type: "dashboard", themeName: "boot", exclude: "dash_vtk_and_vtk.js,qml-vtk-python-pyside6,RAG_test" }],
+  ["top-lang-boot", { type: "top-lang", themeName: "boot" }],
+  ["streak-boot", { type: "streak", themeName: "boot" }],
+  ["graph-boot", { type: "graph", themeName: "boot" }],
+  ["repo-boot", { type: "repo", themeName: "boot", repo: REPO }],
+  ["git-log-boot", { type: "git-log", themeName: "boot" }],
+  ["pr-issue-boot", { type: "pr-issue", themeName: "boot" }],
+  ["htop-boot", { type: "htop", themeName: "boot" }],
+  ["htop-boot-exclude", { type: "htop", themeName: "boot", exclude: "github-readme-insight-terminal-ascii", lines: 5 }],
+  ["lang-history-boot", { type: "lang-history", themeName: "boot" }],
+  ["neofetch-boot", { type: "neofetch", themeName: "boot", color: true }],
+  ["ascii-boot", { type: "ascii", themeName: "boot", color: true }],
+  ["skills-boot", { type: "skills", themeName: "boot", icons: "js,ts,react,nodejs,docker,postgres,unknown-icon-xyz" }],
   ["stats-win98", { type: "stats", themeName: "win98" }],
   ["graph-win98", { type: "graph", themeName: "win98" }],
   ["top-lang-win98", { type: "top-lang", themeName: "win98" }],
@@ -141,6 +156,11 @@ test("renders win98 error card", () => {
   matchSnapshot("error-win98", svg);
 });
 
+test("renders boot error card", () => {
+  const svg = generateErrorSvg("boot", { user: USER, type: "stats", message: "GitHub API rate limit exceeded. Set GITHUB_TOKEN or GH_TOKEN to raise the limit; it resets at 12:00 UTC." });
+  matchSnapshot("error-boot", svg);
+});
+
 test("renders winxp error card", () => {
   const svg = generateErrorSvg("winxp", { user: USER, type: "stats", message: "GitHub API rate limit exceeded." });
   matchSnapshot("error-winxp", svg);
@@ -160,7 +180,8 @@ test("animate=0 freezes every card on its final frame", async () => {
   const { STATIC_CSS } = await import("../src/constants.js");
   const { STATIC_CSS: WIN98_STATIC_CSS } = await import("../src/win98/kit.js");
   const { STATIC_CSS: EDITOR_STATIC_CSS } = await import("../src/editor/kit.js");
-  const expected = (theme) => (theme === "win98" || theme === "winxp" ? WIN98_STATIC_CSS : theme === "editor" ? EDITOR_STATIC_CSS : STATIC_CSS);
+  const { STATIC_CSS: BOOT_STATIC_CSS } = await import("../src/boot/kit.js");
+  const expected = (theme) => (theme === "boot" ? BOOT_STATIC_CSS : theme === "win98" || theme === "winxp" ? WIN98_STATIC_CSS : theme === "editor" ? EDITOR_STATIC_CSS : STATIC_CSS);
   for (const [name, options] of CASES) {
     if (options.animate === false) continue;
     const animated = await generateSvg({ githubId: USER, ...options });

@@ -3,7 +3,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { fetchContributions, sumContributions } from "./githubContributions.js";
-import { THEMES, isEditor, isWin98 } from "./themes.js";
+import { THEMES, isBoot, isEditor, isWin98 } from "./themes.js";
+import { renderBootStats } from "./boot/stats.js";
 import { renderWin98Stats } from "./win98/stats.js";
 import { withSkin } from "./win98/skin.js";
 import { renderEditorStats } from "./editor/stats.js";
@@ -286,6 +287,9 @@ export async function generateStatsSvg(themeName, githubId, options = {}) {
   }
 
   const data = await fetchStatsData(githubId);
+  if (isBoot(themeName)) {
+    return renderBootStats(data, { githubId, scale: options.scale });
+  }
   if (isEditor(themeName)) {
     const avatar = await avatarDataUri(sizedAvatarUrl(data.avatarUrl, 240), 192);
     return renderEditorStats(data, { githubId, scale: options.scale, scheme: options.scheme, ide: options.ide, avatar });

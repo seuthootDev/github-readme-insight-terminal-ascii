@@ -2,7 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { THEMES, isEditor, isWin98 } from "./themes.js";
+import { THEMES, isBoot, isEditor, isWin98 } from "./themes.js";
+import { renderBootTopLang } from "./boot/topLang.js";
 import { renderWin98TopLang } from "./win98/topLang.js";
 import { withSkin } from "./win98/skin.js";
 import { renderEditorTopLang } from "./editor/topLang.js";
@@ -520,7 +521,7 @@ export async function generateTopLanguageSvg(themeName, githubId, options = {}) 
 
   const fallbackLogin = profile?.login || githubId;
   const displayName = profile?.name || fallbackLogin;
-  if (isWin98(themeName) || isEditor(themeName)) {
+  if (isWin98(themeName) || isEditor(themeName) || isBoot(themeName)) {
     const windowData = {
       login: fallbackLogin,
       top,
@@ -529,6 +530,9 @@ export async function generateTopLanguageSvg(themeName, githubId, options = {}) 
       sizeUnit: languageRows.length > 0 && "color" in languageRows[0] ? 1 : 1024,
       emptyLines: languageRows.length === 0 ? emptyStateLines(fetchError) : null
     };
+    if (isBoot(themeName)) {
+      return renderBootTopLang(windowData, { githubId, scale: options.scale, repoCount: repos.length });
+    }
     if (isEditor(themeName)) {
       return renderEditorTopLang(windowData, { githubId, scale: options.scale, scheme: options.scheme, ide: options.ide });
     }

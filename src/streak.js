@@ -3,7 +3,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { fetchContributions } from "./githubContributions.js";
-import { THEMES, isEditor, isWin98 } from "./themes.js";
+import { THEMES, isBoot, isEditor, isWin98 } from "./themes.js";
+import { renderBootStreak } from "./boot/streak.js";
 import { renderWin98Streak } from "./win98/streak.js";
 import { withSkin } from "./win98/skin.js";
 import { renderEditorStreak } from "./editor/streak.js";
@@ -272,6 +273,9 @@ export async function generateStreakSvg(themeName, githubId, options = {}) {
   }
 
   const login = profile?.login || githubId;
+  if (isBoot(themeName)) {
+    return renderBootStreak({ contributions, streak: streakData }, { githubId: login, scale: options.scale });
+  }
   if (isEditor(themeName)) {
     return renderEditorStreak({ contributions, streak: streakData }, { githubId: login, scale: options.scale, scheme: options.scheme, ide: options.ide });
   }
