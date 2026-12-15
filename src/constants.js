@@ -5,8 +5,9 @@ export const DAY_LABELS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 export function normalizeUser(input) {
   return String(input ?? "")
     .trim()
-    .replace(/^(?:https?:\/\/)?github\.com\//i, "")
-    .replace(/\/+$/, "")
+    .replace(/^(?:https?:\/\/)?(?:www\.)?github\.com\//i, "")
+    .split(/[?#]/, 1)[0]
+    .split("/", 1)[0]
     .replace(/^@/, "");
 }
 
