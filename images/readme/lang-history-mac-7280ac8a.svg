@@ -333,8 +333,8 @@
 <rect x="453" y="336" width="7" height="11" rx="1" fill="#30363d"/>
 <rect x="462" y="336" width="7" height="11" rx="1" fill="#30363d"/>
 <rect x="471" y="336" width="7" height="11" rx="1" fill="#30363d"/>
-<text y="346" font-size="13" font-family="Consolas, Menlo, monospace"><tspan x="502" fill="#ec915c">●</tspan><tspan fill="#c5c8c6"> Zig</tspan><tspan fill="#8b949e"> 77%</tspan><tspan x="652" fill="#7e7eff">●</tspan><tspan fill="#c5c8c6"> Nix</tspan><tspan fill="#8b949e"> 10%</tspan></text>
-<text x="868" y="346" font-size="13" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" text-anchor="end">3,231</text>
+<text y="346" font-size="13" font-family="Consolas, Menlo, monospace"><tspan x="502" fill="#ec915c">●</tspan><tspan fill="#c5c8c6"> Zig</tspan><tspan fill="#8b949e"> 77%</tspan><tspan x="652" fill="#7e7eff">●</tspan><tspan fill="#c5c8c6"> Nix</tspan><tspan fill="#8b949e"> 11%</tspan></text>
+<text x="868" y="346" font-size="13" font-family="Consolas, Menlo, monospace" fill="#c5c8c6" text-anchor="end">3,245</text>
 </g>
 <line x1="64" y1="368" x2="872" y2="368" stroke="#30363d" stroke-dasharray="2,4"/>
 <text y="386" font-size="12" font-family="Consolas, Menlo, monospace"><tspan x="68" fill="#ec915c">■</tspan><tspan fill="#8b949e"> Zig</tspan><tspan x="127.52" fill="#7e7eff">■</tspan><tspan fill="#8b949e"> Nix</tspan><tspan x="187.04" fill="#00ADD8">■</tspan><tspan fill="#8b949e"> Go</tspan><tspan x="239.12" fill="#4c8ace">■</tspan><tspan fill="#8b949e"> TypeScript</tspan><tspan x="350.72" fill="#30363d">■</tspan><tspan fill="#8b949e"> Other</tspan></text>

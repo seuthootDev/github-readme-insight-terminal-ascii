@@ -62,14 +62,14 @@
 <line x1="194" y1="168" x2="194" y2="304" stroke="#30363d"/>
 <line x1="351.33333333333337" y1="168" x2="351.33333333333337" y2="304" stroke="#30363d" stroke-dasharray="3,4"/>
 <line x1="508.6666666666667" y1="168" x2="508.6666666666667" y2="304" stroke="#30363d" stroke-dasharray="3,4"/>
-<text x="272.6666666666667" y="235" font-size="25" font-family="Segoe UI, Arial, sans-serif" fill="#c5c8c6" font-weight="700" text-anchor="middle">3,914</text>
+<text x="272.6666666666667" y="235" font-size="25" font-family="Segoe UI, Arial, sans-serif" fill="#c5c8c6" font-weight="700" text-anchor="middle">3,946</text>
 <text x="272.6666666666667" y="283" font-size="12" font-family="Segoe UI, Arial, sans-serif" fill="#8b949e" text-anchor="middle">Total Contributions</text>
-<text x="272.6666666666667" y="300" font-size="10" font-family="Segoe UI, Arial, sans-serif" fill="#8b949e" text-anchor="middle">Dec 14, 2025 - Dec 14, 2026</text>
+<text x="272.6666666666667" y="300" font-size="10" font-family="Segoe UI, Arial, sans-serif" fill="#8b949e" text-anchor="middle">Dec 21, 2025 - Dec 21, 2026</text>
 <path d="M430,176.25 C434.725,183.6 437.35,190.95 435.25,197.25 C430,200.4 424.75,197.25 422.65,190.95 C425.275,183.6 430,176.25 430,176.25 Z" fill="#f0883e"/>
 <circle cx="430" cy="228" r="33" fill="none" stroke="#f0883e" stroke-width="2.5"/>
-<text x="430" y="235" font-size="25" font-family="Segoe UI, Arial, sans-serif" fill="#f0883e" font-weight="700" text-anchor="middle">57</text>
+<text x="430" y="235" font-size="25" font-family="Segoe UI, Arial, sans-serif" fill="#f0883e" font-weight="700" text-anchor="middle">64</text>
 <text x="430" y="283" font-size="12" font-family="Segoe UI, Arial, sans-serif" fill="#8b949e" text-anchor="middle">Current Streak</text>
-<text x="430" y="300" font-size="10" font-family="Segoe UI, Arial, sans-serif" fill="#8b949e" text-anchor="middle">Oct 18, 2026 - Dec 13, 2026</text>
+<text x="430" y="300" font-size="10" font-family="Segoe UI, Arial, sans-serif" fill="#8b949e" text-anchor="middle">Oct 18, 2026 - Dec 20, 2026</text>
 <text x="587.3333333333334" y="235" font-size="25" font-family="Segoe UI, Arial, sans-serif" fill="#c5c8c6" font-weight="700" text-anchor="middle">104</text>
 <text x="587.3333333333334" y="283" font-size="12" font-family="Segoe UI, Arial, sans-serif" fill="#8b949e" text-anchor="middle">Longest Streak</text>
 <text x="587.3333333333334" y="300" font-size="10" font-family="Segoe UI, Arial, sans-serif" fill="#8b949e" text-anchor="middle">Jun 30, 2026 - Oct 11, 2026</text>

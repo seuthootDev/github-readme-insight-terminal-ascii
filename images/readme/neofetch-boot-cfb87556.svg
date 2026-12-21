@@ -10,15 +10,15 @@
 <rect width="720" height="284" rx="8" fill="#0c0c0c"/>
 <text x="16" y="31" class="bt-in" style="animation-delay:0.23s" xml:space="preserve"><tspan fill="#c8c8c8">torvalds login: </tspan><tspan fill="#ffffff">torvalds</tspan></text>
 <text x="16" y="49" class="bt-in" style="animation-delay:0.31s" xml:space="preserve"><tspan fill="#c8c8c8">Password: </tspan></text>
-<text x="16" y="67" class="bt-in" style="animation-delay:0.39s" xml:space="preserve"><tspan fill="#6e6e6e">Last login: Mon Dec 14 18:35:29 2026 from github.com</tspan></text>
+<text x="16" y="67" class="bt-in" style="animation-delay:0.39s" xml:space="preserve"><tspan fill="#6e6e6e">Last login: Mon Dec 21 10:07:23 2026 from github.com</tspan></text>
 <text x="16" y="85" class="bt-in" style="animation-delay:0.47s" xml:space="preserve"><tspan fill="#c8c8c8"></tspan></text>
 <text x="16" y="103" class="bt-in" style="animation-delay:0.72s" xml:space="preserve"><tspan fill="#c8c8c8">Welcome to </tspan><tspan fill="#ffffff" font-weight="700">torvalds GNU/Linux 6.8</tspan><tspan fill="#c8c8c8"> (GitHub)</tspan></text>
 <text x="16" y="121" class="bt-in" style="animation-delay:0.8s" xml:space="preserve"><tspan fill="#c8c8c8"></tspan></text>
 <text x="16" y="139" class="bt-in" style="animation-delay:0.88s" xml:space="preserve"><tspan fill="#c8c8c8">  * Name:          </tspan><tspan fill="#ffffff">Linus Torvalds</tspan></text>
 <text x="16" y="157" class="bt-in" style="animation-delay:0.96s" xml:space="preserve"><tspan fill="#c8c8c8">  * Repositories:  </tspan><tspan fill="#ffffff">13</tspan><tspan fill="#c8c8c8"> public</tspan></text>
-<text x="16" y="175" class="bt-in" style="animation-delay:1.04s" xml:space="preserve"><tspan fill="#c8c8c8">  * Followers:     </tspan><tspan fill="#ffffff">334,857</tspan></text>
-<text x="16" y="193" class="bt-in" style="animation-delay:1.12s" xml:space="preserve"><tspan fill="#c8c8c8">  * Stars:         </tspan><tspan fill="#ffffff">271,749</tspan></text>
-<text x="16" y="211" class="bt-in" style="animation-delay:1.2s" xml:space="preserve"><tspan fill="#c8c8c8">  * Contributions: </tspan><tspan fill="#ffffff">3,914</tspan><tspan fill="#c8c8c8"> in the last year</tspan></text>
+<text x="16" y="175" class="bt-in" style="animation-delay:1.04s" xml:space="preserve"><tspan fill="#c8c8c8">  * Followers:     </tspan><tspan fill="#ffffff">334,507</tspan></text>
+<text x="16" y="193" class="bt-in" style="animation-delay:1.12s" xml:space="preserve"><tspan fill="#c8c8c8">  * Stars:         </tspan><tspan fill="#ffffff">271,246</tspan></text>
+<text x="16" y="211" class="bt-in" style="animation-delay:1.2s" xml:space="preserve"><tspan fill="#c8c8c8">  * Contributions: </tspan><tspan fill="#ffffff">3,946</tspan><tspan fill="#c8c8c8"> in the last year</tspan></text>
 <text x="16" y="229" class="bt-in" style="animation-delay:1.28s" xml:space="preserve"><tspan fill="#c8c8c8">  * Languages:     </tspan><tspan fill="#5fa8ff">C</tspan><tspan fill="#c8c8c8">, </tspan><tspan fill="#f5c542">OpenSCAD</tspan></text>
 <text x="16" y="247" class="bt-in" style="animation-delay:1.36s" xml:space="preserve"><tspan fill="#c8c8c8"></tspan></text>
 <text x="16" y="265" class="bt-in" style="animation-delay:1.56s" xml:space="preserve"><tspan fill="#3fd14f" font-weight="700">torvalds</tspan><tspan fill="#3fd14f" font-weight="700">@github</tspan><tspan fill="#c8c8c8">:</tspan><tspan fill="#5fa8ff" font-weight="700">~</tspan><tspan fill="#c8c8c8">$ </tspan></text>

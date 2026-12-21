@@ -8,39 +8,39 @@
   @keyframes bt-blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .bt-in, .bt-cur { animation: none !important; opacity: 1 !important; } }</style>
 <rect width="760" height="194" rx="8" fill="#0c0c0c"/>
-<text x="16" y="31" class="bt-in" style="animation-delay:0.23s" xml:space="preserve"><tspan fill="#6e6e6e">[    0.000000] </tspan><tspan fill="#c8c8c8">Linux version 6.8.0-torvalds (root@github) #3914 SMP PREEMPT_DYNAMIC</tspan></text>
+<text x="16" y="31" class="bt-in" style="animation-delay:0.23s" xml:space="preserve"><tspan fill="#6e6e6e">[    0.000000] </tspan><tspan fill="#c8c8c8">Linux version 6.8.0-torvalds (root@github) #3946 SMP PREEMPT_DYNAMIC</tspan></text>
 <text x="16" y="49" class="bt-in" style="animation-delay:0.31s" xml:space="preserve"><tspan fill="#6e6e6e">[    0.000012] </tspan><tspan fill="#c8c8c8">Command line: user=torvalds theme=boot quiet splash</tspan></text>
 <text x="16" y="67" class="bt-in" style="animation-delay:0.39s" xml:space="preserve"><tspan fill="#6e6e6e">[    0.104221] </tspan><tspan fill="#c8c8c8">CPU0: </tspan><tspan fill="#c8c8c8"></tspan><tspan fill="#555555" font-weight="700">C</tspan><tspan fill="#c8c8c8"> 89%</tspan><tspan fill="#c8c8c8">  </tspan><tspan fill="#c8c8c8" font-weight="700">OpenSCAD</tspan><tspan fill="#c8c8c8"> 11%</tspan></text>
-<text x="16" y="85" class="bt-in" style="animation-delay:0.47s" xml:space="preserve"><tspan fill="#6e6e6e">[    0.104890] </tspan><tspan fill="#c8c8c8">Memory: </tspan><tspan fill="#ffffff" font-weight="700">13</tspan><tspan fill="#c8c8c8"> repos, </tspan><tspan fill="#ffffff" font-weight="700">270,365</tspan><tspan fill="#c8c8c8"> stars, </tspan><tspan fill="#ffffff" font-weight="700">87</tspan><tspan fill="#c8c8c8"> PRs available</tspan></text>
+<text x="16" y="85" class="bt-in" style="animation-delay:0.47s" xml:space="preserve"><tspan fill="#6e6e6e">[    0.104890] </tspan><tspan fill="#c8c8c8">Memory: </tspan><tspan fill="#ffffff" font-weight="700">13</tspan><tspan fill="#c8c8c8"> repos, </tspan><tspan fill="#ffffff" font-weight="700">269,861</tspan><tspan fill="#c8c8c8"> stars, </tspan><tspan fill="#ffffff" font-weight="700">87</tspan><tspan fill="#c8c8c8"> PRs available</tspan></text>
 <text x="16" y="103" class="bt-in" style="animation-delay:0.55s" xml:space="preserve"><tspan fill="#6e6e6e">[    0.211002] </tspan><tspan fill="#c8c8c8">contrib: </tspan></text>
-<rect class="bt-in" style="animation-delay:0.55s" x="203.2" y="96.93" width="5" height="9.07" fill="#26a641"/>
-<rect class="bt-in" style="animation-delay:0.57s" x="210.2" y="99.95" width="5" height="6.05" fill="#26a641"/>
-<rect class="bt-in" style="animation-delay:0.59s" x="217.2" y="102.47" width="5" height="3.53" fill="#26a641"/>
+<rect class="bt-in" style="animation-delay:0.55s" x="203.2" y="99.95" width="5" height="6.05" fill="#26a641"/>
+<rect class="bt-in" style="animation-delay:0.57s" x="210.2" y="102.47" width="5" height="3.53" fill="#26a641"/>
+<rect class="bt-in" style="animation-delay:0.59s" x="217.2" y="101.97" width="5" height="4.03" fill="#26a641"/>
 <rect class="bt-in" style="animation-delay:0.61s" x="224.2" y="101.97" width="5" height="4.03" fill="#26a641"/>
-<rect class="bt-in" style="animation-delay:0.63s" x="231.2" y="101.97" width="5" height="4.03" fill="#26a641"/>
-<rect class="bt-in" style="animation-delay:0.65s" x="238.2" y="99.34" width="5" height="6.66" fill="#26a641"/>
-<rect class="bt-in" style="animation-delay:0.67s" x="245.2" y="92" width="5" height="14" fill="#26a641"/>
-<rect class="bt-in" style="animation-delay:0.69s" x="252.2" y="96.22" width="5" height="9.78" fill="#26a641"/>
-<rect class="bt-in" style="animation-delay:0.71s" x="259.2" y="98.52" width="5" height="7.48" fill="#26a641"/>
-<rect class="bt-in" style="animation-delay:0.73s" x="266.2" y="95.29" width="5" height="10.71" fill="#26a641"/>
-<rect class="bt-in" style="animation-delay:0.75s" x="273.2" y="99.51" width="5" height="6.49" fill="#26a641"/>
-<rect class="bt-in" style="animation-delay:0.77s" x="280.2" y="99.62" width="5" height="6.38" fill="#26a641"/>
-<rect class="bt-in" style="animation-delay:0.79s" x="287.2" y="100.77" width="5" height="5.23" fill="#26a641"/>
-<rect class="bt-in" style="animation-delay:0.81s" x="294.2" y="98.96" width="5" height="7.04" fill="#26a641"/>
-<rect class="bt-in" style="animation-delay:0.83s" x="301.2" y="97.64" width="5" height="8.36" fill="#26a641"/>
-<rect class="bt-in" style="animation-delay:0.85s" x="308.2" y="96.44" width="5" height="9.56" fill="#26a641"/>
-<rect class="bt-in" style="animation-delay:0.87s" x="315.2" y="100.88" width="5" height="5.12" fill="#26a641"/>
-<rect class="bt-in" style="animation-delay:0.89s" x="322.2" y="99.4" width="5" height="6.6" fill="#26a641"/>
-<rect class="bt-in" style="animation-delay:0.91s" x="329.2" y="93.32" width="5" height="12.68" fill="#26a641"/>
-<rect class="bt-in" style="animation-delay:0.93s" x="336.2" y="100.11" width="5" height="5.89" fill="#26a641"/>
-<rect class="bt-in" style="animation-delay:0.95s" x="343.2" y="101.37" width="5" height="4.63" fill="#26a641"/>
-<rect class="bt-in" style="animation-delay:0.97s" x="350.2" y="101.15" width="5" height="4.85" fill="#26a641"/>
-<rect class="bt-in" style="animation-delay:0.99s" x="357.2" y="100.82" width="5" height="5.18" fill="#26a641"/>
-<rect class="bt-in" style="animation-delay:1.01s" x="364.2" y="101.1" width="5" height="4.9" fill="#26a641"/>
-<rect class="bt-in" style="animation-delay:1.03s" x="371.2" y="101.21" width="5" height="4.79" fill="#26a641"/>
-<rect class="bt-in" style="animation-delay:1.05s" x="378.2" y="101.42" width="5" height="4.58" fill="#26a641"/>
-<text x="393.2" y="103" class="bt-in" style="animation-delay:1.07s" fill="#c8c8c8">3,914 in 365 days</text>
-<text x="16" y="121" class="bt-in" style="animation-delay:0.8s" xml:space="preserve"><tspan fill="#c8c8c8">[</tspan><tspan fill="#3fd14f">  OK  </tspan><tspan fill="#c8c8c8">] </tspan><tspan fill="#c8c8c8">Reached target </tspan><tspan fill="#ffffff" font-weight="700">streak.target</tspan><tspan fill="#c8c8c8"> - </tspan><tspan fill="#c8c8c8">57-day contribution streak.</tspan></text>
+<rect class="bt-in" style="animation-delay:0.63s" x="231.2" y="99.34" width="5" height="6.66" fill="#26a641"/>
+<rect class="bt-in" style="animation-delay:0.65s" x="238.2" y="92" width="5" height="14" fill="#26a641"/>
+<rect class="bt-in" style="animation-delay:0.67s" x="245.2" y="96.22" width="5" height="9.78" fill="#26a641"/>
+<rect class="bt-in" style="animation-delay:0.69s" x="252.2" y="98.52" width="5" height="7.48" fill="#26a641"/>
+<rect class="bt-in" style="animation-delay:0.71s" x="259.2" y="95.29" width="5" height="10.71" fill="#26a641"/>
+<rect class="bt-in" style="animation-delay:0.73s" x="266.2" y="99.51" width="5" height="6.49" fill="#26a641"/>
+<rect class="bt-in" style="animation-delay:0.75s" x="273.2" y="99.62" width="5" height="6.38" fill="#26a641"/>
+<rect class="bt-in" style="animation-delay:0.77s" x="280.2" y="100.77" width="5" height="5.23" fill="#26a641"/>
+<rect class="bt-in" style="animation-delay:0.79s" x="287.2" y="98.96" width="5" height="7.04" fill="#26a641"/>
+<rect class="bt-in" style="animation-delay:0.81s" x="294.2" y="97.64" width="5" height="8.36" fill="#26a641"/>
+<rect class="bt-in" style="animation-delay:0.83s" x="301.2" y="96.44" width="5" height="9.56" fill="#26a641"/>
+<rect class="bt-in" style="animation-delay:0.85s" x="308.2" y="100.88" width="5" height="5.12" fill="#26a641"/>
+<rect class="bt-in" style="animation-delay:0.87s" x="315.2" y="99.4" width="5" height="6.6" fill="#26a641"/>
+<rect class="bt-in" style="animation-delay:0.89s" x="322.2" y="93.32" width="5" height="12.68" fill="#26a641"/>
+<rect class="bt-in" style="animation-delay:0.91s" x="329.2" y="100.11" width="5" height="5.89" fill="#26a641"/>
+<rect class="bt-in" style="animation-delay:0.93s" x="336.2" y="101.37" width="5" height="4.63" fill="#26a641"/>
+<rect class="bt-in" style="animation-delay:0.95s" x="343.2" y="101.15" width="5" height="4.85" fill="#26a641"/>
+<rect class="bt-in" style="animation-delay:0.97s" x="350.2" y="100.55" width="5" height="5.45" fill="#26a641"/>
+<rect class="bt-in" style="animation-delay:0.99s" x="357.2" y="101.1" width="5" height="4.9" fill="#26a641"/>
+<rect class="bt-in" style="animation-delay:1.01s" x="364.2" y="101.21" width="5" height="4.79" fill="#26a641"/>
+<rect class="bt-in" style="animation-delay:1.03s" x="371.2" y="100.99" width="5" height="5.01" fill="#26a641"/>
+<rect class="bt-in" style="animation-delay:1.05s" x="378.2" y="100.77" width="5" height="5.23" fill="#26a641"/>
+<text x="393.2" y="103" class="bt-in" style="animation-delay:1.07s" fill="#c8c8c8">3,946 in 365 days</text>
+<text x="16" y="121" class="bt-in" style="animation-delay:0.8s" xml:space="preserve"><tspan fill="#c8c8c8">[</tspan><tspan fill="#3fd14f">  OK  </tspan><tspan fill="#c8c8c8">] </tspan><tspan fill="#c8c8c8">Reached target </tspan><tspan fill="#ffffff" font-weight="700">streak.target</tspan><tspan fill="#c8c8c8"> - </tspan><tspan fill="#c8c8c8">64-day contribution streak.</tspan></text>
 <text x="16" y="139" class="bt-in" style="animation-delay:0.88s" xml:space="preserve"><tspan fill="#c8c8c8"></tspan></text>
 <text x="16" y="157" class="bt-in" style="animation-delay:1.08s" xml:space="preserve"><tspan fill="#c8c8c8">torvalds</tspan><tspan fill="#c8c8c8"> GNU/Linux 6.8 tty1</tspan></text>
 <text x="16" y="175" class="bt-in" style="animation-delay:1.23s" xml:space="preserve"><tspan fill="#c8c8c8">torvalds</tspan><tspan fill="#c8c8c8"> login: </tspan></text>

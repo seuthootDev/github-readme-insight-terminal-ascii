@@ -107,6 +107,27 @@
 <g class="line-who" style="animation-delay:0.32s">
 <circle cx="319" cy="103" r="24.5" fill="#323842" stroke="#4b5263"/>
 <g transform="translate(319 103)" style="clip-path:url(#avatar-clip-46)">
+<text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="-20.31" textLength="46" lengthAdjust="spacingAndGlyphs">        <tspan fill="#9be">%%%%%%%@</tspan>        </text>
+<text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="-17.02" textLength="46" lengthAdjust="spacingAndGlyphs">     <tspan fill="#9be">@</tspan><tspan fill="#9ce">@@@@@@@@@@@</tspan><tspan fill="#ace">@@</tspan>     </text>
+<text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="-13.73" textLength="46" lengthAdjust="spacingAndGlyphs">   <tspan fill="#acd">@@@</tspan><tspan fill="#ace">@</tspan><tspan fill="#acd">@@@@@@@@@@@</tspan><tspan fill="#ace">@</tspan><tspan fill="#acd">@@</tspan>   </text>
+<text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="-10.45" textLength="46" lengthAdjust="spacingAndGlyphs">  <tspan fill="#bbd">@</tspan><tspan fill="#bcd">@</tspan><tspan fill="#89a">#</tspan><tspan fill="#788">==</tspan><tspan fill="#9aa">#</tspan><tspan fill="#9ab">#</tspan><tspan fill="#abd">@@@@</tspan><tspan fill="#bbd">@@</tspan><tspan fill="#bcd">@@@@@@@</tspan>  </text>
+<text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="-7.16" textLength="46" lengthAdjust="spacingAndGlyphs"> <tspan fill="#aa9">#</tspan><tspan fill="#998">#</tspan><tspan fill="#999">#</tspan><tspan fill="#555">.</tspan><tspan fill="#556">.</tspan><tspan fill="#666">.</tspan><tspan fill="#667">-</tspan><tspan fill="#89a">*</tspan><tspan fill="#abd">@@@@@</tspan><tspan fill="#abc">@</tspan><tspan fill="#abd">@@@</tspan><tspan fill="#bbd">@</tspan><tspan fill="#abd">@</tspan><tspan fill="#acd">@@</tspan><tspan fill="#bcd">@</tspan> </text>
+<text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="-3.88" textLength="46" lengthAdjust="spacingAndGlyphs"><tspan fill="#aa9">#%</tspan><tspan fill="#ba9">%</tspan><tspan fill="#aa9">#</tspan><tspan fill="#676">-</tspan><tspan fill="#666">.</tspan><tspan fill="#876">=</tspan><tspan fill="#987">+</tspan><tspan fill="#9ab">%</tspan><tspan fill="#abc">%%%%%%%%%%%%%%</tspan><tspan fill="#9bc">%</tspan></text>
+<text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="-0.59" textLength="46" lengthAdjust="spacingAndGlyphs"><tspan fill="#a97">#</tspan><tspan fill="#a98">#</tspan><tspan fill="#887">+</tspan><tspan fill="#666">:</tspan><tspan fill="#566">.</tspan><tspan fill="#666">:</tspan><tspan fill="#777">=</tspan><tspan fill="#887">=</tspan><tspan fill="#998">*</tspan><tspan fill="#9a8">##</tspan><tspan fill="#998">**</tspan><tspan fill="#999">*</tspan><tspan fill="#9aa">#</tspan><tspan fill="#9ab">#</tspan><tspan fill="#9bb">%%</tspan><tspan fill="#9ab">####%#</tspan></text>
+<text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="2.69" textLength="46" lengthAdjust="spacingAndGlyphs"><tspan fill="#a96">#</tspan><tspan fill="#987">+</tspan><tspan fill="#556">...</tspan><tspan fill="#566">..</tspan><tspan fill="#666">.:</tspan><tspan fill="#998">#</tspan><tspan fill="#997">***</tspan><tspan fill="#998">****</tspan><tspan fill="#899">*</tspan><tspan fill="#9a9">#</tspan><tspan fill="#9aa">#</tspan><tspan fill="#aaa">%</tspan><tspan fill="#abb">%%</tspan><tspan fill="#9ab">%</tspan></text>
+<text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="5.98" textLength="46" lengthAdjust="spacingAndGlyphs"><tspan fill="#ba7">#</tspan><tspan fill="#886">+</tspan><tspan fill="#555">..</tspan><tspan fill="#556">...</tspan><tspan fill="#555">.</tspan><tspan fill="#566">.</tspan><tspan fill="#776">=</tspan><tspan fill="#997">*****</tspan><tspan fill="#887">+</tspan><tspan fill="#677">=-</tspan><tspan fill="#787">=</tspan><tspan fill="#887">++</tspan><tspan fill="#898">*</tspan><tspan fill="#998">*</tspan><tspan fill="#aa9">#</tspan></text>
+<text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="9.27" textLength="46" lengthAdjust="spacingAndGlyphs"> <tspan fill="#776">-</tspan><tspan fill="#555">.</tspan><tspan fill="#556">....</tspan><tspan fill="#555">.</tspan><tspan fill="#766">-</tspan><tspan fill="#887">+</tspan><tspan fill="#998">*</tspan><tspan fill="#887">+</tspan><tspan fill="#997">****</tspan><tspan fill="#887">++</tspan><tspan fill="#786">=</tspan><tspan fill="#887">+</tspan><tspan fill="#787">==+</tspan> </text>
+<text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="12.55" textLength="46" lengthAdjust="spacingAndGlyphs">  <tspan fill="#555">.</tspan><tspan fill="#556">..</tspan><tspan fill="#566">..</tspan><tspan fill="#777">=</tspan><tspan fill="#a87">*</tspan><tspan fill="#eb9">@</tspan><tspan fill="#986">+</tspan><tspan fill="#997">*</tspan><tspan fill="#996">***</tspan><tspan fill="#997">**#**</tspan><tspan fill="#887">++</tspan>  </text>
+<text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="15.84" textLength="46" lengthAdjust="spacingAndGlyphs">   <tspan fill="#556">..</tspan><tspan fill="#566">...</tspan><tspan fill="#766">:</tspan><tspan fill="#b98">#</tspan><tspan fill="#ba8">#</tspan><tspan fill="#887">++</tspan><tspan fill="#987">*</tspan><tspan fill="#996">**</tspan><tspan fill="#986">+</tspan><tspan fill="#996">**</tspan><tspan fill="#885">+</tspan><tspan fill="#886">+</tspan>   </text>
+<text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="19.12" textLength="46" lengthAdjust="spacingAndGlyphs">     <tspan fill="#556">.</tspan><tspan fill="#666">..:</tspan><tspan fill="#655">.</tspan><tspan fill="#a98">*</tspan><tspan fill="#a88">*</tspan><tspan fill="#887">+</tspan><tspan fill="#a97">**</tspan><tspan fill="#986">*</tspan><tspan fill="#886">+</tspan><tspan fill="#987">*</tspan><tspan fill="#997">*</tspan>     </text>
+<text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="22.41" textLength="46" lengthAdjust="spacingAndGlyphs">        <tspan fill="#998">*</tspan><tspan fill="#a99">##</tspan><tspan fill="#cba">@@@@</tspan><tspan fill="#aa9">#</tspan>        </text>
+</g>
+<text x="319" y="140" font-size="9.5" font-family="Menlo, Consolas, monospace" fill="#e5c07b" text-anchor="middle">Dani-Goo…</text>
+<text x="319" y="151" font-size="8.5" font-family="Menlo, Consolas, monospace" fill="#5c6370" text-anchor="middle">1</text>
+</g>
+<g class="line-who" style="animation-delay:0.40s">
+<circle cx="386" cy="103" r="24.5" fill="#323842" stroke="#4b5263"/>
+<g transform="translate(386 103)" style="clip-path:url(#avatar-clip-46)">
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="-20.31" textLength="46" lengthAdjust="spacingAndGlyphs">        <tspan fill="#9be">###</tspan><tspan fill="#ace">##</tspan><tspan fill="#bce">%</tspan><tspan fill="#ace">##</tspan>        </text>
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="-17.02" textLength="46" lengthAdjust="spacingAndGlyphs">     <tspan fill="#cde">@</tspan><tspan fill="#dde">@@@</tspan><tspan fill="#bce">%%%</tspan><tspan fill="#ace">#</tspan><tspan fill="#9be">#</tspan><tspan fill="#8be">##</tspan><tspan fill="#9ce">#</tspan><tspan fill="#ace">##</tspan>     </text>
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="-13.73" textLength="46" lengthAdjust="spacingAndGlyphs">   <tspan fill="#bce">%%</tspan><tspan fill="#cde">@%%%</tspan><tspan fill="#dde">@@</tspan><tspan fill="#cde">@@@</tspan><tspan fill="#aac">*</tspan><tspan fill="#789">-</tspan><tspan fill="#788">-</tspan><tspan fill="#888">-</tspan><tspan fill="#889">-</tspan><tspan fill="#89a">=</tspan><tspan fill="#9ab">*</tspan>   </text>
@@ -122,12 +143,12 @@
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="19.12" textLength="46" lengthAdjust="spacingAndGlyphs">     <tspan fill="#89a">====</tspan><tspan fill="#88a">=</tspan><tspan fill="#79a">==</tspan><tspan fill="#789">-</tspan><tspan fill="#778">:</tspan><tspan fill="#666">.</tspan><tspan fill="#876">:</tspan><tspan fill="#877">:</tspan><tspan fill="#766">.</tspan><tspan fill="#667">.</tspan>     </text>
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="22.41" textLength="46" lengthAdjust="spacingAndGlyphs">        <tspan fill="#899">==</tspan><tspan fill="#889">=</tspan><tspan fill="#778">:</tspan><tspan fill="#777">..</tspan><tspan fill="#767">.</tspan><tspan fill="#666">.</tspan>        </text>
 </g>
-<text x="319" y="140" font-size="9.5" font-family="Menlo, Consolas, monospace" fill="#e5c07b" text-anchor="middle">Divyansh…</text>
-<text x="319" y="151" font-size="8.5" font-family="Menlo, Consolas, monospace" fill="#5c6370" text-anchor="middle">1</text>
+<text x="386" y="140" font-size="9.5" font-family="Menlo, Consolas, monospace" fill="#e5c07b" text-anchor="middle">Divyansh…</text>
+<text x="386" y="151" font-size="8.5" font-family="Menlo, Consolas, monospace" fill="#5c6370" text-anchor="middle">1</text>
 </g>
-<g class="line-who" style="animation-delay:0.40s">
-<circle cx="386" cy="103" r="24.5" fill="#323842" stroke="#4b5263"/>
-<g transform="translate(386 103)" style="clip-path:url(#avatar-clip-46)">
+<g class="line-who" style="animation-delay:0.48s">
+<circle cx="453" cy="103" r="24.5" fill="#323842" stroke="#4b5263"/>
+<g transform="translate(453 103)" style="clip-path:url(#avatar-clip-46)">
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="-20.31" textLength="46" lengthAdjust="spacingAndGlyphs">        <tspan fill="#eff">@@@@</tspan><tspan fill="#efe">@</tspan><tspan fill="#eff">@@</tspan><tspan fill="#efe">%</tspan>        </text>
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="-17.02" textLength="46" lengthAdjust="spacingAndGlyphs">     <tspan fill="#eff">@@</tspan><tspan fill="#efd">%</tspan><tspan fill="#eec">%</tspan><tspan fill="#eeb">%</tspan><tspan fill="#eec">%</tspan><tspan fill="#efe">@</tspan><tspan fill="#eff">@</tspan><tspan fill="#fff">@@@@@</tspan><tspan fill="#eff">@</tspan>     </text>
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="-13.73" textLength="46" lengthAdjust="spacingAndGlyphs">   <tspan fill="#fff">@@@</tspan><tspan fill="#eeb">#</tspan><tspan fill="#dc7">+</tspan><tspan fill="#bb7">::</tspan><tspan fill="#dd6">+</tspan><tspan fill="#dd7">+</tspan><tspan fill="#ccc">=</tspan><tspan fill="#eff">@</tspan><tspan fill="#fff">@@@@@@@</tspan>   </text>
@@ -143,12 +164,12 @@
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="19.12" textLength="46" lengthAdjust="spacingAndGlyphs">     <tspan fill="#db6">:</tspan><tspan fill="#da7">........</tspan><tspan fill="#ca7">.</tspan><tspan fill="#da7">..</tspan><tspan fill="#db6">:</tspan><tspan fill="#dc8">-</tspan>     </text>
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="22.41" textLength="46" lengthAdjust="spacingAndGlyphs">        <tspan fill="#cba">---</tspan><tspan fill="#ccb">=</tspan><tspan fill="#cbb">-</tspan><tspan fill="#cba">-:</tspan><tspan fill="#ba8">.</tspan>        </text>
 </g>
-<text x="386" y="140" font-size="9.5" font-family="Menlo, Consolas, monospace" fill="#e5c07b" text-anchor="middle">luxiaoyu…</text>
-<text x="386" y="151" font-size="8.5" font-family="Menlo, Consolas, monospace" fill="#5c6370" text-anchor="middle">1</text>
+<text x="453" y="140" font-size="9.5" font-family="Menlo, Consolas, monospace" fill="#e5c07b" text-anchor="middle">luxiaoyu…</text>
+<text x="453" y="151" font-size="8.5" font-family="Menlo, Consolas, monospace" fill="#5c6370" text-anchor="middle">1</text>
 </g>
-<g class="line-who" style="animation-delay:0.48s">
-<circle cx="453" cy="103" r="24.5" fill="#323842" stroke="#4b5263"/>
-<g transform="translate(453 103)" style="clip-path:url(#avatar-clip-46)">
+<g class="line-who" style="animation-delay:0.56s">
+<circle cx="520" cy="103" r="24.5" fill="#323842" stroke="#4b5263"/>
+<g transform="translate(520 103)" style="clip-path:url(#avatar-clip-46)">
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="-20.31" textLength="46" lengthAdjust="spacingAndGlyphs">        <tspan fill="#aaa">+</tspan><tspan fill="#999">+====+</tspan><tspan fill="#aaa">+</tspan>        </text>
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="-17.02" textLength="46" lengthAdjust="spacingAndGlyphs">     <tspan fill="#999">+++++++++=====</tspan>     </text>
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="-13.73" textLength="46" lengthAdjust="spacingAndGlyphs">   <tspan fill="#999">+++++=</tspan><tspan fill="#777">::</tspan><tspan fill="#666">.:</tspan><tspan fill="#777">:-</tspan><tspan fill="#999">======</tspan>   </text>
@@ -164,12 +185,12 @@
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="19.12" textLength="46" lengthAdjust="spacingAndGlyphs">     <tspan fill="#666">..............</tspan>     </text>
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="22.41" textLength="46" lengthAdjust="spacingAndGlyphs">        <tspan fill="#666">........</tspan>        </text>
 </g>
-<text x="453" y="140" font-size="9.5" font-family="Menlo, Consolas, monospace" fill="#e5c07b" text-anchor="middle">mehmetal…</text>
-<text x="453" y="151" font-size="8.5" font-family="Menlo, Consolas, monospace" fill="#5c6370" text-anchor="middle">1</text>
+<text x="520" y="140" font-size="9.5" font-family="Menlo, Consolas, monospace" fill="#e5c07b" text-anchor="middle">mehmetal…</text>
+<text x="520" y="151" font-size="8.5" font-family="Menlo, Consolas, monospace" fill="#5c6370" text-anchor="middle">1</text>
 </g>
-<g class="line-who" style="animation-delay:0.56s">
-<circle cx="520" cy="103" r="24.5" fill="#323842" stroke="#4b5263"/>
-<g transform="translate(520 103)" style="clip-path:url(#avatar-clip-46)">
+<g class="line-who" style="animation-delay:0.64s">
+<circle cx="587" cy="103" r="24.5" fill="#323842" stroke="#4b5263"/>
+<g transform="translate(587 103)" style="clip-path:url(#avatar-clip-46)">
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="-20.31" textLength="46" lengthAdjust="spacingAndGlyphs">        <tspan fill="#ec5">%</tspan><tspan fill="#fd5">@@@@@@</tspan><tspan fill="#ec5">%</tspan>        </text>
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="-17.02" textLength="46" lengthAdjust="spacingAndGlyphs">     <tspan fill="#fd5">@@@</tspan><tspan fill="#ec5">%</tspan><tspan fill="#a95">+++</tspan><tspan fill="#db5">#</tspan><tspan fill="#fd5">@@@@@@</tspan>     </text>
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="-13.73" textLength="46" lengthAdjust="spacingAndGlyphs">   <tspan fill="#fd5">@@@@</tspan><tspan fill="#cb5">#</tspan><tspan fill="#776">:</tspan><tspan fill="#766">.</tspan><tspan fill="#776">:</tspan><tspan fill="#876">-</tspan><tspan fill="#776">:</tspan><tspan fill="#985">=</tspan><tspan fill="#fd5">@@@@@@@</tspan>   </text>
@@ -185,12 +206,12 @@
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="19.12" textLength="46" lengthAdjust="spacingAndGlyphs">     <tspan fill="#a96">+</tspan><tspan fill="#667">..</tspan><tspan fill="#666">.</tspan><tspan fill="#667">.....</tspan><tspan fill="#666">..</tspan><tspan fill="#555">.</tspan><tspan fill="#666">.</tspan><tspan fill="#667">.</tspan>     </text>
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="22.41" textLength="46" lengthAdjust="spacingAndGlyphs">        <tspan fill="#666">.</tspan><tspan fill="#667">...</tspan><tspan fill="#666">.</tspan><tspan fill="#667">..</tspan><tspan fill="#666">.</tspan>        </text>
 </g>
-<text x="520" y="140" font-size="9.5" font-family="Menlo, Consolas, monospace" fill="#e5c07b" text-anchor="middle">omji48</text>
-<text x="520" y="151" font-size="8.5" font-family="Menlo, Consolas, monospace" fill="#5c6370" text-anchor="middle">1</text>
+<text x="587" y="140" font-size="9.5" font-family="Menlo, Consolas, monospace" fill="#e5c07b" text-anchor="middle">omji48</text>
+<text x="587" y="151" font-size="8.5" font-family="Menlo, Consolas, monospace" fill="#5c6370" text-anchor="middle">1</text>
 </g>
-<g class="line-who" style="animation-delay:0.64s">
-<circle cx="587" cy="103" r="24.5" fill="#323842" stroke="#4b5263"/>
-<g transform="translate(587 103)" style="clip-path:url(#avatar-clip-46)">
+<g class="line-who" style="animation-delay:0.72s">
+<circle cx="51" cy="187" r="24.5" fill="#323842" stroke="#4b5263"/>
+<g transform="translate(51 187)" style="clip-path:url(#avatar-clip-46)">
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="-20.31" textLength="46" lengthAdjust="spacingAndGlyphs">        <tspan fill="#357">#</tspan><tspan fill="#456">+=-</tspan><tspan fill="#556">....</tspan>        </text>
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="-17.02" textLength="46" lengthAdjust="spacingAndGlyphs">     <tspan fill="#456">+</tspan><tspan fill="#457">*</tspan><tspan fill="#357">#*</tspan><tspan fill="#456">+</tspan><tspan fill="#556">:.</tspan><tspan fill="#566">.</tspan><tspan fill="#556">.</tspan><tspan fill="#566">.</tspan><tspan fill="#556">.</tspan><tspan fill="#566">.</tspan><tspan fill="#556">..</tspan>     </text>
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="-13.73" textLength="46" lengthAdjust="spacingAndGlyphs">   <tspan fill="#456">++===</tspan><tspan fill="#457">*</tspan><tspan fill="#556">:</tspan><tspan fill="#566">........</tspan><tspan fill="#556">..</tspan><tspan fill="#566">.</tspan>   </text>
@@ -206,12 +227,12 @@
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="19.12" textLength="46" lengthAdjust="spacingAndGlyphs">     <tspan fill="#367">#</tspan><tspan fill="#357">*</tspan><tspan fill="#566">.</tspan><tspan fill="#556">.</tspan><tspan fill="#456">-</tspan><tspan fill="#357">#*</tspan><tspan fill="#456">++=+</tspan><tspan fill="#556">:.</tspan><tspan fill="#456">=</tspan>     </text>
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="22.41" textLength="46" lengthAdjust="spacingAndGlyphs">        <tspan fill="#556">.</tspan><tspan fill="#456">=</tspan><tspan fill="#357">#**</tspan><tspan fill="#456">+=+</tspan>        </text>
 </g>
-<text x="587" y="140" font-size="9.5" font-family="Menlo, Consolas, monospace" fill="#e5c07b" text-anchor="middle">rishav-r…</text>
-<text x="587" y="151" font-size="8.5" font-family="Menlo, Consolas, monospace" fill="#5c6370" text-anchor="middle">1</text>
+<text x="51" y="224" font-size="9.5" font-family="Menlo, Consolas, monospace" fill="#e5c07b" text-anchor="middle">rishav-r…</text>
+<text x="51" y="235" font-size="8.5" font-family="Menlo, Consolas, monospace" fill="#5c6370" text-anchor="middle">1</text>
 </g>
-<g class="line-who" style="animation-delay:0.72s">
-<circle cx="51" cy="187" r="24.5" fill="#323842" stroke="#4b5263"/>
-<g transform="translate(51 187)" style="clip-path:url(#avatar-clip-46)">
+<g class="line-who" style="animation-delay:0.80s">
+<circle cx="118" cy="187" r="24.5" fill="#323842" stroke="#4b5263"/>
+<g transform="translate(118 187)" style="clip-path:url(#avatar-clip-46)">
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="-20.31" textLength="46" lengthAdjust="spacingAndGlyphs">        <tspan fill="#eee">@</tspan><tspan fill="#fff">@@</tspan><tspan fill="#eee">@</tspan><tspan fill="#fff">@@</tspan><tspan fill="#dcc">%</tspan><tspan fill="#dab">+</tspan>        </text>
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="-17.02" textLength="46" lengthAdjust="spacingAndGlyphs">     <tspan fill="#e89">---</tspan><tspan fill="#d89">:</tspan><tspan fill="#cbb">+</tspan><tspan fill="#fff">@@</tspan><tspan fill="#ddd">%%</tspan><tspan fill="#fff">@@@</tspan><tspan fill="#eed">@</tspan><tspan fill="#dbc">*</tspan>     </text>
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="-13.73" textLength="46" lengthAdjust="spacingAndGlyphs">   <tspan fill="#e89">-</tspan><tspan fill="#f89">--</tspan><tspan fill="#e89">-:</tspan><tspan fill="#caa">=</tspan><tspan fill="#dcc">#</tspan><tspan fill="#dbb">*</tspan><tspan fill="#daa">+</tspan><tspan fill="#c88">:</tspan><tspan fill="#d88">::</tspan><tspan fill="#d89">::::</tspan><tspan fill="#d88">::</tspan>   </text>
@@ -227,12 +248,12 @@
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="19.12" textLength="46" lengthAdjust="spacingAndGlyphs">     <tspan fill="#ace">#</tspan><tspan fill="#abc">+</tspan><tspan fill="#bbb">+</tspan><tspan fill="#cba">*+</tspan><tspan fill="#bba">+</tspan><tspan fill="#baa">=</tspan><tspan fill="#aa9">-</tspan><tspan fill="#eca">#</tspan><tspan fill="#db9">+</tspan><tspan fill="#dca">#</tspan><tspan fill="#eca">#</tspan><tspan fill="#ecb">#</tspan><tspan fill="#dba">*</tspan>     </text>
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="22.41" textLength="46" lengthAdjust="spacingAndGlyphs">        <tspan fill="#ace">####</tspan><tspan fill="#9ab">=</tspan><tspan fill="#ecb">#</tspan><tspan fill="#eca">##</tspan>        </text>
 </g>
-<text x="51" y="224" font-size="9.5" font-family="Menlo, Consolas, monospace" fill="#e5c07b" text-anchor="middle">Tejaa11</text>
-<text x="51" y="235" font-size="8.5" font-family="Menlo, Consolas, monospace" fill="#5c6370" text-anchor="middle">1</text>
+<text x="118" y="224" font-size="9.5" font-family="Menlo, Consolas, monospace" fill="#e5c07b" text-anchor="middle">Tejaa11</text>
+<text x="118" y="235" font-size="8.5" font-family="Menlo, Consolas, monospace" fill="#5c6370" text-anchor="middle">1</text>
 </g>
-<g class="line-who" style="animation-delay:0.80s">
-<circle cx="118" cy="187" r="24.5" fill="#323842" stroke="#4b5263"/>
-<g transform="translate(118 187)" style="clip-path:url(#avatar-clip-46)">
+<g class="line-who" style="animation-delay:0.88s">
+<circle cx="185" cy="187" r="24.5" fill="#323842" stroke="#4b5263"/>
+<g transform="translate(185 187)" style="clip-path:url(#avatar-clip-46)">
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="-20.31" textLength="46" lengthAdjust="spacingAndGlyphs">        <tspan fill="#eee">@@@@@@@@</tspan>        </text>
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="-17.02" textLength="46" lengthAdjust="spacingAndGlyphs">     <tspan fill="#abd">.....</tspan><tspan fill="#eee">@@@@</tspan><tspan fill="#abd">.....</tspan>     </text>
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="-13.73" textLength="46" lengthAdjust="spacingAndGlyphs">   <tspan fill="#9bd">.......</tspan><tspan fill="#eee">%@@@</tspan><tspan fill="#9bd">.......</tspan>   </text>
@@ -248,12 +269,12 @@
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="19.12" textLength="46" lengthAdjust="spacingAndGlyphs">     <tspan fill="#abd">..............</tspan>     </text>
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="22.41" textLength="46" lengthAdjust="spacingAndGlyphs">        <tspan fill="#eee">@@@@@@@@</tspan>        </text>
 </g>
-<text x="118" y="224" font-size="9.5" font-family="Menlo, Consolas, monospace" fill="#e5c07b" text-anchor="middle">daocuong…</text>
-<text x="118" y="235" font-size="8.5" font-family="Menlo, Consolas, monospace" fill="#5c6370" text-anchor="middle">1</text>
+<text x="185" y="224" font-size="9.5" font-family="Menlo, Consolas, monospace" fill="#e5c07b" text-anchor="middle">daocuong…</text>
+<text x="185" y="235" font-size="8.5" font-family="Menlo, Consolas, monospace" fill="#5c6370" text-anchor="middle">1</text>
 </g>
-<g class="line-who" style="animation-delay:0.88s">
-<circle cx="185" cy="187" r="24.5" fill="#323842" stroke="#4b5263"/>
-<g transform="translate(185 187)" style="clip-path:url(#avatar-clip-46)">
+<g class="line-who" style="animation-delay:0.96s">
+<circle cx="252" cy="187" r="24.5" fill="#323842" stroke="#4b5263"/>
+<g transform="translate(252 187)" style="clip-path:url(#avatar-clip-46)">
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="-20.31" textLength="46" lengthAdjust="spacingAndGlyphs">        <tspan fill="#eee">@@@@@@@@</tspan>        </text>
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="-17.02" textLength="46" lengthAdjust="spacingAndGlyphs">     <tspan fill="#eaa">:</tspan><tspan fill="#eee">@@@@</tspan><tspan fill="#eaa">::::</tspan><tspan fill="#eee">@@@@</tspan><tspan fill="#eaa">:</tspan>     </text>
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="-13.73" textLength="46" lengthAdjust="spacingAndGlyphs">   <tspan fill="#e99">...</tspan><tspan fill="#eee">%@@@</tspan><tspan fill="#e99">....</tspan><tspan fill="#eee">%@@@</tspan><tspan fill="#e99">...</tspan>   </text>
@@ -269,12 +290,12 @@
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="19.12" textLength="46" lengthAdjust="spacingAndGlyphs">     <tspan fill="#eee">@</tspan><tspan fill="#eaa">....</tspan><tspan fill="#eee">@@@@</tspan><tspan fill="#eaa">....</tspan><tspan fill="#eee">@</tspan>     </text>
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="22.41" textLength="46" lengthAdjust="spacingAndGlyphs">        <tspan fill="#eee">@@@@@@@@</tspan>        </text>
 </g>
-<text x="185" y="224" font-size="9.5" font-family="Menlo, Consolas, monospace" fill="#e5c07b" text-anchor="middle">kannan35…</text>
-<text x="185" y="235" font-size="8.5" font-family="Menlo, Consolas, monospace" fill="#5c6370" text-anchor="middle">1</text>
+<text x="252" y="224" font-size="9.5" font-family="Menlo, Consolas, monospace" fill="#e5c07b" text-anchor="middle">kannan35…</text>
+<text x="252" y="235" font-size="8.5" font-family="Menlo, Consolas, monospace" fill="#5c6370" text-anchor="middle">1</text>
 </g>
-<g class="line-who" style="animation-delay:0.96s">
-<circle cx="252" cy="187" r="24.5" fill="#323842" stroke="#4b5263"/>
-<g transform="translate(252 187)" style="clip-path:url(#avatar-clip-46)">
+<g class="line-who" style="animation-delay:1.04s">
+<circle cx="319" cy="187" r="24.5" fill="#323842" stroke="#4b5263"/>
+<g transform="translate(319 187)" style="clip-path:url(#avatar-clip-46)">
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="-20.31" textLength="46" lengthAdjust="spacingAndGlyphs">        <tspan fill="#eee">@@@@@@@@</tspan>        </text>
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="-17.02" textLength="46" lengthAdjust="spacingAndGlyphs">     <tspan fill="#eee">@@@@@@@@@@@@@@</tspan>     </text>
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="-13.73" textLength="46" lengthAdjust="spacingAndGlyphs">   <tspan fill="#eee">@@@@@@@@@@@@@@@@@@</tspan>   </text>
@@ -290,7 +311,7 @@
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="19.12" textLength="46" lengthAdjust="spacingAndGlyphs">     <tspan fill="#eee">@@@@@@@@@@@@@@</tspan>     </text>
 <text font-family="Menlo, Consolas, monospace" font-size="3.2" xml:space="preserve" x="-23" y="22.41" textLength="46" lengthAdjust="spacingAndGlyphs">        <tspan fill="#eee">@@@@@@@@</tspan>        </text>
 </g>
-<text x="252" y="224" font-size="9.5" font-family="Menlo, Consolas, monospace" fill="#e5c07b" text-anchor="middle">veeresho…</text>
-<text x="252" y="235" font-size="8.5" font-family="Menlo, Consolas, monospace" fill="#5c6370" text-anchor="middle">1</text>
+<text x="319" y="224" font-size="9.5" font-family="Menlo, Consolas, monospace" fill="#e5c07b" text-anchor="middle">veeresho…</text>
+<text x="319" y="235" font-size="8.5" font-family="Menlo, Consolas, monospace" fill="#5c6370" text-anchor="middle">1</text>
 </g>
 </svg>
